@@ -25,6 +25,22 @@
   {
     "accessRights": [],
     "classList": [],
+    "itemAlign": "Right",
+    "itemType": "Text",
+    "minWidth": 130,
+    "minWidthUnit": "px",
+    "prefHeight": 48,
+    "prefHeightUnit": "px",
+    "prefWidth": 250,
+    "prefWidthUnit": "px",
+    "priority": "4",
+    "text": "%i%V2_DiagnosticHeader%/i%",
+    "targetContent": "Pages/Diagnostics.content",
+    "targetRegion": "%ctrl%Region_Center%/ctrl%"
+  },
+  {
+    "accessRights": [],
+    "classList": [],
     "filter": [
       {
         "path": "domain",
@@ -197,12 +213,12 @@
         "name": "%l%L_Jogging%/l%"
     },
     {
-        "content": "Pages/SkillControl.content",
+        "content": "Pages/Execution.content",
         "icon": "%tr%TR_Icon_Skills_normal%/tr%",
         "iconActive": "%tr%TR_Icon_Skills_active%/tr%",
         "iconPressed": "%tr%TR_Icon_Skills_pressed%/tr%",
-        "id": "Skills",
-        "name": "%l%L_Skills%/l%"
+        "id": "Execution",
+        "name": "Execution"
     },
     {
         "content": "Pages/Recipe.content",
@@ -218,7 +234,7 @@
         "iconActive": "%tr%TR_Icon_Diagnostics_active%/tr%",
         "iconPressed": "%tr%TR_Icon_Diagnostics_pressed%/tr%",
         "id": "Events",
-        "name": "Active Alarms"
+        "name": "Event history"
     },
     {
         "content": "Pages/Diagnostics.content",

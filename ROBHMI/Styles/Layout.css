@@ -1,0 +1,68 @@
+/* V2 layout geometry. Keep colors in the themes and font sizing in Controls.css. */
+:root {
+    --hmi-layout-gap: clamp(6px, 0.6vw, 12px);
+    --hmi-layout-padding: clamp(8px, 1vw, 16px);
+    --hmi-layout-row-min: 36px;
+    --hmi-layout-row-max: 48px;
+    --hmi-layout-row-height: clamp(var(--hmi-layout-row-min), 3.8vh, var(--hmi-layout-row-max));
+    --hmi-layout-button-min: 44px;
+    --hmi-layout-button-max: 64px;
+    --hmi-layout-button-height: clamp(var(--hmi-layout-button-min), 5vh, var(--hmi-layout-button-max));
+    --hmi-layout-title-height: clamp(40px, 4.8vh, 56px);
+    --hmi-layout-message-height: clamp(64px, 10vh, 120px);
+    --hmi-layout-history-height: clamp(280px, 65vh, 980px);
+    --hmi-layout-table-height: clamp(180px, 30vh, 360px);
+    --hmi-layout-pair-min-width: 240px;
+    --hmi-layout-command-min-width: 156px;
+    --hmi-layout-label-factor: 1.3fr;
+    --hmi-layout-value-factor: 1fr;
+}
+
+/* GridContainer tracks reflow naturally; ResponsiveLayout syncs their content
+   heights with the framework so nested UserControlHosts can size to content. */
+[data-hmi-layout-grid] {
+    box-sizing: border-box;
+    min-width: 0;
+    height: max-content !important;
+    grid-auto-rows: max-content !important;
+    gap: var(--hmi-layout-gap) !important;
+    align-content: start !important;
+    align-items: start !important;
+    justify-items: stretch !important;
+    overflow: visible !important;
+}
+[data-hmi-layout-grid] > [data-tchmi-type] {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100% !important;
+}
+[data-hmi-layout-grid="section"] {
+    padding: var(--hmi-layout-padding);
+}
+[data-hmi-layout-grid="pair"] {
+    grid-template-columns: minmax(0, var(--hmi-layout-label-factor)) minmax(0, var(--hmi-layout-value-factor)) !important;
+    gap: calc(var(--hmi-layout-gap) / 2) !important;
+}
+
+[data-hmi-layout-cell="row"],
+[data-hmi-layout-cell="message"] {
+    height: var(--hmi-layout-row-height) !important;
+}
+[data-hmi-layout-cell="button"] {
+    height: var(--hmi-layout-button-height) !important;
+}
+[data-hmi-layout-cell="title"] {
+    height: var(--hmi-layout-title-height) !important;
+}
+[data-hmi-layout-cell="message"][id$="ReceiptReason"],
+[data-hmi-layout-cell="message"][id$="CameraResponse"] {
+    height: var(--hmi-layout-message-height) !important;
+}
+
+/* Feature tables remain bounded and scroll internally. */
+[data-hmi-layout-cell="table"] {
+    height: var(--hmi-layout-table-height) !important;
+}
+
+[data-hmi-layout-cell="history"] { height: var(--hmi-layout-history-height) !important; }
+[data-hmi-layout-cell="detail"] { height: var(--hmi-layout-message-height) !important; }

@@ -546,6 +546,413 @@
   </Target>
   <Import Project="..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets" Condition="Exists('..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets')" />
   <ItemGroup>
+    <Folder Include="UserControl\Devices" />
+    <Folder Include="UserControl\Devices\Motion" />
+    <Folder Include="UserControl\Devices\Tool" />
+    <Folder Include="UserControl\Devices\Camera" />
+    <Content Include="UserControl\Devices\UC_Device.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Devices\UC_Device.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Devices\UC_Device.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Devices\Motion\UC_MotionDevice.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Devices\Motion\UC_MotionDevice.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Devices\Motion\UC_MotionDevice.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Devices\Motion\UC_ActualPosition.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Devices\Motion\UC_ActualPosition.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Devices\Motion\UC_ActualPosition.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Devices\Motion\UC_Robot.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Devices\Motion\UC_Robot.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Devices\Motion\UC_Robot.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Devices\Motion\UC_Manipulator.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Devices\Motion\UC_Manipulator.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Devices\Motion\UC_Manipulator.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Devices\Motion\UC_Axis.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Devices\Motion\UC_Axis.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Devices\Motion\UC_Axis.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Devices\Tool\UC_Tool.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Devices\Tool\UC_Tool.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Devices\Tool\UC_Tool.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Devices\Tool\UC_Gripper.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Devices\Tool\UC_Gripper.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Devices\Tool\UC_Gripper.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Devices\Camera\UC_Camera.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Devices\Camera\UC_Camera.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Devices\Camera\UC_Camera.usercontrol</DependentUpon>
+    </Content>
+    <Folder Include="UserControl\Common" />
+    <Content Include="UserControl\Parameters\UC_PoseEditor.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_PoseEditor.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Parameters\UC_PoseEditor.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_JointEditor.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_JointEditor.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Parameters\UC_JointEditor.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_TargetEditor.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_TargetEditor.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Parameters\UC_TargetEditor.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_MotionParameters.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_MotionParameters.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Parameters\UC_MotionParameters.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_JogParameters.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_JogParameters.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Parameters\UC_JogParameters.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_PalletParameters.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_PalletParameters.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Parameters\UC_PalletParameters.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_PointEditor.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_PointEditor.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Parameters\UC_PointEditor.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_CameraParameters.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_CameraParameters.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Parameters\UC_CameraParameters.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_ToolParameters.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Parameters\UC_ToolParameters.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Parameters\UC_ToolParameters.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Diagnostics\UC_DiagnosticSummary.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Diagnostics\UC_DiagnosticSummary.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Diagnostics\UC_DiagnosticSummary.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Diagnostics\UC_DiagnosticFilter.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Diagnostics\UC_DiagnosticFilter.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Diagnostics\UC_DiagnosticFilter.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Diagnostics\UC_DiagnosticList.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Diagnostics\UC_DiagnosticList.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Diagnostics\UC_DiagnosticList.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Diagnostics\UC_DiagnosticDetails.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Diagnostics\UC_DiagnosticDetails.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Diagnostics\UC_DiagnosticDetails.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Diagnostics\UC_Diagnostics.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Diagnostics\UC_Diagnostics.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Diagnostics\UC_Diagnostics.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Diagnostics\UC_EventHistory.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Diagnostics\UC_EventHistory.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Diagnostics\UC_EventHistory.usercontrol</DependentUpon>
+    </Content>
+    <Folder Include="UserControl\Diagnostics" />
+    <Content Include="Scripts\DiagnosticsManager.js">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Common\Status_Execution.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Common\Status_Execution.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Common\Status_Execution.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Common\Commands_Execution.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Common\Commands_Execution.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Common\Commands_Execution.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Common\UC_ExecutionResult.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Common\UC_ExecutionResult.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Common\UC_ExecutionResult.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Common\UC_Executable.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Common\UC_Executable.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Common\UC_Executable.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Sequence\UC_SequenceContext.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Sequence\UC_SequenceContext.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Sequence\UC_SequenceContext.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Sequence\UC_SequenceChildren.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Sequence\UC_SequenceChildren.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Sequence\UC_SequenceChildren.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Sequence\UC_SequenceFailure.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Sequence\UC_SequenceFailure.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Sequence\UC_SequenceFailure.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Sequence\UC_Sequence.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Sequence\UC_Sequence.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Sequence\UC_Sequence.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_Skill.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_Skill.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Skills\UC_Skill.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Procedures\UC_Procedure.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Procedures\UC_Procedure.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Procedures\UC_Procedure.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Processes\UC_Process.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Processes\UC_Process.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Processes\UC_Process.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\UC_ExecutionWorkspace.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\UC_ExecutionWorkspace.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\UC_ExecutionWorkspace.usercontrol</DependentUpon>
+    </Content>
+    <Folder Include="UserControl\Execution" />
+    <Folder Include="UserControl\Execution\Common" />
+    <Folder Include="UserControl\Execution\Procedures" />
+    <Folder Include="UserControl\Execution\Processes" />
+    <Folder Include="UserControl\Execution\Sequence" />
+    <Folder Include="UserControl\Execution\Skills" />
+    <Content Include="Scripts\ExecutionCatalog.js">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\ExecutionManager.js">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\ExecutionRegistry.js">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\Execution.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Context\UC_DeviceWorkspace.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Context\UC_DeviceWorkspace.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Context\UC_DeviceWorkspace.usercontrol</DependentUpon>
+    </Content>
+    <Folder Include="UserControl\Context" />
+    <Folder Include="UserControl\Parameters" />
+    <Content Include="Scripts\DeviceCatalog.js">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\DraftManager.js">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\DeviceManager.js">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\DeviceRegistry.js">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Features\UC_Feature.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Features\UC_Feature.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Features\UC_Feature.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Features\Communication\UC_Communication.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Features\Communication\UC_Communication.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Features\Communication\UC_Communication.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Features\Communication\UC_UnitCommunication.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Features\Communication\UC_UnitCommunication.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Features\Communication\UC_UnitCommunication.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Features\Motion\UC_MotionManager.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Features\Motion\UC_MotionManager.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Features\Motion\UC_MotionManager.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Features\Safety\UC_RobotSafety.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Features\Safety\UC_RobotSafety.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Features\Safety\UC_RobotSafety.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Features\Points\UC_PointManager.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Features\Points\UC_PointManager.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Features\Points\UC_PointManager.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Features\Points\UC_PalletManager.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Features\Points\UC_PalletManager.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Features\Points\UC_PalletManager.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Features\Jog\UC_Jog.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Features\Jog\UC_Jog.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Features\Jog\UC_Jog.usercontrol</DependentUpon>
+    </Content>
+    <Folder Include="UserControl\Features" />
+    <Folder Include="UserControl\Features\Communication" />
+    <Folder Include="UserControl\Features\Jog" />
+    <Folder Include="UserControl\Features\Motion" />
+    <Folder Include="UserControl\Features\Points" />
+    <Folder Include="UserControl\Features\Safety" />
+    <Content Include="UserControl\Common\Status_Component.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Common\Status_Component.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Common\Status_Component.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Common\Status_ComponentRecovery.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Common\Status_ComponentRecovery.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Common\Status_ComponentRecovery.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Common\UC_RequestResult.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Common\UC_RequestResult.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Common\UC_RequestResult.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Common\UC_Messenger.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Common\UC_Messenger.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Common\UC_Messenger.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Common\Commands_Component.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Common\Commands_Component.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Common\Commands_Component.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Common\UC_Component.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Common\UC_Component.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Common\UC_Component.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="Scripts\RequestManager.js">
+      <SubType>Content</SubType>
+    </Content>
     <Content Include="UserControl\Commands_Base.usercontrol">
       <SubType>Content</SubType>
     </Content>
@@ -721,7 +1128,13 @@
     <Content Include="Scripts\ResponsiveText.js">
       <SubType>Content</SubType>
     </Content>
+    <Content Include="Scripts\ResponsiveLayout.js">
+      <SubType>Content</SubType>
+    </Content>
     <Content Include="Styles\Controls.css">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Styles\Layout.css">
       <SubType>Content</SubType>
     </Content>
     <Folder Include="Styles" />

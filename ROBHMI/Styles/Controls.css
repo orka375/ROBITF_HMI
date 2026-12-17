@@ -1,5 +1,5 @@
 /* Shared UI vocabulary. Assign unprefixed names through Class Names.
-   Geometry remains in TwinCAT attributes/grid options, never in these classes. */
+   V2 geometry is defined separately in Layout.css. */
 :root {
     --hmi-font-min: 12;
     --hmi-text-size: 14;

@@ -1,0 +1,25 @@
+{
+  "parameters": [
+    {
+      "allowSymbolExpressionsInObject": false,
+      "requiredOnCompile": false,
+      "bindable": true,
+      "propertySetterName": "setCOMPONENT_PATH",
+      "propertyGetterName": "getCOMPONENT_PATH",
+      "refTo": "",
+      "name": "data-tchmi-component_path",
+      "displayName": "COMPONENT_PATH",
+      "visible": true,
+      "type": "tchmi:general#/definitions/String",
+      "category": "",
+      "description": "",
+      "readOnly": false,
+      "heritable": true,
+      "propertyName": "COMPONENT_PATH",
+      "defaultValue": ""
+    }
+  ],
+  "virtualRights": [],
+  "$schema": "./../../../Packages/Beckhoff.TwinCAT.HMI.Framework.14.6.3/runtimes/native1.12-tchmi/Schema/UserControlConfig.Schema.json",
+  "description": ""
+}

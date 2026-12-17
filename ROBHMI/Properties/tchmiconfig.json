@@ -52,6 +52,31 @@
   },
   "dependencyFiles": [
     {
+      "name": "Scripts/DeviceCatalog.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
+      "name": "Scripts/DraftManager.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
+      "name": "Scripts/DeviceManager.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
+      "name": "Scripts/DeviceRegistry.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
+      "name": "Scripts/RequestManager.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
       "name": "Fonts/Fonts.css",
       "description": "",
       "type": "Stylesheet"
@@ -67,12 +92,42 @@
       "type": "JavaScript"
     },
     {
+      "name": "Scripts/ExecutionCatalog.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
+      "name": "Scripts/ExecutionManager.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
+      "name": "Scripts/ExecutionRegistry.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
+      "name": "Scripts/DiagnosticsManager.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
       "name": "Scripts/ResponsiveText.js",
       "description": "",
       "type": "JavaScript"
     },
     {
+      "name": "Scripts/ResponsiveLayout.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
       "name": "Styles/Controls.css",
+      "description": "",
+      "type": "Stylesheet"
+    },
+    {
+      "name": "Styles/Layout.css",
       "description": "",
       "type": "Stylesheet"
     },
@@ -83,6 +138,159 @@
     }
   ],
   "userControls": [
+    {
+      "url": "UserControl/Execution/Common/Status_Execution.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Common/Commands_Execution.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Common/UC_ExecutionResult.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Common/UC_Executable.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Sequence/UC_SequenceContext.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Sequence/UC_SequenceChildren.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Sequence/UC_SequenceFailure.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Sequence/UC_Sequence.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Skills/UC_Skill.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Procedures/UC_Procedure.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Processes/UC_Process.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/UC_ExecutionWorkspace.usercontrol"
+    },
+    {
+      "url": "UserControl/Diagnostics/UC_DiagnosticSummary.usercontrol"
+    },
+    {
+      "url": "UserControl/Diagnostics/UC_DiagnosticFilter.usercontrol"
+    },
+    {
+      "url": "UserControl/Diagnostics/UC_DiagnosticList.usercontrol"
+    },
+    {
+      "url": "UserControl/Diagnostics/UC_DiagnosticDetails.usercontrol"
+    },
+    {
+      "url": "UserControl/Diagnostics/UC_Diagnostics.usercontrol"
+    },
+    {
+      "url": "UserControl/Diagnostics/UC_EventHistory.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_PoseEditor.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_JointEditor.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_TargetEditor.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_MotionParameters.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_JogParameters.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_PalletParameters.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_PointEditor.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_CameraParameters.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_ToolParameters.usercontrol"
+    },
+    {
+      "url": "UserControl/Context/UC_DeviceWorkspace.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/UC_Feature.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Communication/UC_Communication.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Communication/UC_UnitCommunication.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Motion/UC_MotionManager.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Safety/UC_RobotSafety.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Points/UC_PointManager.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Points/UC_PalletManager.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Jog/UC_Jog.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/UC_Device.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Motion/UC_MotionDevice.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Motion/UC_ActualPosition.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Motion/UC_Robot.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Motion/UC_Manipulator.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Motion/UC_Axis.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Tool/UC_Tool.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Tool/UC_Gripper.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Camera/UC_Camera.usercontrol"
+    },
+    {
+      "url": "UserControl/Common/Status_Component.usercontrol"
+    },
+    {
+      "url": "UserControl/Common/Status_ComponentRecovery.usercontrol"
+    },
+    {
+      "url": "UserControl/Common/UC_RequestResult.usercontrol"
+    },
+    {
+      "url": "UserControl/Common/UC_Messenger.usercontrol"
+    },
+    {
+      "url": "UserControl/Common/Commands_Component.usercontrol"
+    },
+    {
+      "url": "UserControl/Common/UC_Component.usercontrol"
+    },
     {
       "url": "UserControl/Commands_Base.usercontrol"
     },
@@ -182,6 +390,7 @@
   ],
   "controls": [],
   "content": [
+    {"url": "Pages/Execution.content", "preload": false, "keepAlive": false, "loadSync": false, "preloadBindings": false},
     {
       "url": "Pages/Diagnostics.content",
       "preload": false,
@@ -257,6 +466,12 @@
   "userFunctions": [],
   "symbols": {
     "internal": {
+      "V2_DiagnosticHeader": {
+        "value": "Diagnostics: waiting for PLC",
+        "type": "tchmi:general#/definitions/String",
+        "persist": false,
+        "readonly": false
+      },
       "MediaQueryList": {
         "value": [
           {
