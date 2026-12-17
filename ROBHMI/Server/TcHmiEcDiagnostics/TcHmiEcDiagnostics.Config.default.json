@@ -1,0 +1,30 @@
+{
+    "devices": {
+        "Device1": {
+            "enabled": true,
+            "masterNetId": "192.168.250.100.2.1",
+            "targetNetId": "192.168.250.100.1.1"
+        }
+    },
+    "runtimeStateCheckTimeout": "PT5S",
+    "timeout": "PT5S",
+    "updateIntervals": {
+        "MasterList": 1000,
+        "MasterOnlineInfo": 300,
+        "ProcessDataValues": 1000,
+        "Slaves": 1000,
+        "SlavesOnlineInfo": 1000
+    },
+    "vendorsOverwrite": {
+        "1": {
+            "devices": [],
+            "longName": "EtherCAT Technology Group",
+            "shortName": "ETG"
+        },
+        "2": {
+            "devices": [],
+            "longName": "Beckhoff Automation GmbH & Co. KG",
+            "shortName": "Beckhoff"
+        }
+    }
+}

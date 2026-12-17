@@ -1,0 +1,42 @@
+<div id="UC_Tool" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControl" data-tchmi-top="0" data-tchmi-left="0" data-tchmi-creator-viewport-width="500" data-tchmi-creator-viewport-height="500" data-tchmi-right="0" data-tchmi-width-mode="Parent" data-tchmi-bottom="0" data-tchmi-height-mode="Parent" data-hmi-scroll="true">
+<div id="TcHmiGrid_11" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-right="0" data-tchmi-bottom="0">
+
+<script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">[{"height":40,"heightMode":"Value","heightUnit":"px"},{"height":8,"heightMode":"Value","heightUnit":"px"},{"height":48,"heightMode":"Value","heightUnit":"px"},{"height":8,"heightMode":"Value","heightUnit":"px"},{"height":452,"heightMode":"Value","heightUnit":"px"},{"height":1,"heightMode":"Value","heightUnit":"factor"}]</script>
+<div id="UC_ToolControl_1" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="4" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-target-user-control="UserControl/UC_ToolControl.usercontrol" data-tchmi-b_s="%pp%B_S%/pp%" data-tchmi-tool_s="%pp%TOOL_S%/pp%" data-tchmi-tool_c="%pp%TOOL_C|BindingMode=TwoWay%/pp%" data-tchmi-visibility="%f%%pp%ToolCount%/pp% > 0 ? 'Visible' : 'Collapsed'%/f%" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-b_dbg="%pp%B_DBG|BindingMode=TwoWay%/pp%">
+</div>
+<div id="ToolSelector_1" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiCombobox" data-tchmi-grid-row-index="2" data-tchmi-grid-column-index="0" data-tchmi-left="8" data-tchmi-top="0" data-tchmi-right="8" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-visibility="%f%%pp%ToolCount%/pp% > 0 ? 'Visible' : 'Collapsed'%/f%" data-tchmi-selected-id="%pp%SelectedToolId|BindingMode=TwoWay%/pp%" data-tchmi-auto-select-text="False" data-tchmi-allow-text-input="False"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+<script data-tchmi-target-attribute="data-tchmi-src-data" type="application/json">
+[
+  {
+    "id": 1,
+    "text": "%s%HMI_AvailableToolList[0]::text%/s%"
+  },
+  {
+    "id": 2,
+    "text": "%s%HMI_AvailableToolList[1]::text%/s%"
+  },
+  {
+    "id": 3,
+    "text": "%s%HMI_AvailableToolList[2]::text%/s%"
+  },
+  {
+    "id": 4,
+    "text": "%s%HMI_AvailableToolList[3]::text%/s%"
+  },
+  {
+    "id": 5,
+    "text": "%s%HMI_AvailableToolList[4]::text%/s%"
+  },
+  {
+    "id": 6,
+    "text": "%s%HMI_AvailableToolList[5]::text%/s%"
+  }
+]
+</script>
+
+</div>
+<div id="TcHmiTextblock_11" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-text="Tool" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-word-wrap="True" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-grid-row-index="0">
+</div>
+</div>
+</div>
+

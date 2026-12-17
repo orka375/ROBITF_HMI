@@ -1,0 +1,500 @@
+<div id="UC_PointManager" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControl" data-tchmi-top="0" data-tchmi-left="0" data-tchmi-creator-viewport-width="1200" data-tchmi-creator-viewport-height="800" data-tchmi-creator-locked="True" data-tchmi-right="0" data-tchmi-width-mode="Parent" data-tchmi-bottom="0" data-tchmi-height-mode="Parent" data-hmi-scroll="true">
+
+     
+
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-surface","hmi-panel"]</script>
+
+  <div id="TcHmiGrid_18" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-right="0" data-tchmi-height="752" data-tchmi-height-unit="px" data-tchmi-height-mode="Value" data-tchmi-width-mode="Parent" data-hmi-point-scroll-content="true">
+<script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">[{"height":708,"heightMode":"Value","heightUnit":"px"},{"height":4,"heightMode":"Value","heightUnit":"px"},{"height":40,"heightMode":"Value","heightUnit":"px"}]</script>
+<div id="PointManagerStatus" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="2" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="%s%HMI_SelectedUnit::rPointManager::sLastOperation%/s%" data-tchmi-text-horizontal-alignment="Left" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+    </div>
+<div id="PointManagerGrid" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-grid-row-index="0" data-tchmi-grid-column-index="0">
+<script data-tchmi-target-attribute="data-tchmi-column-options" type="application/json">
+[
+  {
+    "width": 4.0,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  },
+  {
+    "width": 8.0,
+    "widthMode": "Value",
+    "widthUnit": "px"
+  },
+  {
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  }
+]
+</script>
+
+    
+
+    <!-- Top row: select/load/create/file-read -->
+    <div id="TcHmiGrid_15" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-grid-column-index="2" data-tchmi-right="0" data-tchmi-bottom="0">
+
+<script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">[{"height":1,"heightMode":"Value","heightUnit":"factor","maxHeight":"%f%%i%MaxRowHeight%/i%%/f%","overflow":false},{"height":"%i%HMI_GridGap%/i%","heightMode":"Value","heightUnit":"px"},{"height":1,"heightMode":"Value","heightUnit":"factor","maxHeight":"%f%%i%MaxRowHeight%/i%%/f%"},{"height":"%i%HMI_GridGap%/i%","heightMode":"Value","heightUnit":"px"},{"height":1,"heightMode":"Value","heightUnit":"factor","maxHeight":"%f%%i%MaxRowHeight%/i%%/f%"},{"height":"%i%HMI_GridGap%/i%","heightMode":"Value","heightUnit":"px"},{"height":1,"heightMode":"Value","heightUnit":"factor","maxHeight":"%f%%i%MaxRowHeight%/i%%/f%"},{"height":"%i%HMI_GridGap%/i%","heightMode":"Value","heightUnit":"px"},{"height":1,"heightMode":"Value","heightUnit":"factor","maxHeight":"%f%%i%MaxRowHeight%/i%%/f%"}]</script>
+<div id="PointManagerSaveAllButton" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="8" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="SAVE TO FILE" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-creator-locked="True">
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-action"]</script>
+    <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onPressed",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%HMI_SelectedUnit::rPointManager_C::bCmdSaveFile%/s%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": true
+        },
+        "asyncWait": true
+      }
+    ]
+  },
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onReleased",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%HMI_SelectedUnit::rPointManager_C::bCmdSaveFile%/s%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": false
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]</script>
+
+</div>
+<div id="PointManagerSavePointButton" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="6" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="SAVE EDITS" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-creator-locked="True">
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-action"]</script>
+    <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onPressed",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%HMI_SelectedUnit::rPointManager_C::bCmdSave%/s%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": true
+        },
+        "asyncWait": true
+      }
+    ]
+  },
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onReleased",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%HMI_SelectedUnit::rPointManager_C::bCmdSave%/s%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": false
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]</script>
+
+</div>
+<div id="PointManagerLoadPointButton" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="4" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="DISCARD EDITS" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-creator-locked="True">
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-action"]</script>
+    <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onPressed",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%HMI_SelectedUnit::rPointManager_C::bCmdLoad%/s%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": true
+        },
+        "asyncWait": true
+      }
+    ]
+  },
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onReleased",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%HMI_SelectedUnit::rPointManager_C::bCmdLoad%/s%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": false
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]</script>
+
+</div>
+<div id="PointManagerCreateButton" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="2" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="CREATE" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-creator-locked="True">
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-action"]</script>
+    <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onPressed",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%HMI_SelectedUnit::rPointManager_C::bCmdNew%/s%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": true
+        },
+        "asyncWait": true
+      }
+    ]
+  },
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onReleased",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%HMI_SelectedUnit::rPointManager_C::bCmdNew%/s%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": false
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]</script>
+
+</div>
+<div id="PointManagerLoadFileButton" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="READ FILE" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-creator-locked="True">
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-action"]</script>
+    <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onPressed",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%HMI_SelectedUnit::rPointManager_C::bCmdLoadFile%/s%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": true
+        },
+        "asyncWait": true
+      }
+    ]
+  },
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onReleased",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%HMI_SelectedUnit::rPointManager_C::bCmdLoadFile%/s%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": false
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]</script>
+
+</div>
+</div>
+
+    
+    
+    
+    
+    <!-- Main comparison grid: edited point vs stored RAM-array point -->
+    
+    <!-- Edit actions -->
+    
+    
+    
+    
+    <!-- Bottom status + file save -->
+    
+    
+    
+  
+<script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">
+[
+  {
+    "height": 1,
+    "heightUnit": "factor",
+    "heightMode": "Value",
+    "overflow": false
+  }
+]
+</script>
+<div id="TcHmiGrid_16" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-right="0" data-tchmi-bottom="0">
+<script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">[{"height":56,"heightMode":"Value","heightUnit":"px"},{"height":8,"heightMode":"Value","heightUnit":"px"},{"height":524,"heightMode":"Value","heightUnit":"px"},{"height":8,"heightMode":"Value","heightUnit":"px"},{"height":56,"heightMode":"Value","heightUnit":"px"}]</script>
+<div id="PointManagerPointSelector" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiCombobox" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-selected-id="%s%HMI_SelectedUnit::rPointManager_C::nSelectedPointId|BindingMode=TwoWay%/s%" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-src-data="%s%HMI_SelectedPointList%/s%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+          
+    </div>
+<div id="PointManagerPointGrid" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="2" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+
+      <script data-tchmi-target-attribute="data-tchmi-column-options" type="application/json">
+      [
+        { "width": 0.4, "widthMode": "Value", "widthUnit": "factor" },
+        { "width": 1.0, "widthMode": "Value", "widthUnit": "factor" },
+        { "width": 1.0, "widthMode": "Value", "widthUnit": "factor" }
+      ]
+      </script>
+
+      <script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">[{"height":44,"heightMode":"Value","heightUnit":"px"},{"height":4,"heightMode":"Value","heightUnit":"px"},{"height":44,"heightMode":"Value","heightUnit":"px"},{"height":4,"heightMode":"Value","heightUnit":"px"},{"height":44,"heightMode":"Value","heightUnit":"px"},{"height":4,"heightMode":"Value","heightUnit":"px"},{"height":44,"heightMode":"Value","heightUnit":"px"},{"height":4,"heightMode":"Value","heightUnit":"px"},{"height":44,"heightMode":"Value","heightUnit":"px"},{"height":4,"heightMode":"Value","heightUnit":"px"},{"height":44,"heightMode":"Value","heightUnit":"px"},{"height":4,"heightMode":"Value","heightUnit":"px"},{"height":44,"heightMode":"Value","heightUnit":"px"},{"height":4,"heightMode":"Value","heightUnit":"px"},{"height":44,"heightMode":"Value","heightUnit":"px"},{"height":4,"heightMode":"Value","heightUnit":"px"},{"height":44,"heightMode":"Value","heightUnit":"px"},{"height":4,"heightMode":"Value","heightUnit":"px"},{"height":44,"heightMode":"Value","heightUnit":"px"},{"height":4,"heightMode":"Value","heightUnit":"px"},{"height":44,"heightMode":"Value","heightUnit":"px"}]</script>
+
+      
+      <div id="PointManagerJointRefLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="20" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="Joint ref." data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+      <div id="PointManagerUseJointRef" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiCheckbox" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="20" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="Use taught joints" data-tchmi-state-symbol="%s%HMI_SelectedUnit::rPointManager_C::bUseJoints%/s%" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"></div>
+      <div id="PointManagerJointRefValid" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="2" data-tchmi-grid-row-index="20" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="%s%HMI_SelectedUnit::rPointManager_C::editedPoint::bJointsValid%/s%" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script></div>
+<div id="PointManagerEditedHeader" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="Edited" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script>
+      </div>
+
+      <div id="PointManagerStoredHeader" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="2" data-tchmi-grid-row-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="Stored (RAM array)" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script>
+      </div>
+
+      <!-- ID: display only on both sides; never editable -->
+      <div id="PointManagerIdLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="2" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="ID" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script>
+      </div>
+      <div id="PointManagerIdEdited" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="2" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="%s%HMI_SelectedUnit::rPointManager_C::editedPoint::id%/s%" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+      </div>
+      <div id="PointManagerIdStored" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="2" data-tchmi-grid-row-index="2" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="%s%HMI_SelectedUnit::rPointManager::loadedPoint::id%/s%" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+      </div>
+
+      <!-- Name: only editedPoint.name is writable -->
+      <div id="PointManagerNameLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="4" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="Name" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script>
+      </div>
+      <div id="PointManagerNameInput" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiInput" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="4" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="%s%HMI_SelectedUnit::rPointManager_C::editedPoint::name|BindingMode=TwoWay%/s%" data-tchmi-input-processing-point="InteractionFinished" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+      </div>
+      <div id="PointManagerNameStored" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="2" data-tchmi-grid-row-index="4" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="%s%HMI_SelectedUnit::rPointManager::loadedPoint::name%/s%" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+      </div>
+
+      <!-- X -->
+      <div id="PointManagerXLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="6" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="X [mm]" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+            <div id="PointManagerXStored" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="2" data-tchmi-grid-row-index="6" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="%f%FormatString('{0|.2f}', %s%HMI_SelectedUnit::rPointManager::loadedPoint::x%/s%)%/f%" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script></div>
+
+      <!-- Y -->
+      <div id="PointManagerYLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="8" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="Y [mm]" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+            <div id="PointManagerYStored" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="2" data-tchmi-grid-row-index="8" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="%f%FormatString('{0|.2f}', %s%HMI_SelectedUnit::rPointManager::loadedPoint::y%/s%)%/f%" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script></div>
+
+      <!-- Z -->
+      <div id="PointManagerZLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="10" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="Z [mm]" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+            <div id="PointManagerZStored" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="2" data-tchmi-grid-row-index="10" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="%f%FormatString('{0|.2f}', %s%HMI_SelectedUnit::rPointManager::loadedPoint::z%/s%)%/f%" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script></div>
+
+      <!-- Rx -->
+      <div id="PointManagerRxLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="12" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="Rx [deg]" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+            <div id="PointManagerRxStored" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="2" data-tchmi-grid-row-index="12" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="%f%FormatString('{0|.2f}', %s%HMI_SelectedUnit::rPointManager::loadedPoint::rx%/s%)%/f%" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script></div>
+
+      <!-- Ry -->
+      <div id="PointManagerRyLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="14" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="Ry [deg]" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+            <div id="PointManagerRyStored" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="2" data-tchmi-grid-row-index="14" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="%f%FormatString('{0|.2f}', %s%HMI_SelectedUnit::rPointManager::loadedPoint::ry%/s%)%/f%" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script></div>
+
+      <!-- Rz -->
+      <div id="PointManagerRzLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="16" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="Rz [deg]" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+            <div id="PointManagerRzStored" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="2" data-tchmi-grid-row-index="16" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="%f%FormatString('{0|.2f}', %s%HMI_SelectedUnit::rPointManager::loadedPoint::rz%/s%)%/f%" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script></div>
+
+               <!-- Reference frame request is PLC-validated; never relabel edited coordinates directly. -->
+               <div id="PointManagerReferenceFrameLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="18" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="Frame" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script>
+               </div>
+               <div id="PointManagerReferenceFrameEdited" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiCombobox" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="18" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-selected-id="%s%HMI_SelectedUnit::rPointManager_C::eRequestedFrame%/s%" data-tchmi-allow-text-input="False" data-tchmi-auto-select-text="False" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+                    <script data-tchmi-target-attribute="data-tchmi-src-data" type="application/json">[{"id":0,"text":"BRF","value":0},{"id":1,"text":"WRF","value":1},{"id":3,"text":"CRF","value":3}]</script>
+                     <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onSelectionChanged",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%HMI_SelectedUnit::rPointManager_C::eRequestedFrame%/s%",
+        "value": {
+          "objectType": "Symbol",
+          "valueType": "tchmi:general#/definitions/Number",
+          "symbolExpression": "%ctrl%PointManagerReferenceFrameEdited::SelectedId%/ctrl%"
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]</script>
+               </div>
+               <div id="PointManagerReferenceFrameStored" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiCombobox" data-tchmi-grid-column-index="2" data-tchmi-grid-row-index="18" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-selected-id="%s%HMI_SelectedUnit::rPointManager::loadedPoint::ref_frame%/s%" data-tchmi-is-enabled="False" data-tchmi-allow-text-input="False" data-tchmi-auto-select-text="False" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+                    <script data-tchmi-target-attribute="data-tchmi-src-data" type="application/json">[{"id":0,"text":"BRF","value":0},{"id":1,"text":"WRF","value":1},{"id":3,"text":"CRF","value":3},{"id":2,"text":"TRF (legacy)","value":2}]</script>
+               </div>
+
+    <div id="TcHmiTextbox_Y" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextbox" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="8" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-horizontal-scroll="Auto" data-tchmi-vertical-scroll="Auto" data-tchmi-reset-to-last-valid-value="True" data-tchmi-text="%s%HMI_SelectedUnit::rPointManager_C::editedPoint::y|BindingMode=TwoWay%/s%" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-input-processing-point="InteractionFinished" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text-horizontal-alignment="Right" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+<script data-tchmi-target-attribute="data-tchmi-content-padding" type="application/json">
+{
+  "top": 3,
+  "right": 3,
+  "bottom": 3,
+  "left": 3
+}
+</script>
+
+</div>
+<div id="TcHmiTextbox_Z" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextbox" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="10" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-horizontal-scroll="Auto" data-tchmi-vertical-scroll="Auto" data-tchmi-reset-to-last-valid-value="True" data-tchmi-text="%s%HMI_SelectedUnit::rPointManager_C::editedPoint::z|BindingMode=TwoWay%/s%" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-input-processing-point="InteractionFinished" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text-horizontal-alignment="Right" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+<script data-tchmi-target-attribute="data-tchmi-content-padding" type="application/json">
+{
+  "top": 3,
+  "right": 3,
+  "bottom": 3,
+  "left": 3
+}
+</script>
+
+</div>
+<div id="TcHmiTextbox_RX" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextbox" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="12" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-horizontal-scroll="Auto" data-tchmi-vertical-scroll="Auto" data-tchmi-reset-to-last-valid-value="True" data-tchmi-text="%s%HMI_SelectedUnit::rPointManager_C::editedPoint::rx|BindingMode=TwoWay%/s%" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-input-processing-point="InteractionFinished" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text-horizontal-alignment="Right" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+<script data-tchmi-target-attribute="data-tchmi-content-padding" type="application/json">
+{
+  "top": 3,
+  "right": 3,
+  "bottom": 3,
+  "left": 3
+}
+</script>
+
+</div>
+<div id="TcHmiTextbox_RZ" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextbox" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="16" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-horizontal-scroll="Auto" data-tchmi-vertical-scroll="Auto" data-tchmi-reset-to-last-valid-value="True" data-tchmi-text="%s%HMI_SelectedUnit::rPointManager_C::editedPoint::rz|BindingMode=TwoWay%/s%" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-input-processing-point="InteractionFinished" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text-horizontal-alignment="Right" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+<script data-tchmi-target-attribute="data-tchmi-content-padding" type="application/json">
+{
+  "top": 3,
+  "right": 3,
+  "bottom": 3,
+  "left": 3
+}
+</script>
+
+</div>
+<div id="TcHmiTextbox_RY" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextbox" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="14" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-horizontal-scroll="Auto" data-tchmi-vertical-scroll="Auto" data-tchmi-reset-to-last-valid-value="True" data-tchmi-text="%s%HMI_SelectedUnit::rPointManager_C::editedPoint::ry|BindingMode=TwoWay%/s%" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-input-processing-point="InteractionFinished" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text-horizontal-alignment="Right" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+<script data-tchmi-target-attribute="data-tchmi-content-padding" type="application/json">
+{
+  "top": 3,
+  "right": 3,
+  "bottom": 3,
+  "left": 3
+}
+</script>
+
+</div>
+<div id="TcHmiTextbox_X" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextbox" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="6" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-horizontal-scroll="Auto" data-tchmi-vertical-scroll="Auto" data-tchmi-reset-to-last-valid-value="True" data-tchmi-text="%s%HMI_SelectedUnit::rPointManager_C::editedPoint::x|BindingMode=TwoWay%/s%" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-input-processing-point="InteractionFinished" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text-horizontal-alignment="Right" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script>
+<script data-tchmi-target-attribute="data-tchmi-content-padding" type="application/json">
+{
+  "top": 3,
+  "right": 3,
+  "bottom": 3,
+  "left": 3
+}
+</script>
+
+</div>
+</div>
+<div id="TcHmiGrid_17" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="4" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-right="0" data-tchmi-bottom="0">
+
+<script data-tchmi-target-attribute="data-tchmi-column-options" type="application/json">
+[
+  {
+    "overflow": false,
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  },
+  {
+    "width": 8.0,
+    "widthMode": "Value",
+    "widthUnit": "px"
+  },
+  {
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  }
+]
+</script>
+<div id="PointManagerMoveRobotButton" data-tchmi-grid-column-index="2" data-tchmi-grid-column-span="3" data-tchmi-grid-row-index="2" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="MOVE UNIT TO POSITION" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-action"]</script>
+    <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onPressed",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%HMI_SelectedUnit::rPointManager_C::bMoveRobotToEditedPoint%/s%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": true
+        },
+        "asyncWait": true
+      }
+    ]
+  },
+  {
+    "event": "%f%%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onReleased%/f%",
+    "actions": []
+  },
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onMouseClick",
+    "actions": []
+  }
+]</script>
+
+</div>
+<div id="PointManagerRetouchButton" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="2" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="RETOUCH FROM UNIT" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-action"]</script>
+    <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onMouseClick",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%HMI_SelectedUnit::rPointManager_C::bCmdTeach%/s%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": true
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]</script>
+
+</div>
+</div>
+</div>
+</div>
+
+<script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">[{"height":652,"heightMode":"Value","heightUnit":"px"},{"height":8,"heightMode":"Value","heightUnit":"px"},{"height":48,"heightMode":"Value","heightUnit":"px"}]</script>
+</div>
+</div>
+
+

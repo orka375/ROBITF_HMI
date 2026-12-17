@@ -1,0 +1,62 @@
+<div id="Status_Comm" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControl" data-tchmi-top="0" data-tchmi-left="0" data-tchmi-creator-viewport-width="500" data-tchmi-creator-viewport-height="500" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-right="0" data-tchmi-bottom="0" data-hmi-sizing-standard="v1">
+	<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">
+[
+  "hmi-panel"
+]
+</script>
+  
+	<div id="TcHmiGrid_6" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+<script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">[{"height":40,"heightMode":"Value","heightUnit":"px"},{"height":252,"heightMode":"Value","heightUnit":"px"},{"height":48,"heightMode":"Value","heightUnit":"px"},{"height":1,"heightMode":"Value","heightUnit":"factor"}]</script>
+<div id="UserControl1_15" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-target-user-control="UserControl/Status_Base.usercontrol" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-grid-row-index="1" data-tchmi-b_s="%pp%COMM_B_S%/pp%" data-tchmi-b_dbg="%pp%COMM_B_DBG%/pp%">
+</div>
+<div id="StatusCommGrid" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-left="8" data-tchmi-top="0" data-tchmi-right="8" data-tchmi-bottom="8" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-grid-row-index="2" data-tchmi-max-height="%i%MaxRowHeight%/i%">
+		<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-cell"]</script>
+		<script data-tchmi-target-attribute="data-tchmi-column-options" type="application/json">
+[
+  {
+    "minWidth": 60.0,
+    "width": 1.0,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  },
+  {
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  },
+  {
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  },
+  {
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  }
+]
+</script>
+		<script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">
+[
+  {
+    "height": 1.0,
+    "heightMode": "Value",
+    "heightUnit": "factor"
+  }
+]
+</script>
+						    		    						<div id="StatusCommConnectedLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="2" data-tchmi-grid-row-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-text="Connected" data-tchmi-bottom="0" data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-text-horizontal-alignment="Center"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+		<div id="StatusCommConnected" data-tchmi-type="TcHmi.Controls.Beckhoff.Industries.Common.TcHmiIndicatorLight" data-tchmi-grid-column-index="3" data-tchmi-grid-row-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-state-symbol="%pp%COMM_S::_CommunicationConnected%/pp%" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-indicator","hmi-success"]</script>
+
+
+<script data-tchmi-target-attribute="data-tchmi-active-color" type="application/json">
+{
+  "color": "rgba(0, 255, 81, 1)"
+}
+</script>
+</div>
+					</div>
+<div id="TcHmiTextblock_10" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-text="Communication" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-word-wrap="True" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-grid-row-index="0">
+</div>
+</div>
+</div>

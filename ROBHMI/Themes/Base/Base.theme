@@ -1,0 +1,168 @@
+{
+  "controlTypeValues": {
+    "TcHmi.Controls.Beckhoff.TcHmiTextbox": {
+      "attributes": {
+        "TextHorizontalAlignment": "Center"
+      },
+      "themedResources": {}
+    },
+    "TcHmi.Controls.Beckhoff.TcHmiTextblock": {
+      "attributes": {
+        "TextVerticalAlignment": "Center"
+      },
+      "themedResources": {}
+    }
+  },
+  "controlClassValues": {
+    "divider": {
+      "attributes": {
+        "BorderColor": {
+          "color": "#a3b0bb"
+        }
+      },
+      "themedResources": {}
+    },
+    "divider-bottom": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "divider-left": {
+      "attributes": {
+        "BorderColor": {
+          "color": "#A3b0bb"
+        },
+        "BorderWidth": {
+          "left": 0,
+          "right": 1,
+          "top": 0,
+          "bottom": 0,
+          "leftUnit": "px",
+          "rightUnit": "px",
+          "topUnit": "px",
+          "bottomUnit": "px"
+        },
+        "BorderStyle": {
+          "left": "None",
+          "right": "Solid",
+          "top": "None",
+          "bottom": "None"
+        },
+        "BoxShadow": [
+          {
+            "color": {
+              "color": "rgba(0, 0, 0, 0.2)"
+            },
+            "offsetX": 1.0,
+            "offsetXUnit": "px",
+            "offsetY": 0.0,
+            "offsetYUnit": "px",
+            "inset": false,
+            "blur": 8.0,
+            "blurUnit": "px",
+            "spread": 1.0,
+            "spreadUnit": "px"
+          }
+        ]
+      },
+      "themedResources": {}
+    },
+    "divider-right": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "divider-top": {
+      "attributes": {
+        "BorderWidth": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 1,
+          "leftUnit": "px",
+          "rightUnit": "px",
+          "topUnit": "px",
+          "bottomUnit": "px"
+        },
+        "BorderStyle": {
+          "left": "None",
+          "right": "None",
+          "top": "None",
+          "bottom": "Solid"
+        },
+        "BoxShadow": [
+          {
+            "color": {
+              "color": "rgba(0, 0, 0, 0.2)"
+            },
+            "offsetX": 0.0,
+            "offsetXUnit": "px",
+            "offsetY": 1.0,
+            "offsetYUnit": "px",
+            "inset": false,
+            "blur": 8.0,
+            "blurUnit": "px",
+            "spread": 1.0,
+            "spreadUnit": "px"
+          }
+        ]
+      },
+      "themedResources": {}
+    },
+    "hmi-action": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "hmi-cell": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "hmi-danger": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "hmi-header": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "hmi-indicator": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "hmi-info": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "hmi-label": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "hmi-panel": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "hmi-stop": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "hmi-success": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "hmi-surface": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "hmi-title": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "hmi-value": {
+      "attributes": {},
+      "themedResources": {}
+    },
+    "hmi-warning": {
+      "attributes": {},
+      "themedResources": {}
+    }
+  },
+  "$schema": "./../../../Packages/Beckhoff.TwinCAT.HMI.Framework.14.6.3/runtimes/native1.12-tchmi/Schema/ThemeDescription.Schema.json"
+}

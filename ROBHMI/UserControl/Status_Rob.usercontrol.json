@@ -1,0 +1,41 @@
+{
+  "parameters": [
+    {
+      "allowSymbolExpressionsInObject": false,
+      "requiredOnCompile": false,
+      "bindable": true,
+      "propertySetterName": "setUNIT_S",
+      "propertyGetterName": "getUNIT_S",
+      "refTo": "",
+      "name": "data-tchmi-unit_s",
+      "displayName": "UNIT_S",
+      "visible": true,
+      "type": "tchmi:server#/definitions/ADS-PLC1.ST_HMI_UNIT_S",
+      "category": "",
+      "description": "",
+      "readOnly": false,
+      "heritable": true,
+      "propertyName": "UNIT_S"
+    },
+    {
+      "allowSymbolExpressionsInObject": false,
+      "requiredOnCompile": false,
+      "bindable": true,
+      "propertySetterName": "setB_S",
+      "propertyGetterName": "getB_S",
+      "refTo": "",
+      "name": "data-tchmi-b_s",
+      "displayName": "B_S",
+      "visible": true,
+      "type": "tchmi:server#/definitions/ADS-PLC1.ST_HMI_BASE_S",
+      "category": "",
+      "description": "Communication module base status",
+      "readOnly": false,
+      "heritable": true,
+      "propertyName": "B_S"
+    }
+  ],
+  "virtualRights": [],
+  "$schema": "./../../Packages/Beckhoff.TwinCAT.HMI.Framework.14.6.3/runtimes/native1.12-tchmi/Schema/UserControlConfig.Schema.json",
+  "description": ""
+}

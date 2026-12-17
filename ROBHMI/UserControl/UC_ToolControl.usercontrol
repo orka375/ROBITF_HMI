@@ -1,0 +1,115 @@
+<div id="UC_ToolControl" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControl" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-creator-viewport-width="600" data-tchmi-creator-viewport-height="420" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-hmi-scroll="true"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-surface"]</script>
+  <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onInitialized",
+    "actions": [
+      {
+        "objectType": "JavaScript",
+        "active": true,
+        "sourceLines": [
+          "var owner=TcHmi.Controls.get('%ctx%owner::Id%/ctx%');",
+          "var root=owner?owner.getElement():null;",
+          "function child(suffix){var e=root?root.find('[id$=\\\"'+suffix+'\\\"]'):null;return e&&e.length?TcHmi.Controls.get(e.attr('id')):null;}",
+          "var grip=child('ToolGripButton');",
+          "var release=child('ToolReleaseButton');",
+          "new TcHmi.Symbol('%pp%TOOL_S::bSupportsGrip%/pp%').watch(function(d){var en=d&&d.error===TcHmi.Errors.NONE&&!!d.value;if(grip){grip.setIsEnabled(en);}if(release){release.setIsEnabled(en);}});"
+        ]
+      }
+    ]
+  }
+]</script>
+  <div id="ToolControlGrid" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-creator-locked="True">
+    <script data-tchmi-target-attribute="data-tchmi-column-options" type="application/json">
+[
+  {
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  }
+]
+</script>
+    <script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">[{"height":252,"heightMode":"Value","heightUnit":"px"},{"height":8,"heightMode":"Value","heightUnit":"px"},{"height":136,"heightMode":"Value","heightUnit":"px"},{"height":8,"heightMode":"Value","heightUnit":"px"},{"height":48,"heightMode":"Value","heightUnit":"px"},{"height":1,"heightMode":"Value","heightUnit":"factor"}]</script>
+                                    
+    <div id="TcHmiGrid_14" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="2" data-tchmi-visibility="%f%%pp%TOOL_S::bSupportsGrip%/pp% ? 'Visible' : 'Collapsed'%/f%">
+
+<script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">[{"height":40,"heightMode":"Value","heightUnit":"px"},{"height":8,"heightMode":"Value","heightUnit":"px"},{"height":40,"heightMode":"Value","heightUnit":"px"},{"height":8,"heightMode":"Value","heightUnit":"px"},{"height":40,"heightMode":"Value","heightUnit":"px"}]</script>
+
+<script data-tchmi-target-attribute="data-tchmi-column-options" type="application/json">
+[
+  {
+    "overflow": false,
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  },
+  {
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  }
+]
+</script>
+<div id="ToolMountedLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-row-index="0" data-tchmi-grid-column-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="Mounted" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center">
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script>
+
+</div>
+<div id="ToolMounted" data-tchmi-type="TcHmi.Controls.Beckhoff.Industries.Common.TcHmiIndicatorLight" data-tchmi-grid-row-index="0" data-tchmi-grid-column-index="1" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-state-symbol="%pp%TOOL_S::bMounted%/pp%" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+</div>
+<div id="ToolOpenLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-row-index="4" data-tchmi-grid-column-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="Open" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center">
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script>
+
+</div>
+<div id="ToolOpen" data-tchmi-type="TcHmi.Controls.Beckhoff.Industries.Common.TcHmiIndicatorLight" data-tchmi-grid-row-index="4" data-tchmi-grid-column-index="1" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-state-symbol="%pp%TOOL_S::bOpen%/pp%" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+</div>
+<div id="ToolClosed" data-tchmi-type="TcHmi.Controls.Beckhoff.Industries.Common.TcHmiIndicatorLight" data-tchmi-grid-row-index="2" data-tchmi-grid-column-index="1" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-state-symbol="%pp%TOOL_S::bClosed%/pp%" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+</div>
+<div id="ToolOpenLabel_1" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-row-index="2" data-tchmi-grid-column-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="Closed" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center">
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script>
+
+</div>
+</div>
+<div id="ToolButtons" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-grid-row-index="4" data-tchmi-grid-column-span="2" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-visibility="%f%%pp%TOOL_S::bSupportsGrip%/pp% ? 'Visible' : 'Collapsed'%/f%">
+      <script data-tchmi-target-attribute="data-tchmi-column-options" type="application/json">[{"width":1,"widthMode":"Value","widthUnit":"factor"},{"width":6,"widthMode":"Value","widthUnit":"px"},{"width":1,"widthMode":"Value","widthUnit":"factor"},{"width":6,"widthMode":"Value","widthUnit":"px"},{"width":1,"widthMode":"Value","widthUnit":"factor"},{"width":6,"widthMode":"Value","widthUnit":"px"},{"width":1,"widthMode":"Value","widthUnit":"factor"}]</script>
+                  <div id="ToolGripButton" data-tchmi-grid-column-index="2" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="GRIP" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-action"]</script><script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onPressed",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%pp%TOOL_C::bGrip%/pp%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": true
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]</script></div>
+      <div id="ToolReleaseButton" data-tchmi-grid-column-index="4" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-text="RELEASE" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-action"]</script><script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onPressed",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%pp%TOOL_C::bRelease%/pp%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": true
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]</script></div>
+    </div>
+  <div id="UserControl1_16" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-target-user-control="UserControl/Status_Base.usercontrol" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-b_s="%pp%B_S%/pp%" data-tchmi-b_dbg="%pp%B_DBG%/pp%" data-tchmi-grid-row-index="0">
+</div>
+</div>
+</div>
+
+

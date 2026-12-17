@@ -1,0 +1,86 @@
+<div id="UserControl1_1" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControl" data-tchmi-top="0" data-tchmi-left="0" data-tchmi-creator-viewport-width="500" data-tchmi-creator-viewport-height="100" data-tchmi-right="0" data-tchmi-width-mode="Parent" data-tchmi-bottom="0" data-tchmi-height-mode="Parent">
+	<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-panel"]</script>
+  
+	<div id="StatusRobGrid" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+	<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-cell"]</script>
+		<script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">
+[
+  {
+    "height": 3.0,
+    "heightMode": "Value",
+    "heightUnit": "factor"
+  }
+]
+</script>
+		<div id="StatusRobMovingLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-text="%pp%UNIT_S::sMotionState%/pp%" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-max-height="%i%MaxRowHeight%/i%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+<div id="StatusRobMoving" data-tchmi-type="TcHmi.Controls.Beckhoff.Industries.Common.TcHmiIndicatorLight" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-state-symbol="%pp%UNIT_S::bMoving%/pp%" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-max-height="%i%MaxRowHeight%/i%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-indicator","hmi-info"]</script>
+<script data-tchmi-target-attribute="data-tchmi-active-color" type="application/json">
+{
+  "color": "rgba(3, 73, 251, 1)"
+}
+</script>
+</div>
+<div id="StatusRobEstopLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="3" data-tchmi-grid-row-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-text="E-Stop" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-max-height="%i%MaxRowHeight%/i%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+<div id="StatusRobEstop" data-tchmi-type="TcHmi.Controls.Beckhoff.Industries.Common.TcHmiIndicatorLight" data-tchmi-grid-column-index="4" data-tchmi-grid-row-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-state-symbol="%pp%UNIT_S::bEStop%/pp%" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-max-height="%i%MaxRowHeight%/i%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-indicator","hmi-danger"]</script>
+<script data-tchmi-target-attribute="data-tchmi-active-color" type="application/json">
+{
+  "color": "rgba(255, 0, 0, 1)"
+}
+</script>
+</div>
+<div id="StatusRobCollisionLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="6" data-tchmi-grid-row-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-text="Collision" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-max-height="%i%MaxRowHeight%/i%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+<div id="StatusRobCollision" data-tchmi-type="TcHmi.Controls.Beckhoff.Industries.Common.TcHmiIndicatorLight" data-tchmi-grid-column-index="7" data-tchmi-grid-row-index="0" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-state-symbol="%pp%UNIT_S::bInCollision%/pp%" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-max-height="%i%MaxRowHeight%/i%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-indicator","hmi-danger"]</script>
+<script data-tchmi-target-attribute="data-tchmi-active-color" type="application/json">
+{
+  "color": "rgba(255, 0, 0, 1)"
+}
+</script>
+</div>
+			
+<script data-tchmi-target-attribute="data-tchmi-column-options" type="application/json">
+[
+  {
+    "overflow": false,
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  },
+  {
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  },
+  {
+    "width": 8.0,
+    "widthMode": "Value",
+    "widthUnit": "px"
+  },
+  {
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  },
+  {
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  },
+  {
+    "width": 8.0,
+    "widthMode": "Value",
+    "widthUnit": "px"
+  },
+  {
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  },
+  {
+    "width": 1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  }
+]
+</script>
+</div>
+</div>

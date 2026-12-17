@@ -1,0 +1,4 @@
+{
+  "name": "UC_CRFTargetTable",
+  "description": "Landmark CRF staging pose table; uses TcHmiNumericInput for 10 XYZRPY points."
+}

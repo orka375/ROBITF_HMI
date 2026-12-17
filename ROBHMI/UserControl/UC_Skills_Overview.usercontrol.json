@@ -1,0 +1,24 @@
+{
+  "$schema": "./../../Packages/Beckhoff.TwinCAT.HMI.Framework.14.6.3/runtimes/native1.12-tchmi/Schema/UserControlConfig.Schema.json",
+  "parameters": [
+    {
+      "allowSymbolExpressionsInObject": false,
+      "requiredOnCompile": false,
+      "bindable": true,
+      "propertySetterName": "setB_S",
+      "propertyGetterName": "getB_S",
+      "refTo": "",
+      "name": "data-tchmi-b_s",
+      "displayName": "B_S",
+      "visible": true,
+      "type": "tchmi:server#/definitions/ADS-PLC1.ST_HMI_BASE_S",
+      "category": "",
+      "description": "PLC status",
+      "readOnly": false,
+      "heritable": true,
+      "propertyName": "B_S"
+    }
+  ],
+  "virtualRights": [],
+  "description": "Dynamic selected-unit skill overview backed by MAIN.HMI_SelectedUnit.Skills[]"
+}

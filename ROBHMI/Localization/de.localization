@@ -1,0 +1,24 @@
+{
+  "$schema": "../../Packages/Beckhoff.TwinCAT.HMI.Framework.14.6.3/runtimes/native1.12-tchmi/Schema/LocalizationDescription.Schema.json",
+  "locale": "de",
+  "localizedText": {
+    "L_StartPage": "Startseite",
+    "L_Events": "Meldungen",
+    "L_Localization": "Lokalisierung",
+    "L_Theme": "Farbschema",
+    "L_Settings": "Einstellungen",
+    "L_Overview": "Übersicht",
+    "L_Robots": "Roboter",
+    "L_Skills": "Skills",
+    "L_Recipe": "Rezepte",
+    "L_EtherCAT": "EtherCAT",
+    "L_Page": "Page",
+    "L_Diagnostics": "Diagnose",
+    "L_Jogging": "Joggen",
+    "L_SkillControl": "Skill-Steuerung",
+    "L_SkillsOverview": "Skill-Übersicht",
+    "L_Tools": "Werkzeuge",
+    "L_SelectedRobot": "Ausgewählter Roboter",
+    "L_SelectedUnit": "Ausgewählte Einheit"
+  }
+}

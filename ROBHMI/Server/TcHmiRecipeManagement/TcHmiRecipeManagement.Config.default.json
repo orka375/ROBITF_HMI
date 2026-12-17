@@ -1,0 +1,127 @@
+{
+    "recipeList": {
+        "A_LOT_OF_BLUE": {
+            "recipeTypeName": "Demo",
+            "values": {
+                "bAlignDiag": true,
+                "bAlignHori": false,
+                "nCount": 5,
+                "sType": "'BLUE'"
+            }
+        },
+        "A_LOT_OF_RED": {
+            "recipeTypeName": "Demo",
+            "values": {
+                "bAlignDiag": false,
+                "bAlignHori": true,
+                "nCount": 4,
+                "sType": "'RED'"
+            }
+        },
+        "DUMMY1": {
+            "recipeTypeName": "Dummy",
+            "values": {
+                "nCount": 37
+            }
+        },
+        "DUMMY2": {
+            "recipeTypeName": "Dummy",
+            "values": {
+                "nCount": 37
+            }
+        },
+        "NOT_SO_MANY_BLUE": {
+            "recipeTypeName": "Demo",
+            "values": {
+                "bAlignDiag": false,
+                "bAlignHori": true,
+                "nCount": 2,
+                "sType": "'BLUE'"
+            }
+        },
+        "TEST1": {
+            "recipeTypeName": "Demo",
+            "values": {
+                "bAlignDiag": true,
+                "bAlignHori": false,
+                "nCount": 4,
+                "sType": "BLUE"
+            }
+        }
+    },
+    "recipeTypeList": {
+        "Demo": {
+            "members": {
+                "bAlignDiag": {
+                    "defaultValue": false,
+                    "enabled": true,
+                    "group": "",
+                    "order": 0,
+                    "schema": {},
+                    "symbol": "P_DEMO.Recipe::bAlignDiag",
+                    "unit": "",
+                    "version": 1.0
+                },
+                "bAlignHori": {
+                    "defaultValue": true,
+                    "enabled": true,
+                    "group": "",
+                    "order": 1,
+                    "schema": {},
+                    "symbol": "P_DEMO.Recipe::bAlignHori",
+                    "unit": "",
+                    "version": 1.0
+                },
+                "nCount": {
+                    "defaultValue": 2,
+                    "enabled": true,
+                    "group": "",
+                    "order": 2,
+                    "schema": {
+                        "maximum": 5,
+                        "minimum": 1
+                    },
+                    "symbol": "P_DEMO.Recipe::nCount",
+                    "unit": "",
+                    "version": 1.0
+                },
+                "sType": {
+                    "defaultValue": "'RED'",
+                    "enabled": true,
+                    "group": "",
+                    "order": 3,
+                    "schema": {},
+                    "symbol": "P_DEMO.Recipe::sType",
+                    "unit": "",
+                    "version": 1.0
+                }
+            },
+            "options": {
+                "enabled": "None"
+            },
+            "recipeTypeNames": []
+        },
+        "Dummy": {
+            "members": {
+                "nCount": {
+                    "defaultValue": 37,
+                    "enabled": true,
+                    "group": "",
+                    "order": 0,
+                    "schema": {
+                        "maximum": 100,
+                        "minimum": 4
+                    },
+                    "symbol": "P_DUMMY.Recipe::nCount",
+                    "unit": "",
+                    "version": 1.0
+                }
+            },
+            "options": {
+                "enabled": "None"
+            },
+            "recipeTypeNames": []
+        }
+    },
+    "recipeVersioningEnabled": false
+}

@@ -1,0 +1,58 @@
+{
+  "parameters": [
+    {
+      "allowSymbolExpressionsInObject": false,
+      "requiredOnCompile": false,
+      "bindable": true,
+      "propertySetterName": "setCOMM_B_S",
+      "propertyGetterName": "getCOMM_B_S",
+      "refTo": "",
+      "name": "data-tchmi-comm_b_s",
+      "displayName": "COMM_B_S",
+      "visible": true,
+      "type": "tchmi:server#/definitions/ADS-PLC1.ST_HMI_BASE_S",
+      "category": "",
+      "description": "Communication module base status",
+      "readOnly": false,
+      "heritable": true,
+      "propertyName": "COMM_B_S"
+    },
+    {
+      "allowSymbolExpressionsInObject": false,
+      "requiredOnCompile": false,
+      "bindable": true,
+      "propertySetterName": "setCOMM_S",
+      "propertyGetterName": "getCOMM_S",
+      "refTo": "",
+      "name": "data-tchmi-comm_s",
+      "displayName": "COMM_S",
+      "visible": true,
+      "type": "tchmi:server#/definitions/ADS-PLC1.ST_HMI_COMM_S",
+      "category": "",
+      "description": "Communication status",
+      "readOnly": false,
+      "heritable": true,
+      "propertyName": "COMM_S"
+    },
+    {
+      "allowSymbolExpressionsInObject": false,
+      "requiredOnCompile": false,
+      "bindable": true,
+      "propertySetterName": "setCOMM_B_DBG",
+      "propertyGetterName": "getCOMM_B_DBG",
+      "refTo": "",
+      "name": "data-tchmi-comm_b_dbg",
+      "displayName": "COMM_B_DBG",
+      "visible": true,
+      "type": "tchmi:server#/definitions/ADS-PLC1.DEBUG_BASE",
+      "category": "",
+      "description": "",
+      "readOnly": false,
+      "heritable": true,
+      "propertyName": "COMM_B_DBG"
+    }
+  ],
+  "virtualRights": [],
+  "$schema": "./../../Packages/Beckhoff.TwinCAT.HMI.Framework.14.6.3/runtimes/native1.12-tchmi/Schema/UserControlConfig.Schema.json",
+  "description": ""
+}

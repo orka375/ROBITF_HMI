@@ -1,0 +1,29 @@
+<div id="Status_Tool" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControl" data-tchmi-top="0" data-tchmi-left="0" data-tchmi-creator-viewport-width="420" data-tchmi-creator-viewport-height="270" data-tchmi-right="0" data-tchmi-width-mode="Parent" data-tchmi-bottom="0" data-tchmi-height-mode="Parent">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-surface"]</script>
+  <div id="StatusToolGrid" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+    <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-panel"]</script>
+    <script data-tchmi-target-attribute="data-tchmi-column-options" type="application/json">[{"width":140,"widthMode":"Value","widthUnit":"px"},{"width":1,"widthMode":"Value","widthUnit":"factor"}]</script>
+    <script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">[{"height":"%i%HMI_RowHeight%/i%","heightMode":"Value","heightUnit":"px"},{"height":"%i%HMI_RowHeight%/i%","heightMode":"Value","heightUnit":"px"},{"height":"%i%HMI_RowHeight%/i%","heightMode":"Value","heightUnit":"px"},{"height":"%i%HMI_RowHeight%/i%","heightMode":"Value","heightUnit":"px"},{"height":"%i%HMI_RowHeight%/i%","heightMode":"Value","heightUnit":"px"},{"height":"%i%HMI_RowHeight%/i%","heightMode":"Value","heightUnit":"px"},{"height":"%i%HMI_RowHeight%/i%","heightMode":"Value","heightUnit":"px"}]</script>
+
+    <div id="StatusToolTitle" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-column-span="2" data-tchmi-grid-row-index="0" data-tchmi-text="%pp%B_S::sInstanceName%/pp%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-title"]</script></div>
+
+    <div id="StatusToolStateLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="1" data-tchmi-text="State"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+    <div id="StatusToolState" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="1" data-tchmi-text="%f%TcHmi.Functions.Beckhoff.EnumToMemberName(%pp%B_S::eStatus%/pp%)%/f%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script></div>
+
+    <div id="StatusToolOperationalLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="2" data-tchmi-text="Operational"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+    <div id="StatusToolOperational" data-tchmi-type="TcHmi.Controls.Beckhoff.Industries.Common.TcHmiIndicatorLight" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="2" data-tchmi-state-symbol="%pp%B_S::bOperational%/pp%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-indicator","hmi-success"]</script></div>
+
+    <div id="StatusToolPositionLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="3" data-tchmi-text="Position"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+    <div id="StatusToolPosition" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="3" data-tchmi-text="%pp%TOOL_S::Position%/pp%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script></div>
+
+    <div id="StatusToolOpenLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="4" data-tchmi-text="Open"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+    <div id="StatusToolOpen" data-tchmi-type="TcHmi.Controls.Beckhoff.Industries.Common.TcHmiIndicatorLight" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="4" data-tchmi-state-symbol="%pp%TOOL_S::bOpen%/pp%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-indicator","hmi-success"]</script></div>
+
+    <div id="StatusToolClosedLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="5" data-tchmi-text="Closed"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+    <div id="StatusToolClosed" data-tchmi-type="TcHmi.Controls.Beckhoff.Industries.Common.TcHmiIndicatorLight" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="5" data-tchmi-state-symbol="%pp%TOOL_S::bClosed%/pp%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-indicator","hmi-success"]</script></div>
+
+    <div id="StatusToolTcpZLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="6" data-tchmi-text="TCP Z"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-label"]</script></div>
+    <div id="StatusToolTcpZ" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-grid-column-index="1" data-tchmi-grid-row-index="6" data-tchmi-text="%pp%TOOL_S::TCPOffset::z%/pp%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-value"]</script></div>
+  </div>
+</div>
+

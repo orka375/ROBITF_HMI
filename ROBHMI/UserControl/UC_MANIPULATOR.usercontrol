@@ -1,0 +1,89 @@
+<div id="UC_MANIPULATOR" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControl" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-creator-viewport-width="620" data-tchmi-creator-viewport-height="850" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-creator-locked="True" data-hmi-scroll="true"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-surface"]</script>
+  <div id="UCManipulatorGrid" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-left="10" data-tchmi-top="10" data-tchmi-right="10" data-tchmi-bottom="10" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+    <script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">
+[
+  {
+    "height": 260,
+    "heightMode": "Value",
+    "heightUnit": "px"
+  },
+  {
+    "height": 8,
+    "heightMode": "Value",
+    "heightUnit": "px"
+  },
+  {
+    "height": 340,
+    "heightMode": "Value",
+    "heightUnit": "px"
+  },
+  {
+    "height": 8,
+    "heightMode": "Value",
+    "heightUnit": "px"
+  },
+  {
+    "height": 56,
+    "heightMode": "Value",
+    "heightUnit": "px"
+  },
+  {
+    "height": 8,
+    "heightMode": "Value",
+    "heightUnit": "px"
+  },
+  {
+    "height": 48,
+    "heightMode": "Value",
+    "heightUnit": "px"
+  },
+  {
+    "height": 1,
+    "heightMode": "Value",
+    "heightUnit": "factor"
+  }
+]
+</script>
+        <div id="UCManipulatorBase" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost" data-tchmi-grid-row-index="0" data-tchmi-left="0" data-tchmi-top="4" data-tchmi-right="0" data-tchmi-bottom="4" data-tchmi-target-user-control="UserControl/Status_Base.usercontrol" data-tchmi-b_s="%pp%B_S%/pp%" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-b_dbg="%pp%B_DBG|BindingMode=TwoWay%/pp%">
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">
+[
+  "hmi-panel"
+]
+</script>
+</div>
+    <div id="UCManipulatorRobot" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost" data-tchmi-grid-row-index="4" data-tchmi-left="0" data-tchmi-top="4" data-tchmi-right="0" data-tchmi-bottom="4" data-tchmi-target-user-control="UserControl/Status_Rob.usercontrol" data-tchmi-unit_s="%pp%UNIT_S%/pp%" data-tchmi-b_s="%pp%B_S%/pp%" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">
+[
+  "hmi-panel"
+]
+</script>
+</div>
+          <div id="Status_Comm_1" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost" data-tchmi-grid-column-index="0" data-tchmi-grid-row-index="2" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-target-user-control="UserControl/Status_Comm.usercontrol" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-comm_b_s="%pp%COMM_B_S%/pp%" data-tchmi-comm_s="%pp%COMM_S%/pp%" data-tchmi-comm_b_dbg="%pp%COMM_B_DBG%/pp%">
+
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">
+[
+  "hmi-panel"
+]
+</script>
+</div>
+<div id="ReleaseMotionLeaseButton" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-grid-row-index="6" data-tchmi-left="0" data-tchmi-right="0" data-tchmi-top="0" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-text="RELEASE MOTION LEASE"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-action"]</script><script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onPressed",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%HMI_SelectedUnit::rRob_C::bReleaseMotionLease%/s%",
+        "value": {
+          "objectType": "StaticValue",
+          "valueType": "tchmi:general#/definitions/BOOL",
+          "value": true
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]</script></div>
+</div>
+</div>
+

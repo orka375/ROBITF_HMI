@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" role="img" aria-labelledby="title desc">
+  <title id="title">ETA SA</title>
+  <desc id="desc">ETA SA Manufacture Horlogere Suisse logo lockup</desc>
+  <g fill="none" stroke="#111" stroke-width="10" stroke-linejoin="round">
+    <path d="M30 88
+             C30 58 55 40 82 47
+             C89 24 111 14 136 21
+             C154 6 183 8 198 27
+             C224 22 247 38 252 63
+             C274 78 276 110 255 128
+             C249 154 220 167 197 156
+             C181 175 151 178 132 159
+             C108 171 78 159 70 134
+             C43 136 26 115 30 88 Z"/>
+  </g>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif">
+    <text x="73" y="112" font-size="68" font-weight="700" letter-spacing="-4">ETA</text>
+    <text x="285" y="84" font-size="58" font-weight="700">ETA<tspan font-size="28" dy="-18"> SA</tspan></text>
+    <text x="286" y="118" font-size="23" letter-spacing="1.2">MANUFACTURE HORLOGÈRE SUISSE</text>
+    <text x="286" y="146" font-size="18" letter-spacing="2">DEPUIS 1793</text>
+  </g>
+</svg>

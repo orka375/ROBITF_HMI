@@ -1,0 +1,261 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "definitions": {
+    "UC_CRFTargetTable": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\UC_CRFTargetTable.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/UC_CRFTargetTable"
+    },
+    "Status_Cell": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Status_Cell.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/Status_Cell"
+    },
+    "UC_Skills_Overview": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\UC_Skills_Overview.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/UC_Skills_Overview"
+    },
+    "Status_Tool": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Status_Tool.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/Status_Tool"
+    },
+    "Status_Skill": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Status_Skill.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/Status_Skill"
+    },
+    "Status_Recovery": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Status_Recovery.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/Status_Recovery"
+    },
+    "Status_Manip": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Status_Manip.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/Status_Manip"
+    },
+    "Status_Comm": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Status_Comm.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/Status_Comm"
+    },
+    "Status_Base": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Status_Base.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/Status_Base"
+    },
+    "UC_AxisControl": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\UC_AxisControl.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/UC_AxisControl"
+    },
+    "SkillRow": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\SkillRow.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/SkillRow"
+    },
+    "Commands_Base": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Commands_Base.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/Commands_Base"
+    },
+    "UC_ToolControl": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\UC_ToolControl.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/UC_ToolControl"
+    },
+    "UC_SkillControl": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\UC_SkillControl.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/UC_SkillControl"
+    },
+    "UC_Tool": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\UC_Tool.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/UC_Tool"
+    },
+    "TopBar_RobotSelection": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\TopBar_RobotSelection.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/TopBar_RobotSelection"
+    },
+    "Status_Rob": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Status_Rob.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/Status_Rob"
+    },
+    "UC_PointManager": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\UC_PointManager.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/UC_PointManager"
+    },
+    "UC_MANIPULATOR": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\UC_MANIPULATOR.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/UC_MANIPULATOR"
+    },
+    "UC_Jog": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\UC_Jog.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/UC_Jog"
+    },
+    "Unstack": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Skill_Paras\\Unstack.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/Unstack"
+    },
+    "PressButton": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Skill_Paras\\PressButton.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/PressButton"
+    },
+    "PickAt": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Skill_Paras\\PickAt.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/PickAt"
+    },
+    "Palletize": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Skill_Paras\\Palletize.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/Palletize"
+    },
+    "FindObjectZ": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Skill_Paras\\FindObjectZ.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/FindObjectZ"
+    },
+    "FindLandmark6D": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Skill_Paras\\FindLandmark6D.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/FindLandmark6D"
+    },
+    "DropAt": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Skill_Paras\\DropAt.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/DropAt"
+    },
+    "ChangeTool": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Skill_Paras\\ChangeTool.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/ChangeTool"
+    },
+    "MoveTo": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Skill_Paras\\MoveTo.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/MoveTo"
+    },
+    "PickPlace": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Skill_Paras\\PickPlace.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/PickPlace"
+    },
+    "PlaceAt": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\Skill_Paras\\PlaceAt.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/PlaceAt"
+    },
+    "UserControl1": {
+      "frameworkControlNamespace": "TcHmi.Controls.Beckhoff",
+      "frameworkControlType": "TcHmi.Controls.System.TcHmiUserControl",
+      "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+      "frameworkUserControlConfig": "UserControl\\UserControl1.usercontrol.json",
+      "type": "object",
+      "id": "tchmi:project#/definitions/UserControl1"
+    }
+  }
+}

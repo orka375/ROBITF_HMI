@@ -1,0 +1,171 @@
+<div id="SkillControl"
+     data-tchmi-type="TcHmi.Controls.System.TcHmiContent"
+     data-tchmi-left="0"
+     data-tchmi-top="0"
+     data-tchmi-right="0"
+     data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-min-width="760" data-tchmi-min-width-unit="px" data-tchmi-min-height="600" data-tchmi-min-height-unit="px" data-hmi-scroll="true"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-surface"]</script>
+
+    
+
+    <div id="SkillControlPageGrid" data-hmi-skill-page-grid="true"
+         data-tchmi-type="TcHmi.Controls.System.TcHmiGrid"
+         data-tchmi-left="0"
+         data-tchmi-top="0"
+         data-tchmi-right="0"
+         data-tchmi-width-mode="Parent" data-tchmi-height-mode="Value" data-tchmi-height="964" data-tchmi-height-unit="px">
+
+        <script data-tchmi-target-attribute="data-tchmi-row-options"
+                type="application/json">
+[
+  {
+    "height": 64,
+    "heightMode": "Value",
+    "heightUnit": "px"
+  },
+  {
+    "height": 300,
+    "heightMode": "Value",
+    "heightUnit": "px"
+  },
+  {
+    "height": 600,
+    "heightMode": "Value",
+    "heightUnit": "px"
+  }
+]
+</script>
+
+        <div id="SkillControlUnitSelection"
+             data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost"
+             data-tchmi-grid-row-index="0"
+             data-tchmi-left="10"
+             data-tchmi-top="0"
+             data-tchmi-right="10"
+             data-tchmi-bottom="0"
+             data-tchmi-target-user-control="UserControl/TopBar_RobotSelection.usercontrol" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+        </div>
+
+        
+        <div id="SkillControlHosts"
+             data-tchmi-type="TcHmi.Controls.System.TcHmiGridContainer"
+             data-tchmi-grid-row-index="2"
+             data-tchmi-left="10"
+             data-tchmi-top="8"
+             data-tchmi-right="10"
+             data-tchmi-width-mode="Parent" data-tchmi-height-mode="Value" data-tchmi-height="582" data-tchmi-height-unit="px">
+
+            <script data-tchmi-target-attribute="data-tchmi-grid-layout" type="application/json">
+{
+  "gridTemplateColumns": "minmax(0, 0.9fr) 8px minmax(0, 1.1fr)",
+  "gridTemplateRows": "582px",
+  "gridAutoFlow": "Row",
+  "overflowX": "Hidden",
+  "overflowY": "Auto"
+}
+</script>
+
+            <div id="SelectedSkillGeneric"
+                 data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost"
+                 data-tchmi-target-user-control="UserControl/UC_SkillControl.usercontrol"
+                 
+                  data-tchmi-visibility="%f%%s%HMI_SelectedSkill::bValid%/s% ? 'Visible' : 'Collapsed'%/f%" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Value" data-tchmi-height="582" data-tchmi-height-unit="px" data-hmi-scroll="true" style="overflow-y: auto; overflow-x: hidden;  min-width: 0;" data-tchmi-left="0" data-tchmi-right="0" data-tchmi-top="0" data-tchmi-bottom="0" data-tchmi-b_s="%s%HMI_SelectedSkill::rBase%/s%" data-tchmi-skill_s="%s%HMI_SelectedSkill::rSkill%/s%" data-tchmi-skill_c="%s%HMI_SelectedSkill::rSkill_C|BindingMode=TwoWay%/s%">
+<script data-tchmi-target-attribute="data-tchmi-grid-item-layout" type="application/json">{"gridColumn":"1","gridRow":"1","justifySelf":"Stretch","alignSelf":"Stretch"}</script>
+            </div>
+
+            <div id="SelectedSkillPickPlace"
+                 data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost"
+                 data-tchmi-target-user-control="UserControl/Skill_Paras/PickPlace.usercontrol"
+                 data-tchmi-p="%s%HMI_SelectedSkill::rPickPlace|BindingMode=TwoWay%/s%"
+                 data-tchmi-visibility="%f%%s%HMI_SelectedSkill::bValid%/s% && %s%HMI_SelectedSkill::nSkillType%/s% === 9 ? 'Visible' : 'Collapsed'%/f%"
+                 data-tchmi-width-mode="Parent" data-tchmi-height-mode="Value" data-tchmi-height="582" data-tchmi-height-unit="px" style="overflow-y: hidden; overflow-x: hidden;  min-width: 0;" data-tchmi-left="0" data-tchmi-right="0" data-tchmi-top="0" data-tchmi-bottom="0" data-hmi-skill-grid-host="true">
+<script data-tchmi-target-attribute="data-tchmi-grid-item-layout" type="application/json">{"gridColumn":"3","gridRow":"1","justifySelf":"Stretch","alignSelf":"Stretch"}</script>
+            </div>
+
+            <div id="SelectedSkillChangeTool"
+                 data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost"
+                 data-tchmi-target-user-control="UserControl/Skill_Paras/ChangeTool.usercontrol"
+                 data-tchmi-p="%s%HMI_SelectedSkill::rChangeTool|BindingMode=TwoWay%/s%"
+                 data-tchmi-visibility="%f%%s%HMI_SelectedSkill::bValid%/s% && %s%HMI_SelectedSkill::nSkillType%/s% === 1 ? 'Visible' : 'Collapsed'%/f%"
+                 data-tchmi-width-mode="Parent" data-tchmi-height-mode="Value" data-tchmi-height="582" data-tchmi-height-unit="px" style="overflow-y: hidden; overflow-x: hidden;  min-width: 0;" data-tchmi-left="0" data-tchmi-right="0" data-tchmi-top="0" data-tchmi-bottom="0" data-hmi-skill-grid-host="true">
+<script data-tchmi-target-attribute="data-tchmi-grid-item-layout" type="application/json">{"gridColumn":"3","gridRow":"1","justifySelf":"Stretch","alignSelf":"Stretch"}</script>
+            </div>
+
+            <div id="SelectedSkillDropAt"
+                 data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost"
+                 data-tchmi-target-user-control="UserControl/Skill_Paras/DropAt.usercontrol"
+                 data-tchmi-p="%s%HMI_SelectedSkill::rDropAt|BindingMode=TwoWay%/s%"
+                 data-tchmi-visibility="%f%%s%HMI_SelectedSkill::bValid%/s% && %s%HMI_SelectedSkill::nSkillType%/s% === 2 ? 'Visible' : 'Collapsed'%/f%"
+                 data-tchmi-width-mode="Parent" data-tchmi-height-mode="Value" data-tchmi-height="582" data-tchmi-height-unit="px" style="overflow-y: hidden; overflow-x: hidden;  min-width: 0;" data-tchmi-left="0" data-tchmi-right="0" data-tchmi-top="0" data-tchmi-bottom="0" data-hmi-skill-grid-host="true">
+<script data-tchmi-target-attribute="data-tchmi-grid-item-layout" type="application/json">{"gridColumn":"3","gridRow":"1","justifySelf":"Stretch","alignSelf":"Stretch"}</script>
+            </div>
+
+            <div id="SelectedSkillFindLandmark6D"
+                 data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost"
+                 data-tchmi-target-user-control="UserControl/Skill_Paras/FindLandmark6D.usercontrol"
+                 data-tchmi-p="%s%HMI_SelectedSkill::rFindLandmark6D|BindingMode=TwoWay%/s%"
+                 data-tchmi-visibility="%f%%s%HMI_SelectedSkill::bValid%/s% && %s%HMI_SelectedSkill::nSkillType%/s% === 4 ? 'Visible' : 'Collapsed'%/f%"
+                 data-tchmi-width-mode="Parent" data-tchmi-height-mode="Value" data-tchmi-height="582" data-tchmi-height-unit="px" data-hmi-landmark-host="true" style="overflow-y: hidden; overflow-x: hidden;  min-width: 0;" data-tchmi-left="0" data-tchmi-right="0" data-tchmi-top="0" data-tchmi-bottom="0">
+<script data-tchmi-target-attribute="data-tchmi-grid-item-layout" type="application/json">{"gridColumn":"3","gridRow":"1","justifySelf":"Stretch","alignSelf":"Stretch"}</script>
+            </div>
+
+            <div id="SelectedSkillFindObjectZ"
+                 data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost"
+                 data-tchmi-target-user-control="UserControl/Skill_Paras/FindObjectZ.usercontrol"
+                 data-tchmi-p="%s%HMI_SelectedSkill::rFindObjectZ|BindingMode=TwoWay%/s%"
+                 data-tchmi-visibility="%f%%s%HMI_SelectedSkill::bValid%/s% && %s%HMI_SelectedSkill::nSkillType%/s% === 3 ? 'Visible' : 'Collapsed'%/f%"
+                 data-tchmi-width-mode="Parent" data-tchmi-height-mode="Value" data-tchmi-height="582" data-tchmi-height-unit="px" style="overflow-y: hidden; overflow-x: hidden;  min-width: 0;" data-tchmi-left="0" data-tchmi-right="0" data-tchmi-top="0" data-tchmi-bottom="0" data-hmi-skill-grid-host="true">
+<script data-tchmi-target-attribute="data-tchmi-grid-item-layout" type="application/json">{"gridColumn":"3","gridRow":"1","justifySelf":"Stretch","alignSelf":"Stretch"}</script>
+            </div>
+
+            <div id="SelectedSkillPalletize"
+                 data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost"
+                 data-tchmi-target-user-control="UserControl/Skill_Paras/Palletize.usercontrol"
+                 data-tchmi-p="%s%HMI_SelectedSkill::rPalletize|BindingMode=TwoWay%/s%"
+                 data-tchmi-visibility="%f%%s%HMI_SelectedSkill::bValid%/s% && %s%HMI_SelectedSkill::nSkillType%/s% === 5 ? 'Visible' : 'Collapsed'%/f%"
+                 data-tchmi-width-mode="Parent" data-tchmi-height-mode="Value" data-tchmi-height="582" data-tchmi-height-unit="px" style="overflow-y: hidden; overflow-x: hidden;  min-width: 0;" data-tchmi-left="0" data-tchmi-right="0" data-tchmi-top="0" data-tchmi-bottom="0" data-hmi-skill-grid-host="true">
+<script data-tchmi-target-attribute="data-tchmi-grid-item-layout" type="application/json">{"gridColumn":"3","gridRow":"1","justifySelf":"Stretch","alignSelf":"Stretch"}</script>
+            </div>
+
+            <div id="SelectedSkillPickAt"
+                 data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost"
+                 data-tchmi-target-user-control="UserControl/Skill_Paras/PickAt.usercontrol"
+                 data-tchmi-p="%s%HMI_SelectedSkill::rPickAt|BindingMode=TwoWay%/s%"
+                 data-tchmi-visibility="%f%%s%HMI_SelectedSkill::bValid%/s% && %s%HMI_SelectedSkill::nSkillType%/s% === 6 ? 'Visible' : 'Collapsed'%/f%"
+                 data-tchmi-width-mode="Parent" data-tchmi-height-mode="Value" data-tchmi-height="582" data-tchmi-height-unit="px" style="overflow-y: hidden; overflow-x: hidden;  min-width: 0;" data-tchmi-left="0" data-tchmi-right="0" data-tchmi-top="0" data-tchmi-bottom="0" data-hmi-skill-grid-host="true">
+<script data-tchmi-target-attribute="data-tchmi-grid-item-layout" type="application/json">{"gridColumn":"3","gridRow":"1","justifySelf":"Stretch","alignSelf":"Stretch"}</script>
+            </div>
+
+
+            <div id="SelectedSkillPressButton"
+                 data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost"
+                 data-tchmi-target-user-control="UserControl/Skill_Paras/PressButton.usercontrol"
+                 data-tchmi-p="%s%HMI_SelectedSkill::rPressButton|BindingMode=TwoWay%/s%"
+                 data-tchmi-visibility="%f%%s%HMI_SelectedSkill::bValid%/s% && %s%HMI_SelectedSkill::nSkillType%/s% === 10 ? 'Visible' : 'Collapsed'%/f%"
+                 data-tchmi-width-mode="Parent" data-tchmi-height-mode="Value" data-tchmi-height="582" data-tchmi-height-unit="px" style="overflow-y: hidden; overflow-x: hidden;  min-width: 0;" data-tchmi-left="0" data-tchmi-right="0" data-tchmi-top="0" data-tchmi-bottom="0" data-hmi-skill-grid-host="true">
+<script data-tchmi-target-attribute="data-tchmi-grid-item-layout" type="application/json">{"gridColumn":"3","gridRow":"1","justifySelf":"Stretch","alignSelf":"Stretch"}</script>
+            </div>
+
+            <div id="SelectedSkillUnstack"
+                 data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost"
+                 data-tchmi-target-user-control="UserControl/Skill_Paras/Unstack.usercontrol"
+                 data-tchmi-p="%s%HMI_SelectedSkill::rUnstack|BindingMode=TwoWay%/s%"
+                 data-tchmi-visibility="%f%%s%HMI_SelectedSkill::bValid%/s% && %s%HMI_SelectedSkill::nSkillType%/s% === 11 ? 'Visible' : 'Collapsed'%/f%"
+                 data-tchmi-width-mode="Parent" data-tchmi-height-mode="Value" data-tchmi-height="582" data-tchmi-height-unit="px" style="overflow-y: hidden; overflow-x: hidden;  min-width: 0;" data-tchmi-left="0" data-tchmi-right="0" data-tchmi-top="0" data-tchmi-bottom="0" data-hmi-skill-grid-host="true">
+<script data-tchmi-target-attribute="data-tchmi-grid-item-layout" type="application/json">{"gridColumn":"3","gridRow":"1","justifySelf":"Stretch","alignSelf":"Stretch"}</script>
+            </div>
+<div id="SelectedSkillPlaceAt" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Value" data-tchmi-height="582" data-tchmi-height-unit="px" data-tchmi-target-user-control="UserControl/Skill_Paras/PlaceAt.usercontrol" data-tchmi-p="%s%HMI_SelectedSkill::rPlaceAt|BindingMode=TwoWay%/s%" data-tchmi-visibility="%f%%s%HMI_SelectedSkill::bValid%/s% && %s%HMI_SelectedSkill::nSkillType%/s% === 7 ? 'Visible' : 'Collapsed'%/f%" style="overflow-y: hidden; overflow-x: hidden;  min-width: 0;" data-tchmi-left="0" data-tchmi-right="0" data-tchmi-top="0" data-tchmi-bottom="0" data-hmi-skill-grid-host="true">
+<script data-tchmi-target-attribute="data-tchmi-grid-item-layout" type="application/json">{"gridColumn":"3","gridRow":"1","justifySelf":"Stretch","alignSelf":"Stretch"}</script></div>
+<div id="SelectedSkillMoveTo" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Value" data-tchmi-height="582" data-tchmi-height-unit="px" data-tchmi-target-user-control="UserControl/Skill_Paras/MoveTo.usercontrol" data-tchmi-p="%s%HMI_SelectedSkill::rMoveTo|BindingMode=TwoWay%/s%" data-tchmi-visibility="%f%%s%HMI_SelectedSkill::bValid%/s% && %s%HMI_SelectedSkill::nSkillType%/s% === 12 ? 'Visible' : 'Collapsed'%/f%" style="overflow-y: hidden; overflow-x: hidden;  min-width: 0;" data-tchmi-left="0" data-tchmi-right="0" data-tchmi-top="0" data-tchmi-bottom="0" data-hmi-skill-grid-host="true">
+<script data-tchmi-target-attribute="data-tchmi-grid-item-layout" type="application/json">{"gridColumn":"3","gridRow":"1","justifySelf":"Stretch","alignSelf":"Stretch"}</script></div>
+
+
+
+
+            
+        </div>
+
+    <div id="UC_Skills_Overview_1" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost" data-tchmi-left="0" data-tchmi-left-unit="px" data-tchmi-target-user-control="UserControl/UC_Skills_Overview.usercontrol" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-grid-row-index="1" data-tchmi-grid-column-index="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-b_s="%s%HMI_SelectedUnit::rBase%/s%">
+</div>
+</div>
+
+</div>

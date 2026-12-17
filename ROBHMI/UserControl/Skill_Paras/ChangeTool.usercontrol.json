@@ -1,0 +1,24 @@
+{
+  "$schema": "./../../../Packages/Beckhoff.TwinCAT.HMI.Framework.14.6.3/runtimes/native1.12-tchmi/Schema/UserControlConfig.Schema.json",
+  "parameters": [
+    {
+      "allowSymbolExpressionsInObject": false,
+      "requiredOnCompile": false,
+      "bindable": true,
+      "propertySetterName": "setP",
+      "propertyGetterName": "getP",
+      "refTo": "",
+      "name": "data-tchmi-p",
+      "displayName": "ChangeTool parameters",
+      "visible": true,
+      "type": "tchmi:server#/definitions/ADS-PLC1.stParam_ChangeTool",
+      "category": "",
+      "description": "ChangeTool skill parameter structure",
+      "readOnly": false,
+      "heritable": true,
+      "propertyName": "P"
+    }
+  ],
+  "virtualRights": [],
+  "description": "ChangeTool skill parameter editor"
+}

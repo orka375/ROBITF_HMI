@@ -1,0 +1,90 @@
+<div id="SkillRow" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControl" data-tchmi-top="0" data-tchmi-left="0" data-tchmi-creator-viewport-width="1100" data-tchmi-creator-viewport-height="48" data-tchmi-creator-locked="True" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent"><div id="SkillRowGrid1_1" data-tchmi-type="TcHmi.Controls.System.TcHmiGrid" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+<script data-tchmi-target-attribute="data-tchmi-column-options" type="application/json">[
+  {
+    "width": 60,
+    "widthMode": "Value",
+    "widthUnit": "px"
+  },
+  {
+    "width": 1.8,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  },
+  {
+    "width": 1.1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  },
+  {
+    "width": 1.1,
+    "widthMode": "Value",
+    "widthUnit": "factor"
+  },
+  {
+    "width": 78,
+    "widthMode": "Value",
+    "widthUnit": "px"
+  },
+  {
+    "width": 78,
+    "widthMode": "Value",
+    "widthUnit": "px"
+  },
+  {
+    "width": 102,
+    "widthMode": "Value",
+    "widthUnit": "px"
+  }
+]</script>
+  <div id="SkillNumber1_1" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="2" data-tchmi-top="2" data-tchmi-right="2" data-tchmi-bottom="2" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-grid-column-index="0" data-tchmi-text="1" data-tchmi-text-horizontal-alignment="Center">
+    <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">[
+  "hmi-value"
+]</script>
+  
+
+</div>
+  <div id="SkillName1_2" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="2" data-tchmi-top="2" data-tchmi-right="2" data-tchmi-bottom="2" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-grid-column-index="1" data-tchmi-text="%pp%B_S::sInstanceName%/pp%">
+    <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">[
+  "hmi-value"
+]</script>
+  </div>
+  <div id="SkillTag1_2" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="2" data-tchmi-top="2" data-tchmi-right="2" data-tchmi-bottom="2" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-grid-column-index="2" data-tchmi-text="%pp%SKILL_S::Tag%/pp%">
+    <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">[
+  "hmi-value"
+]</script>
+  </div>
+  <div id="SkillState1_2" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="2" data-tchmi-top="2" data-tchmi-right="2" data-tchmi-bottom="2" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-grid-column-index="3" data-tchmi-text="%f%TcHmi.Functions.Beckhoff.EnumToMemberName(%pp%B_S::eStatus%/pp%)
+%/f%">
+    <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">[
+  "hmi-value"
+]</script>
+  </div>
+  <div id="SkillBusy1_2" data-tchmi-type="TcHmi.Controls.Beckhoff.Industries.Common.TcHmiIndicatorLight" data-tchmi-left="2" data-tchmi-top="2" data-tchmi-right="2" data-tchmi-bottom="2" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-grid-column-index="4">
+  </div>
+  <div id="SkillPaused1_2" data-tchmi-type="TcHmi.Controls.Beckhoff.Industries.Common.TcHmiIndicatorLight" data-tchmi-left="2" data-tchmi-top="2" data-tchmi-right="2" data-tchmi-bottom="2" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-grid-column-index="5">
+  </div>
+  <div id="SkillSelect1_1" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-grid-column-index="6" data-tchmi-left="4" data-tchmi-top="4" data-tchmi-right="4" data-tchmi-bottom="4" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-text="Select" data-tchmi-is-enabled="%f%%pp%B_S::sInstanceName%/pp% !== ''%/f%">
+    <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">[
+  "hmi-action"
+]</script>
+    <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onPressed",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%s%SETUP.nHMISelectedSkill%/s%",
+        "value": {
+          "objectType": "Symbol",
+          "valueType": "tchmi:general#/definitions/UINT",
+          "symbolExpression": "%pp%index%/pp%"
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]</script>
+  </div>
+ </div>
+</div>

@@ -1,0 +1,175 @@
+/* Shared UI vocabulary. Assign unprefixed names through Class Names.
+   Geometry remains in TwinCAT attributes/grid options, never in these classes. */
+:root {
+    --hmi-font-min: 12;
+    --hmi-text-size: 14;
+    --hmi-title-size: 18;
+    --hmi-action-size: 16;
+    --hmi-stop-size: 20;
+}
+.tchmi-class-hmi-surface { background: var(--hmi-bg) !important; color: var(--hmi-text) !important; }
+.tchmi-class-hmi-panel, .tchmi-class-hmi-cell {
+    box-sizing: border-box;
+    border: 1px solid var(--hmi-border) !important;
+    border-radius: 6px;
+    background: var(--hmi-panel) !important;
+    color: var(--hmi-text) !important;
+}
+.tchmi-class-hmi-panel { box-shadow: 0 2px 6px var(--hmi-shadow); }
+.tchmi-class-hmi-cell { background: var(--hmi-cell) !important; }
+.tchmi-class-hmi-header {
+    box-sizing: border-box;
+    border: 1px solid var(--hmi-header) !important;
+    border-radius: 6px;
+    background: var(--hmi-header) !important;
+    color: #fff !important;
+    --hmi-label-color: #e1eaf0;
+    --hmi-title-color: #fff;
+}
+.tchmi-class-hmi-title {
+    --hmi-text-size: var(--hmi-title-size);
+    color: var(--hmi-title-color, var(--hmi-text)) !important;
+    font-weight: 700 !important;
+}
+.tchmi-class-hmi-label { color: var(--hmi-label-color, var(--hmi-secondary)) !important; }
+.tchmi-class-hmi-value {
+    box-sizing: border-box;
+    border: 1px solid var(--hmi-border) !important;
+    border-radius: 4px;
+    background: var(--hmi-value) !important;
+    color: var(--hmi-text) !important;
+    font-variant-numeric: tabular-nums;
+}
+/* Textblocks used as readouts need room even in a 20px status row. */
+[data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock"].tchmi-class-hmi-value { padding: 1px 6px; }
+.tchmi-class-hmi-action {
+    --hmi-text-size: var(--hmi-action-size);
+    box-sizing: border-box;
+    padding: 2px 6px;
+    border: 1px solid var(--hmi-primary-border) !important;
+    border-radius: 5px;
+    background: var(--hmi-primary) !important;
+    background-image: none !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    user-select: none;
+}
+.tchmi-class-hmi-action:hover { background: var(--hmi-primary-hover) !important; }
+.tchmi-class-hmi-action:active, .tchmi-class-hmi-action.down { background: var(--hmi-primary-pressed) !important; }
+.tchmi-class-hmi-action.tchmi-class-hmi-danger { background: var(--hmi-fault) !important; border-color: var(--hmi-fault-border) !important; }
+.tchmi-class-hmi-action.tchmi-class-hmi-danger:hover { background: var(--hmi-fault-hover) !important; }
+.tchmi-class-hmi-action.tchmi-class-hmi-danger:active { background: var(--hmi-fault-border) !important; }
+.tchmi-class-hmi-action[data-tchmi-is-enabled="False"],
+.tchmi-class-hmi-action[data-tchmi-is-enabled="false"],
+.tchmi-class-hmi-action[aria-disabled="true"],
+.tchmi-class-hmi-action:disabled,
+.tchmi-class-hmi-action[data-tchmi-is-enabled="False"]:hover,
+.tchmi-class-hmi-action[data-tchmi-is-enabled="False"]:active,
+.tchmi-class-hmi-action[data-tchmi-is-enabled="false"]:hover,
+.tchmi-class-hmi-action[data-tchmi-is-enabled="false"]:active,
+.tchmi-class-hmi-action[aria-disabled="true"]:hover,
+.tchmi-class-hmi-action[aria-disabled="true"]:active,
+.tchmi-class-hmi-action:disabled:hover,
+.tchmi-class-hmi-action:disabled:active {
+    background: var(--hmi-disabled) !important;
+    border-color: var(--hmi-border) !important;
+    color: var(--hmi-secondary) !important;
+    cursor: default;
+}
+.tchmi-class-hmi-stop { --hmi-text-size: var(--hmi-stop-size); border-width: 3px !important; border-radius: 9px; font-weight: 800 !important; }
+.tchmi-class-hmi-indicator {
+    box-sizing: border-box;
+    padding: 4px;
+    --tchmi-indicator-color-inactive: var(--hmi-idle);
+    --tchmi-border-color: var(--hmi-border);
+    --tchmi-background-primary: var(--hmi-panel);
+}
+.tchmi-class-hmi-success { --tchmi-indicator-color-active: var(--hmi-ok); }
+.tchmi-class-hmi-info { --tchmi-indicator-color-active: var(--hmi-primary); }
+.tchmi-class-hmi-warning { --tchmi-indicator-color-active: var(--hmi-warn); }
+.tchmi-class-hmi-danger { --tchmi-indicator-color-active: var(--hmi-fault); }
+/* One bounded font policy for authored labels, readouts, buttons and inputs.
+   Important is limited to presentation so framework inline fonts cannot defeat it. */
+[data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock"],
+[data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton"],
+[data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextbox"],
+[data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiInput"],
+[data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiNumericInput"],
+[data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiCombobox"] {
+    font-size: calc(var(--hmi-font-size, var(--hmi-text-size)) * 1px) !important;
+    line-height: 1.2;
+}
+/* Templates may have their own inline fonts/colors. Exclude nested HMI controls. */
+[class*="TcHmiTextblock-template"], [class*="TcHmiTextblock-template"] *,
+[class*="TcHmiButton-template"], [class*="TcHmiButton-template"] *,
+[class*="TcHmiTextbox-template"], [class*="TcHmiTextbox-template"] *,
+[class*="TcHmiInput-template"], [class*="TcHmiInput-template"] *,
+[class*="TcHmiNumericInput-template"], [class*="TcHmiNumericInput-template"] *,
+[class*="TcHmiCombobox-template-select-content"],
+[class*="TcHmiCombobox-template-input"] {
+    font-size: calc(var(--hmi-font-size, var(--hmi-text-size)) * 1px) !important;
+    color: inherit !important;
+    font-weight: inherit !important;
+    line-height: 1.2;
+}
+/* Keep the control host's surface visible behind Textblock templates. */
+.tchmi-class-hmi-action [class*="TcHmiTextblock-template"],
+.tchmi-class-hmi-value [class*="TcHmiTextblock-template"] { background: transparent !important; }
+/* At the minimum, keep complete data accessible rather than silently cutting it. */
+[data-hmi-text-overflow="true"][data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock"] { overflow: auto !important; }
+[data-hmi-text-overflow="true"][data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock"] [class*="TcHmiTextblock-template"] { overflow: visible !important; }
+.tchmi-class-hmi-value input, .tchmi-class-hmi-value textarea {
+    background: var(--hmi-value) !important;
+    color: var(--hmi-text) !important;
+}
+
+/* Skill parameter cards: keep existing theme colors, add rounded form styling. */
+.tchmi-class-hmi-skill-form { box-sizing: border-box; overflow-y: scroll !important; overflow-x: hidden !important; scrollbar-gutter: stable; padding: 6px; }
+.tchmi-class-hmi-skill-title { font-weight: 700; letter-spacing: .04em; }
+.tchmi-class-hmi-skill-section {
+    border-radius: 10px; background: var(--hmi-panel); border: 1px solid var(--hmi-border);
+    padding: 6px 10px; font-weight: 700; box-sizing: border-box;
+}
+.tchmi-class-hmi-skill-rounded {
+    border: 1px solid var(--hmi-border) !important; border-radius: 12px !important;
+    background: var(--hmi-value) !important; overflow: hidden; box-sizing: border-box;
+}
+.tchmi-class-hmi-skill-rounded input,
+.tchmi-class-hmi-skill-rounded [class*="TcHmiInput-template"],
+.tchmi-class-hmi-skill-rounded [class*="TcHmiNumericInput-template"] {
+    border-radius: 12px !important; background: var(--hmi-value) !important;
+}
+
+/* RobotHMI v1: viewport-sized controls may scroll when fixed, ergonomic rows exceed the host. */
+[data-hmi-scroll="true"] { overflow-y: auto !important; overflow-x: auto; overscroll-behavior: contain; }
+/* A form's inner grid is content-height so the host scrolls instead of clipping the final controls. */
+.tchmi-class-hmi-skill-form { overflow-y: scroll !important; overflow-x: hidden !important; scrollbar-gutter: stable; overscroll-behavior: contain; }
+
+/* Scrollable skills overview: fixed title stays outside this viewport. */
+.hmi-skills-list-viewport { position: absolute; top: 64px; left: 0; right: 0; bottom: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; min-height: 0; }
+.hmi-skills-list-viewport > #GridInclHeader { position: relative; width: 100%; }
+
+/* Parameter grids are fixed-height TwinCAT controls. Keep them in document flow so
+   their calculated height creates a real scroll range inside the form. */
+[data-hmi-skill-scroll-content="true"] {
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    margin: 12px !important;
+    width: calc(100% - 24px) !important;
+}
+
+/* Skill page: the TwinCAT grid has an explicit Value height. Keep it in flow so the page can scroll. */
+[data-hmi-skill-page-grid="true"] { position: relative !important; }
+/* Skill parameter grids own vertical scrolling; avoid competing host scrollbars. */
+[data-hmi-landmark-host="true"], [data-hmi-skill-grid-host="true"] { overflow: hidden !important; min-height: 0; }
+[data-hmi-landmark-scroll="true"], [data-hmi-skill-grid-scroll="true"] { overflow-y: auto !important; overflow-x: hidden !important; min-height: 0; scrollbar-gutter: stable; overscroll-behavior: contain; }
+
+/* Point manager: keep comparison rows readable and let the bounded host scroll. */
+[data-hmi-point-scroll-content="true"] { position: relative !important; top: auto !important; bottom: auto !important; min-height: 660px !important; }
+
+/* Shared robot selection bar: larger local typography without changing page fonts. */
+[data-hmi-topbar="true"] { --hmi-font-size: 16; }

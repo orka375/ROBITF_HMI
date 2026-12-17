@@ -1,0 +1,11 @@
+{
+    "LIMIT_EVENT_COUNT": 1000,
+    "PRELOAD_TRANSLATIONS": true,
+    "TARGET_SYSTEMS": {
+        "PLC1": {
+            "ADDRESS": "192.168.250.100.1.1",
+            "ENABLED": true
+        }
+    },
+    "TIMEOUT": "PT5S"
+}

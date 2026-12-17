@@ -1,0 +1,107 @@
+<div id="Diagnostics"
+     data-tchmi-type="TcHmi.Controls.System.TcHmiContent"
+     data-tchmi-left="0"
+     data-tchmi-top="0"
+     data-tchmi-right="0"
+     data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-min-width="760" data-tchmi-min-width-unit="px" data-tchmi-min-height="520" data-tchmi-min-height-unit="px"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-surface"]</script>
+
+  <div id="DiagnosticsGridLayout"
+       data-tchmi-type="TcHmi.Controls.System.TcHmiGrid"
+       data-tchmi-left="12"
+       data-tchmi-top="12"
+       data-tchmi-right="12"
+       data-tchmi-bottom="12" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+
+    <script data-tchmi-target-attribute="data-tchmi-row-options" type="application/json">
+      [
+        {"height":52,"heightMode":"Value","heightUnit":"px"},
+        {"height":10,"heightMode":"Value","heightUnit":"px"},
+        {"height":1,"heightMode":"Value","heightUnit":"factor"}
+      ]
+    </script>
+
+    <div id="DiagnosticsTitle"
+         data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock"
+         data-tchmi-grid-row-index="0"
+         data-tchmi-left="0"
+         data-tchmi-top="0"
+         data-tchmi-right="0"
+         data-tchmi-bottom="0"
+         data-tchmi-text="Diagnostics / Event History"
+         data-tchmi-text-horizontal-alignment="Left"
+         data-tchmi-text-vertical-alignment="Center" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent">
+      <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-title"]</script>
+    </div>
+
+    <div id="DiagnosticsHistoryGrid"
+         data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiEventGrid"
+         data-tchmi-server-domain="TcHmiEventLogger"
+         data-tchmi-grid-row-index="2"
+         data-tchmi-left="0"
+         data-tchmi-top="0"
+         data-tchmi-right="0"
+         data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-tchmi-show-menu-bar="True">
+    
+
+
+<script data-tchmi-target-attribute="data-tchmi-filter" type="application/json">
+[
+  [
+    {
+      "path": "domain",
+      "comparator": "==",
+      "value": "TcHmiEventLogger"
+    },
+    {
+      "logic": "OR"
+    },
+    {
+      "path": "domain",
+      "comparator": "==",
+      "value": "TcHmiAlarm"
+    }
+  ]
+]
+</script>
+
+<script data-tchmi-target-attribute="data-tchmi-columns" type="application/json">
+[
+  {
+    "columnName": "severity",
+    "sortable": true
+  },
+  {
+    "columnName": "params::sourceName",
+    "label": "Source",
+    "sortable": true
+  },
+  {
+    "columnName": "text",
+    "sortable": true
+  },
+  {
+    "columnName": "timeRaised",
+    "sortable": true
+  },
+  {
+    "columnName": "type",
+    "sortable": true
+  }
+]
+</script>
+
+
+
+<script data-tchmi-target-attribute="data-tchmi-sorting" type="application/json">
+[
+  {
+    "name": "timeRaised",
+    "order": "Descending"
+  }
+]
+</script>
+</div>
+
+  </div>
+</div>
+
