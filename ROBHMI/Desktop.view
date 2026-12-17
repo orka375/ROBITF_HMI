@@ -1,4 +1,4 @@
-<div id="Desktop" data-tchmi-type="TcHmi.Controls.System.TcHmiView" data-tchmi-top="0" data-tchmi-left="0" data-tchmi-width-unit="%" data-tchmi-width="100" data-tchmi-height-unit="%" data-tchmi-height="100" data-tchmi-background-image-width-unit="%" data-tchmi-background-image-height-unit="%" data-tchmi-background-image-width="100" data-tchmi-background-image-height="100"><div id="Header_Top" data-tchmi-type="TcHmi.Controls.BaseTemplate.TcHmiHeader" data-tchmi-height="80" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="311">
+<div id="Desktop" data-tchmi-type="TcHmi.Controls.System.TcHmiView" data-tchmi-top="0" data-tchmi-left="0" data-tchmi-width-unit="%" data-tchmi-width="100" data-tchmi-height-unit="%" data-tchmi-height="100" data-tchmi-background-image-width-unit="%" data-tchmi-background-image-height-unit="%" data-tchmi-background-image-width="100" data-tchmi-background-image-height="100"><div id="Header_Top" data-tchmi-type="TcHmi.Controls.BaseTemplate.TcHmiHeader" data-tchmi-height="80" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0">
 <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">[
 "divider",
 "divider-top"
@@ -21,6 +21,20 @@
     "priority": "2",
     "targetContent": "Pages/Overview.content",
     "targetRegion": "%ctrl%Region_Center%/ctrl%"
+  },
+  {
+    "accessRights": [],
+    "classList": [],
+    "itemAlign": "Right",
+    "itemType": "Text",
+    "minWidth": 155,
+    "minWidthUnit": "px",
+    "prefHeight": 48,
+    "prefHeightUnit": "px",
+    "prefWidth": 220,
+    "prefWidthUnit": "px",
+    "priority": "2",
+    "text": "CELL control not connected"
   },
   {
     "accessRights": [],
@@ -154,41 +168,7 @@
     "timeDisplayLayout": "TimeDateMultiLine"
   }
 ]
-</script></div><div id="GlobalSoftwareStopRequest" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-top="15" data-tchmi-right="171" data-tchmi-width="130" data-tchmi-height="50" data-tchmi-zindex="10000" data-tchmi-text="SOFTWARE STOP"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-action","hmi-danger","hmi-stop"]</script><script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
-  {
-    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onPressed",
-    "actions": [
-      {
-        "objectType": "WriteToSymbol",
-        "active": true,
-        "symbolExpression": "%s%SAFETY_CELL_HMI_StopRequest%/s%",
-        "value": {
-          "objectType": "StaticValue",
-          "valueType": "tchmi:general#/definitions/BOOL",
-          "value": true
-        },
-        "asyncWait": true
-      }
-    ]
-  }
-]</script></div><div id="GlobalSoftwareStopReset" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-top="15" data-tchmi-right="31" data-tchmi-width="130" data-tchmi-height="50" data-tchmi-zindex="10000" data-tchmi-text="RESET STOP" data-tchmi-visibility="%f%%s%SAFETY_CELL_HMI_EStop%/s% ? 'Visible' : 'Collapsed'%/f%"><script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-action","hmi-warning"]</script><script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">[
-  {
-    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onPressed",
-    "actions": [
-      {
-        "objectType": "WriteToSymbol",
-        "active": true,
-        "symbolExpression": "%s%SAFETY_CELL_HMI_ResetRequest%/s%",
-        "value": {
-          "objectType": "StaticValue",
-          "valueType": "tchmi:general#/definitions/BOOL",
-          "value": true
-        },
-        "asyncWait": true
-      }
-    ]
-  }
-]</script></div><div id="Accordion_Navigation_Left" data-tchmi-type="TcHmi.Controls.BaseTemplate.TcHmiAccordionNavigation" data-tchmi-width="320" data-tchmi-left="0" data-tchmi-top="%ctrl%Header_Top::Height%/ctrl%" data-tchmi-bottom="0" data-tchmi-target-region="%ctrl%Region_Center%/ctrl%" data-tchmi-show-back-button="true">
+</script></div><div id="Accordion_Navigation_Left" data-tchmi-type="TcHmi.Controls.BaseTemplate.TcHmiAccordionNavigation" data-tchmi-width="320" data-tchmi-left="0" data-tchmi-top="%ctrl%Header_Top::Height%/ctrl%" data-tchmi-bottom="0" data-tchmi-target-region="%ctrl%Region_Center%/ctrl%" data-tchmi-show-back-button="true">
 
 <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">[
 "divider",
@@ -196,70 +176,54 @@
 ]
 </script><script data-tchmi-target-attribute="data-tchmi-navigation-items" type="application/json">
 [
-    {
-        "content": "Pages/Overview.content",
-        "icon": "%tr%TR_Icon_Overview_normal%/tr%",
-        "iconActive": "%tr%TR_Icon_Overview_active%/tr%",
-        "iconPressed": "%tr%TR_Icon_Overview_pressed%/tr%",
-        "id": "Overview",
-        "name": "%l%L_Overview%/l%"
-    },
-    {
-        "content": "Pages/Jogging.content",
-        "icon": "%tr%TR_Icon_Robots_normal%/tr%",
-        "iconActive": "%tr%TR_Icon_Robots_active%/tr%",
-        "iconPressed": "%tr%TR_Icon_Robots_pressed%/tr%",
-        "id": "Robots",
-        "name": "%l%L_Jogging%/l%"
-    },
-    {
-        "content": "Pages/Execution.content",
-        "icon": "%tr%TR_Icon_Skills_normal%/tr%",
-        "iconActive": "%tr%TR_Icon_Skills_active%/tr%",
-        "iconPressed": "%tr%TR_Icon_Skills_pressed%/tr%",
-        "id": "Execution",
-        "name": "Execution"
-    },
-    {
-        "content": "Pages/Recipe.content",
-        "icon": "%tr%TR_Icon_Recipe_normal%/tr%",
-        "iconActive": "%tr%TR_Icon_Recipe_active%/tr%",
-        "iconPressed": "%tr%TR_Icon_Recipe_pressed%/tr%",
-        "id": "Process",
-        "name": "Process"
-    },
-    {
-        "content": "Pages/Events.content",
-        "icon": "%tr%TR_Icon_Diagnostics_normal%/tr%",
-        "iconActive": "%tr%TR_Icon_Diagnostics_active%/tr%",
-        "iconPressed": "%tr%TR_Icon_Diagnostics_pressed%/tr%",
-        "id": "Events",
-        "name": "Event history"
-    },
-    {
-        "content": "Pages/Diagnostics.content",
-        "icon": "%tr%TR_Icon_Diagnostics_normal%/tr%",
-        "iconActive": "%tr%TR_Icon_Diagnostics_active%/tr%",
-        "iconPressed": "%tr%TR_Icon_Diagnostics_pressed%/tr%",
-        "id": "Diagnostics",
-        "name": "%l%L_Diagnostics%/l%"
-    },
-    {
-        "content": "Pages/Settings.content",
-        "icon": "%tr%TR_Icon_Settings_normal%/tr%",
-        "iconActive": "%tr%TR_Icon_Settings_active%/tr%",
-        "iconPressed": "%tr%TR_Icon_Settings_pressed%/tr%",
-        "id": "Settings",
-        "name": "%l%L_Settings%/l%"
-    },
-    {
-        "id": "EtherCAT",
-        "name": "%l%L_EtherCAT%/l%",
-        "content": "Pages/EtherCAT.content",
-        "icon": "%tr%TR_Icon_EtherCAT_normal%/tr%",
-        "iconActive": "%tr%TR_Icon_EtherCAT_active%/tr%",
-        "iconPressed": "%tr%TR_Icon_EtherCAT_pressed%/tr%"
-    }
+  {
+    "content": "Pages/Overview.content",
+    "icon": "%tr%TR_Icon_Overview_normal%/tr%",
+    "iconActive": "%tr%TR_Icon_Overview_active%/tr%",
+    "iconPressed": "%tr%TR_Icon_Overview_pressed%/tr%",
+    "id": "Devices",
+    "name": "Devices"
+  },
+  {
+    "content": "Pages/Execution.content",
+    "icon": "%tr%TR_Icon_Skills_normal%/tr%",
+    "iconActive": "%tr%TR_Icon_Skills_active%/tr%",
+    "iconPressed": "%tr%TR_Icon_Skills_pressed%/tr%",
+    "id": "Execution",
+    "name": "Execution"
+  },
+  {
+    "content": "Pages/Diagnostics.content",
+    "icon": "%tr%TR_Icon_Diagnostics_normal%/tr%",
+    "iconActive": "%tr%TR_Icon_Diagnostics_active%/tr%",
+    "iconPressed": "%tr%TR_Icon_Diagnostics_pressed%/tr%",
+    "id": "Diagnostics",
+    "name": "Diagnostics"
+  },
+  {
+    "content": "Pages/Events.content",
+    "icon": "%tr%TR_Icon_Diagnostics_normal%/tr%",
+    "iconActive": "%tr%TR_Icon_Diagnostics_active%/tr%",
+    "iconPressed": "%tr%TR_Icon_Diagnostics_pressed%/tr%",
+    "id": "Events",
+    "name": "Event history"
+  },
+  {
+    "content": "Pages/Settings.content",
+    "icon": "%tr%TR_Icon_Settings_normal%/tr%",
+    "iconActive": "%tr%TR_Icon_Settings_active%/tr%",
+    "iconPressed": "%tr%TR_Icon_Settings_pressed%/tr%",
+    "id": "Settings",
+    "name": "%l%L_Settings%/l%"
+  },
+  {
+    "id": "EtherCAT",
+    "name": "%l%L_EtherCAT%/l%",
+    "content": "Pages/EtherCAT.content",
+    "icon": "%tr%TR_Icon_EtherCAT_normal%/tr%",
+    "iconActive": "%tr%TR_Icon_EtherCAT_active%/tr%",
+    "iconPressed": "%tr%TR_Icon_EtherCAT_pressed%/tr%"
+  }
 ]
 </script></div><div id="Region_Center" data-tchmi-type="TcHmi.Controls.System.TcHmiRegion" data-tchmi-left="%ctrl%Accordion_Navigation_Left::Width%/ctrl%" data-tchmi-top="%ctrl%Header_Top::Height%/ctrl%" data-tchmi-scrolling="Yes" data-tchmi-bottom="0" data-tchmi-right="0" data-tchmi-target-content="Pages/Overview.content">
 

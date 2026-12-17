@@ -123,13 +123,6 @@
   <Target Name="Clean" DependsOnTargets="$(CleanDependsOn)" />
   <Target Name="ReBuild" DependsOnTargets="Clean; Build" />
   <ItemGroup>
-    <Content Include="UserControl\UserControl1.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\UserControl1.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\UserControl1.usercontrol</DependentUpon>
-    </Content>
     <Folder Include="Fonts\" />
     <Folder Include="Images" />
     <Folder Include="Images\Manifest" />
@@ -166,9 +159,6 @@
       <SubType>Content</SubType>
     </Content>
     <Content Include="Pages\Settings.content">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="Pages\StartPage.content">
       <SubType>Content</SubType>
     </Content>
     <Content Include="Server\ADS\ADS.Config.default.json">
@@ -953,146 +943,6 @@
     <Content Include="Scripts\RequestManager.js">
       <SubType>Content</SubType>
     </Content>
-    <Content Include="UserControl\Commands_Base.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Commands_Base.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Commands_Base.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\SkillRow.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\SkillRow.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\SkillRow.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Status_Base.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Status_Base.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Status_Base.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Status_Cell.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Status_Cell.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Status_Cell.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Status_Comm.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Status_Comm.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Status_Comm.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Status_Manip.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Status_Manip.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Status_Manip.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Status_Recovery.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Status_Recovery.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Status_Recovery.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Status_Rob.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Status_Rob.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Status_Rob.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Status_Skill.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Status_Skill.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Status_Skill.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Status_Tool.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Status_Tool.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Status_Tool.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\TopBar_RobotSelection.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\TopBar_RobotSelection.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\TopBar_RobotSelection.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\UC_AxisControl.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\UC_AxisControl.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\UC_AxisControl.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\UC_CRFTargetTable.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\UC_CRFTargetTable.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\UC_CRFTargetTable.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\UC_Jog.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\UC_Jog.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\UC_Jog.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\UC_MANIPULATOR.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\UC_MANIPULATOR.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\UC_MANIPULATOR.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\UC_PointManager.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\UC_PointManager.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\UC_PointManager.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\UC_SkillControl.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\UC_SkillControl.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\UC_SkillControl.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\UC_Skills_Overview.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\UC_Skills_Overview.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\UC_Skills_Overview.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\UC_Tool.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\UC_Tool.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\UC_Tool.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\UC_ToolControl.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\UC_ToolControl.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\UC_ToolControl.usercontrol</DependentUpon>
-    </Content>
     <Folder Include="UserControl" />
     <Content Include="Images\ETA_Logo.svg">
       <SubType>Content</SubType>
@@ -1106,25 +956,10 @@
     <Content Include="Pages\EtherCAT.content">
       <SubType>Content</SubType>
     </Content>
-    <Content Include="Pages\Jogging.content">
-      <SubType>Content</SubType>
-    </Content>
     <Content Include="Pages\Overview.content">
       <SubType>Content</SubType>
     </Content>
-    <Content Include="Pages\Recipe.content">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="Pages\SkillControl.content">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="Scripts\Demo.js">
-      <SubType>Content</SubType>
-    </Content>
     <Folder Include="Scripts" />
-    <Content Include="Scripts\PointManager.js">
-      <SubType>Content</SubType>
-    </Content>
     <Content Include="Scripts\ResponsiveText.js">
       <SubType>Content</SubType>
     </Content>
@@ -1138,87 +973,6 @@
       <SubType>Content</SubType>
     </Content>
     <Folder Include="Styles" />
-    <Content Include="Styles\Demo.css">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\ChangeTool.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Folder Include="UserControl\Skill_Paras" />
-    <Content Include="UserControl\Skill_Paras\ChangeTool.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Skill_Paras\ChangeTool.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\DropAt.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\DropAt.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Skill_Paras\DropAt.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\FindLandmark6D.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\FindLandmark6D.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Skill_Paras\FindLandmark6D.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\FindObjectZ.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\FindObjectZ.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Skill_Paras\FindObjectZ.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\MoveTo.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\MoveTo.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Skill_Paras\MoveTo.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\Palletize.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\Palletize.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Skill_Paras\Palletize.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\PickAt.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\PickAt.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Skill_Paras\PickAt.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\PickPlace.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\PickPlace.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Skill_Paras\PickPlace.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\PlaceAt.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\PlaceAt.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Skill_Paras\PlaceAt.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\PressButton.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\PressButton.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Skill_Paras\PressButton.usercontrol</DependentUpon>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\Unstack.usercontrol">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="UserControl\Skill_Paras\Unstack.usercontrol.json">
-      <SubType>Content</SubType>
-      <DependentUpon>UserControl\Skill_Paras\Unstack.usercontrol</DependentUpon>
-    </Content>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Server\TcHmiEventLogger\TcHmiEventLogger.Config.default.json">
