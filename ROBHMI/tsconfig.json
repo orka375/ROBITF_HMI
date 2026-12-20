@@ -12,16 +12,16 @@
     ],
     "paths": {
       "Beckhoff.TwinCAT.HMI.Framework/*": [
-        "./Packages/Beckhoff.TwinCAT.HMI.Framework.14.6.3/*"
+        "./../../ROBITF_Application/ROBITF_APP_HMI/Packages/Beckhoff.TwinCAT.HMI.Framework.14.6.3/runtimes/native1.12-tchmi/*"
       ],
       "Beckhoff.TwinCAT.HMI.Framework": [
-        "./Packages/Beckhoff.TwinCAT.HMI.Framework.14.6.3/index.esm.d.ts"
+        "./../../ROBITF_Application/ROBITF_APP_HMI/Packages/Beckhoff.TwinCAT.HMI.Framework.14.6.3/runtimes/native1.12-tchmi/index.esm.d.ts"
       ],
       "Beckhoff.TwinCAT.HMI.Controls/*": [
-        "./Packages/Beckhoff.TwinCAT.HMI.Controls.14.8.2/*"
+        "./../../ROBITF_Application/ROBITF_APP_HMI/Packages/Beckhoff.TwinCAT.HMI.Controls.14.8.2/runtimes/native1.12-tchmi/*"
       ],
       "Beckhoff.TwinCAT.HMI.Controls": [
-        "./Packages/Beckhoff.TwinCAT.HMI.Controls.14.8.2/index.esm.d.ts"
+        "./../../ROBITF_Application/ROBITF_APP_HMI/Packages/Beckhoff.TwinCAT.HMI.Controls.14.8.2/runtimes/native1.12-tchmi/index.esm.d.ts"
       ]
     },
     "types": [],
@@ -39,6 +39,6 @@
     "bin/"
   ],
   "include": [
-    "Packages/Beckhoff.TwinCAT.HMI.Framework.14.6.3/TcHmi.d.ts"
+    "../../ROBITF_Application/ROBITF_APP_HMI/Packages/Beckhoff.TwinCAT.HMI.Framework.14.6.3/runtimes/native1.12-tchmi/TcHmi.d.ts"
   ]
 }

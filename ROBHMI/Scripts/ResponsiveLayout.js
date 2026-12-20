@@ -6,6 +6,7 @@
 
     var gridSelector = '[data-hmi-layout-grid]';
     var leafSelector = '[data-hmi-layout-cell]:not([data-hmi-layout-cell="host"])';
+    var readoutSelector = '[data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock"]';
     var observed = new Set();
     var frame = 0;
     var resizeObserver;
@@ -62,8 +63,44 @@
 
     function layout() {
         frame = 0;
+        // Keep command feedback mounted for RequestManager, without a permanent
+        // empty row. Judge rendered content, not the initial authoring attribute.
+        document.querySelectorAll('[id$="CommandFeedback"]').forEach(function (element) {
+            var template = element.querySelector('[class*="TcHmiTextblock-template"]');
+            if (!template) { return; }
+            var empty = !template.textContent.trim();
+            if (empty !== (element.getAttribute('data-hmi-empty-message') === 'true')) {
+                element.setAttribute('data-hmi-empty-message', String(empty));
+            }
+        });
+        // An empty live readout is not an unused control. Retain its place and
+        // show a neutral missing-value marker without changing the bound text.
+        document.querySelectorAll(readoutSelector).forEach(function (element) {
+            if (element.id.endsWith('CommandFeedback')) { return; }
+            var expression = element.getAttribute('data-tchmi-text') || '';
+            if (!element.classList.contains('tchmi-class-hmi-value') && !/%(?:pp|s|f)%/.test(expression)) { return; }
+            var template = element.querySelector('[class*="TcHmiTextblock-template"]');
+            if (!template) { return; }
+            var empty = !template.textContent.trim();
+            if (empty !== (element.getAttribute('data-hmi-readout-empty') === 'true')) {
+                element.setAttribute('data-hmi-readout-empty', String(empty));
+            }
+        });
         var grids = Array.from(document.querySelectorAll(gridSelector));
         updateObservers(grids);
+
+        // Short and empty tables need no large reserved blank area. The native
+        // grid retains its own scrolling when there are more rows than fit.
+        document.querySelectorAll('[data-hmi-layout-cell="table"]').forEach(function (element) {
+            if (!visible(element)) { return; }
+            var rows = Array.from(element.querySelectorAll('tr'));
+            if (!rows.length) { return; }
+            var height = Math.max(104, rows.reduce(function (sum, row) { return sum + row.offsetHeight; }, 0) + 16);
+            var value = Math.ceil(height) + 'px';
+            if (element.style.getPropertyValue('--hmi-table-content-height') !== value) {
+                element.style.setProperty('--hmi-table-content-height', value);
+            }
+        });
 
         // CSS determines the visible leaf size. Report it to the framework
         // before measuring tracks, without overwriting the CSS policy.
@@ -101,11 +138,14 @@
         if (global.ResizeObserver) { resizeObserver = new ResizeObserver(schedule); }
         mutationObserver = new MutationObserver(function (records) {
             if (records.some(function (record) {
+                var element = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+                if (element && element.closest(readoutSelector)) { return true; }
+                if (record.type === 'childList' && element && element.closest('[data-hmi-layout-cell="table"]')) { return true; }
                 return Array.from(record.addedNodes).some(layoutRelated) ||
                     Array.from(record.removedNodes).some(layoutRelated);
             })) { schedule(); }
         });
-        mutationObserver.observe(document.documentElement, { childList: true, subtree: true });
+        mutationObserver.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
         global.addEventListener('resize', schedule);
         if (document.fonts && document.fonts.ready) { document.fonts.ready.then(schedule); }
         if (global.TcHmi && global.TcHmi.EventProvider) {

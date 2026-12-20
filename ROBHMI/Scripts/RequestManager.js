@@ -45,7 +45,17 @@
         return new Promise((resolve, reject) => {
             TcHmi.Symbol.writeEx(expression, value, data => {
                 if (!data || data.error !== TcHmi.Errors.NONE) {
-                    reject(new Error('PLC write failed or outcome unknown. Check the receipt before retrying.'));
+                    const reasons = [];
+                    const describe = detail => {
+                        if (!detail) return;
+                        if (detail.reason) reasons.push(detail.reason);
+                        (detail.errors || []).forEach(describe);
+                    };
+                    describe(data && data.details);
+                    const reason = reasons.join('; ');
+                    console.error('PLC write error:', data && data.error, reason);
+                    reject(new Error('PLC write failed or outcome unknown (code ' + (data && data.error) + ')' +
+                        (reason ? ': ' + reason : '') + '. Check the receipt before retrying.'));
                 } else {
                     resolve();
                 }
@@ -250,10 +260,10 @@
         const timeout = v => (typeof v === 'number' && Number.isFinite(v) && v > 0) ||
             (typeof v === 'string' && v.trim().length > 0);
         return !!value && finitePose(value.TCPOffset) &&
-            typeof value.bGripLevel === 'boolean' && typeof value.bAutoConfigure === 'boolean' &&
+            typeof value.bGripLevel === 'boolean' &&
+            ['bHasGripFeedback','bHasReleaseFeedback','bHasPartFeedback'].every(k=>typeof value[k]==='boolean') &&
             typeof value.bEnabled === 'boolean' && typeof value.bHmiControlEnabled === 'boolean' &&
             uint(value.nHmiCallerId,0xffffffff) && typeof value.sLogSource === 'string' && typeof value.sLogGroup === 'string' &&
-            uint(value.nMaxAutoRecoveryAttempts, 0xffff) && timeout(value.tAutoRecoveryRetryDelay) &&
             timeout(value.tTimeoutFailure) && timeout(value.tRobotReadyTimeout) && timeout(value.tTCPCommandTimeout);
     }
 
@@ -386,7 +396,21 @@
             }
             if (draft) {
                 payload.stSettings = draft.settings;
-                if (flag === 'bMoveToPoint') payload.sPointName = draft.pointName;
+                if (flag === 'bMoveToPoint') {
+                    payload.sPointName = draft.pointName;
+                    const mode=draft.settings.Target.eJointMode;
+                    if(![0,1,2].includes(mode))throw Error('Unknown movement mode.');
+                    const points=await read(deviceSymbol(path+'.PM','POINTMANAGER','S'));
+                    const selected=points.aPointList?.find(p=>p&&p.id>0&&p.name===draft.pointName);
+                    if(!selected)throw Error('Named point is no longer available.');
+                    if(mode!==0){
+                        if(mode===1&&status.bJointHintSupported!==true)throw Error('Adapter does not support Cartesian joint hints.');
+                        const source=draft.settings.Target.bJointsValid?draft.settings.Target:selected;
+                        if(source.bJointsValid!==true||points.bJointLimitsValid!==true)throw Error('Valid joint data and configured limits required.');
+                        for(let i=1;i<=6;i++){const k='joint'+i,v=source.stJoints?.[k];if(!Number.isFinite(v)||!Number.isFinite(points.stJointMin?.[k])||!Number.isFinite(points.stJointMax?.[k])||v<points.stJointMin[k]||v>points.stJointMax[k])throw Error('Joint reference violates configured limits.');}
+                    }
+                    if(!stillAttached(owner)||currentPath()!==path||identity(currentStatus())!==componentId||JSON.stringify(draftFor(command,kind,getDraft(),componentId))!==JSON.stringify(draft))throw Error('Movement selection or draft changed; no request sent.');
+                }
             }
             await publish(path, controlSymbol, payload, command.flags);
             if (currentPath() === path) {
@@ -409,9 +433,9 @@
     const featureMailboxes = Object.freeze({
         COMMUNICATION: { flags: ['bConnect','bDisconnect','bReconnect','bResetCommunication'], request: true },
         UNITCOMMUNICATION: { flags: ['bStopMotion'], request: true },
-        POINTMANAGER: { flags: ['bSelect','bCreate','bEdit','bUpdateEdit','bCancelEdit','bSave','bDelete','bLoadFile','bSaveFile'] },
+        POINTMANAGER: { request: true, flags: ['bSelect','bCreate','bEdit','bUpdateEdit','bCancelEdit','bSave','bDelete','bLoadFile','bSaveFile','bCaptureJoints'] },
         PALLETMANAGER: { flags: ['bConfigure','bResetPallet'] },
-        JOG: { flags: ['bStop','bApplyParameters','bSetCustomFrame'] }
+        JOG: { flags: ['bStop','bApplyParameters','bSetCustomFrame'], request: true }
     });
     let activeJog = null;
     const boundJog = new WeakSet();
@@ -436,6 +460,8 @@
     function featurePayload(type, flag, payload, status, draft, pointId) {
         if (type === 'POINTMANAGER') {
             if (status.bFileBusy === true) throw new Error('File operation in progress.');
+            if (['bUpdateEdit','bSave','bCaptureJoints'].includes(flag)) payload.nEditedPointId=status.stEditedPoint?.id||0;
+            if(flag==='bCaptureJoints'&&status.bCaptureJointsAllowed!==true)throw Error(status.sJointFeedbackReason||'Capture requires confirmed stop and fresh joint feedback.');
             if (flag === 'bSelect') {
                 if (!status.bDatabaseReady || !Array.isArray(status.aPointList) ||
                     !status.aPointList.some(point => point && point.id === pointId)) {
@@ -443,16 +469,34 @@
                 }
                 payload.nSelectedPointId = pointId;
             }
+            if (['bSelect','bCreate','bEdit','bDelete'].includes(flag) && status.bEditActive) throw new Error('Save or cancel the active point edit first.');
             if (['bEdit','bDelete'].includes(flag) && !(status.nSelectedPointId > 0)) throw new Error('No selected point.');
             if (['bUpdateEdit','bCancelEdit','bSave'].includes(flag) && !status.bEditActive) throw new Error('No active edit.');
             if (['bLoadFile','bSaveFile'].includes(flag) && status.bPersistenceBlocked) throw new Error('PLC persistence is blocked.');
             if (['bCreate','bUpdateEdit'].includes(flag)) {
                 if (!draft || typeof draft.sName !== 'string' || !draft.sName.trim() || draft.sName.length > 80 ||
                     !finitePose(draft.stPose) || (flag === 'bCreate' && !frameValid(draft.eFrame))) {
-                    throw new Error('Invalid point draft.');
+                    throw new Error('Enter a valid point name, pose and frame.');
+                }
+                if (/[;"\r\n]/.test(draft.sName)) throw new Error('Point names cannot contain semicolons, quotes or line breaks.');
+                if(flag==='bCreate'){
+                    if(status.bDatabaseReady!==true||!Array.isArray(status.aPointList))throw new Error('Point database is not ready.');
+                    if([2,'TRF'].includes(draft.eFrame))throw new Error('Stored points cannot use TRF.');
+                    if(status.aPointList.some(p=>p&&p.id>0&&p.name===draft.sName))throw new Error('A point with this name already exists.');
+                    if(status.nPointCount>=10||!status.aPointList.some(p=>p&&p.id===0))throw new Error('All 10 point slots are occupied.');
                 }
                 payload.sName = draft.sName;
                 payload.stPose = draft.stPose;
+                if(['bCreate','bUpdateEdit'].includes(flag)){
+                    if(flag==='bUpdateEdit'&&draft.nEditedPointId!==status.stEditedPoint?.id)throw Error('Draft belongs to another point.');
+                    if(!hasFinite(draft.stJoints,['joint1','joint2','joint3','joint4','joint5','joint6'])||typeof draft.bJointsValid!=='boolean'||![0,1,2].includes(draft.eJointMode)||(draft.eJointMode!==0&&!draft.bJointsValid))throw Error('Invalid joint draft or mode.');
+                    if(draft.bJointsValid){
+                        if(status.bJointLimitsValid!==true)throw Error('Configured joint limits are required.');
+                        for(let i=1;i<=6;i++){const k='joint'+i,v=draft.stJoints[k];if(!Number.isFinite(status.stJointMin?.[k])||!Number.isFinite(status.stJointMax?.[k])||status.stJointMin[k]>=status.stJointMax[k]||v<status.stJointMin[k]||v>status.stJointMax[k])throw Error('J'+i+' violates configured limits.');}
+                    }
+                    if(draft.eJointMode===1&&status.bJointHintSupported!==true)throw Error('Adapter does not support Cartesian joint hints.');
+                    payload.stJoints=copied(draft.stJoints);payload.bJointsValid=draft.bJointsValid;payload.eJointMode=draft.eJointMode;
+                }
                 if (flag === 'bCreate') payload.eFrame = draft.eFrame;
             }
         } else if (type === 'PALLETMANAGER') {
@@ -485,11 +529,74 @@
         }
     }
 
-    async function feature(owner, currentPath, currentStatus, type, flag, getDraft) {
+    async function applyPointBeforeSave(owner,path,currentPath,currentStatus,id,getDraft,draft,status,mailbox) {
+        const command=featureMailboxes.POINTMANAGER,symbol=deviceSymbol(path,'POINTMANAGER','C');
+        const target=status.stEditedPoint&&status.stEditedPoint.id;
+        if(!uint(target,0xffffffff)||!target)throw Error('No edited point to save.');
+        const update=copied(mailbox);
+        command.flags.forEach(k=>{update[k]=k==='bUpdateEdit';});
+        featurePayload('POINTMANAGER','bUpdateEdit',update,status,draft,null);
+        update.nRequestId=nextRequestId(mailbox.nRequestId,status.nLastControlRequestId);
+        await publish(path,symbol,update,command.flags);
+        // The PLC consumes update and save separately. Never save an old edit
+        // merely because an ADS write completed; wait for this request's reply.
+        for(let attempt=0;attempt<30;attempt++){
+            await new Promise(resolve=>setTimeout(resolve,100));
+            if(!stillAttached(owner)||currentPath()!==path||identity(currentStatus())!==id)throw Error('Point selection changed; save cancelled.');
+            if(JSON.stringify(checkedDraft(getDraft,id))!==JSON.stringify(draft)||
+                (global.RobitfDeviceManager&&!global.RobitfDeviceManager.guardDraft(owner,path,id,'POINTMANAGER',draft)))throw Error('Point values changed; save again.');
+            const symbols=componentSymbols(path);
+            const fresh=await Promise.all([read(symbols.status),read(symbols.control),read(deviceSymbol(path,'FEATURE','S')),read(deviceSymbol(path,'POINTMANAGER','S')),read(symbol)]);
+            const [component,base,featureState,point,control]=fresh;
+            if(!stillAttached(owner)||currentPath()!==path||identity(currentStatus())!==id||identity(component)!==id)throw Error('Point context changed; save cancelled.');
+            if(component.bControlEnabled!==true||featureState.bAvailable!==true||flags.some(k=>base[k]!==false))throw Error('Point control no longer permitted.');
+            if(command.flags.some(k=>typeof control[k]!=='boolean'))throw Error('Point mailbox unavailable.');
+            if(command.flags.some(k=>control[k])||point.nLastControlRequestId<update.nRequestId)continue;
+            if(point.nLastControlRequestId!==update.nRequestId)throw Error('Another point request replaced the update; save cancelled.');
+            if(point.bLastAccepted!==true)throw Error(point.stControlDiagnostic&&point.stControlDiagnostic.sMessage||'Point update rejected; nothing saved.');
+            const edited=point.stEditedPoint,pose=draft.stPose;
+            if(!point.bEditActive||!edited||edited.id!==target||edited.name!==draft.sName||edited.eJointMode!==draft.eJointMode||edited.bJointsValid!==draft.bJointsValid||!Object.keys(draft.stJoints).every(k=>edited.stJoints?.[k]===draft.stJoints[k])||
+                !['x','y','z'].every(k=>edited[k]===pose[k])||edited.rx!==pose.roll||edited.ry!==pose.pitch||edited.rz!==pose.yaw){
+                console.error('Point update mismatch:',JSON.stringify({point:edited,expected:{name:draft.sName,pose},target,editActive:point.bEditActive}));
+                throw Error('PLC edited point differs from the entered values; nothing saved.');
+            }
+            if(JSON.stringify(checkedDraft(getDraft,id))!==JSON.stringify(draft)||
+                (global.RobitfDeviceManager&&!global.RobitfDeviceManager.guardDraft(owner,path,id,'POINTMANAGER',draft)))throw Error('Point values changed; save again.');
+            return fresh;
+        }
+        throw Error('Point update confirmation timed out; nothing saved.');
+    }
+
+    async function confirmPointCommand(owner,path,currentPath,currentStatus,id,payload,target){
+        for(let attempt=0;attempt<30;attempt++){
+            await new Promise(resolve=>setTimeout(resolve,100));
+            const [point,component,mailbox]=await Promise.all([read(deviceSymbol(path,'POINTMANAGER','S')),read(componentSymbols(path).status),read(deviceSymbol(path,'POINTMANAGER','C'))]);
+            if(!stillAttached(owner)||currentPath()!==path||identity(currentStatus())!==id||identity(component)!==id)throw Error('Point context changed; check PLC feedback.');
+            if(point.nLastControlRequestId<payload.nRequestId)continue;
+            if(point.nLastControlRequestId!==payload.nRequestId)throw Error('Point request was replaced; check PLC feedback.');
+            if(point.bLastAccepted!==true)throw Error(point.stControlDiagnostic?.sMessage||'Point request rejected by PLC.');
+            if(featureMailboxes.POINTMANAGER.flags.some(k=>mailbox[k]!==false))continue;
+            if(payload.bCreate||payload.bSave){
+                const p=payload.bCreate?point.stEditedPoint:point.stSelectedPoint,pose=payload.stPose;
+                if(!p||!(p.id>0)||p.name!==payload.sName||!['x','y','z'].every(k=>p[k]===pose[k])||p.rx!==pose.roll||p.ry!==pose.pitch||p.rz!==pose.yaw||
+                    (payload.bCreate?point.bEditActive!==true:point.bEditActive!==false||p.id!==target)){
+                    console.error('Point confirmation mismatch:',JSON.stringify({point:p,expected:{name:payload.sName,pose},editActive:point.bEditActive,target,creating:payload.bCreate}));
+                    throw Error('Point acknowledgement received but stored values do not match; check PLC status.');
+                }
+            }
+            return point;
+        }
+        throw Error('Point confirmation timed out; check PLC status before retrying.');
+    }
+
+    async function feature(owner, currentPath, currentStatus, type, flag, getDraft, directJog) {
         let path, acquired = false;
         try {
             const command = featureMailboxes[type];
-            if (!command || !command.flags.includes(flag)) throw new Error('Unknown feature command.');
+            if (!command || !command.flags.includes(flag)) {
+                throw new Error('Unknown feature command: type=' + JSON.stringify(type) +
+                    ', command=' + JSON.stringify(flag) + '.');
+            }
             path = currentPath();
             const symbols = componentSymbols(path);
             const id = identity(currentStatus());
@@ -505,7 +612,7 @@
             busy.add(path); acquired = true;
             await checkPending(path);
             const symbol = deviceSymbol(path,type,'C');
-            const [componentStatus, baseMailbox, featureStatus, status, mailbox] = await Promise.all([
+            let [componentStatus, baseMailbox, featureStatus, status, mailbox] = await Promise.all([
                 read(symbols.status), read(symbols.control), read(deviceSymbol(path,'FEATURE','S')),
                 read(deviceSymbol(path,type,'S')), read(symbol)
             ]);
@@ -517,9 +624,21 @@
             if (draft && global.RobitfDeviceManager && !global.RobitfDeviceManager.guardDraft(owner,path,id,type,draft)) throw new Error('Draft is no longer prepared for this selection.');
             if (draft && JSON.stringify(checkedDraft(getDraft,id)) !== JSON.stringify(draft)) throw new Error('Draft changed; submit again.');
             if (pointId !== null && selectedPoint(owner) !== pointId) throw new Error('Point selection changed.');
+            if(type==='POINTMANAGER'&&flag==='bSave'&&draft){
+                [componentStatus,baseMailbox,featureStatus,status,mailbox]=await applyPointBeforeSave(owner,path,currentPath,currentStatus,id,getDraft,draft,status,mailbox);
+            }
             const payload = copied(mailbox);
             command.flags.forEach(k => { payload[k] = k === flag; });
-            featurePayload(type,flag,payload,status,draft,pointId);
+            let settings=draft;
+            if(directJog){
+                const numeric=['fLinearStep','fAngularStep','fJointStep','fLinearVelocity','fAngularVelocity','fJointVelocity'];
+                if(type!=='JOG'||flag!=='bApplyParameters'||![...numeric,'eFrame','bContinuousJog'].includes(directJog.field))throw Error('Invalid direct jog parameter.');
+                settings={};
+                [...numeric,'eFrame','bContinuousJog'].forEach(k=>{settings[k]=mailbox[k];});
+                settings[directJog.field]=directJog.value;
+                if(typeof settings.bContinuousJog!=='boolean')throw Error('Invalid jog mode.');
+            }
+            featurePayload(type,flag,payload,status,settings,pointId);
             if (command.request) {
                 if (!uint(mailbox.nRequestId,0xffffffff) || !uint(baseMailbox.nRequestId,0xffffffff)) throw new Error('Invalid request mailbox.');
                 // Communication and unit communication inherit the same PLC component request sequence.
@@ -527,11 +646,42 @@
                 if (currentPath() !== path || identity(currentStatus()) !== id || !stillAttached(owner)) throw new Error('Feature selection changed.');
                 if (other && (!uint(other.nRequestId,0xffffffff) || featureMailboxes.COMMUNICATION.flags.some(k => other[k] !== false))) throw new Error('Base communication mailbox busy.');
                 payload.nRequestId = nextRequestId(mailbox.nRequestId,baseMailbox.nRequestId,other && other.nRequestId,
-                    status.stLastReceipt && status.stLastReceipt.nRequestId, status.stLastResult && status.stLastResult.nRequestId,
+                    status.nLastControlRequestId,status.stLastReceipt && status.stLastReceipt.nRequestId, status.stLastResult && status.stLastResult.nRequestId,
                     componentStatus.stLastReceipt && componentStatus.stLastReceipt.nRequestId,
-                    componentStatus.stLastResult && componentStatus.stLastResult.nRequestId,componentStatus.stStatus.nActiveRequestId);
+                    componentStatus.stLastResult && componentStatus.stLastResult.nRequestId,
+                    componentStatus.nDiagnosticRequestId,componentStatus.stStatus.nActiveRequestId);
             }
+            const issued=copied(payload);
             await publish(path,symbol,payload,command.flags);
+            if(type==='POINTMANAGER'){
+                await confirmPointCommand(owner,path,currentPath,currentStatus,id,issued,status.stEditedPoint?.id);
+                const messages={bCreate:'Point created for editing. Press Save point to store it.',bSave:'Point saved in the PLC point database.',bEdit:'Point ready for editing.',bSelect:'Point selected.',bCancelEdit:'Point edit cancelled.',bDelete:'Point deleted.',bLoadFile:'Load accepted; check file completion.',bSaveFile:'Save file accepted; check file completion.'};
+                report(owner,messages[flag]||'Point command accepted by PLC.');return;
+            }
+            if (type === 'JOG') {
+                let accepted = false;
+                for (let attempt = 0; attempt < 30; attempt++) {
+                    await new Promise(resolve => setTimeout(resolve,100));
+                    const fresh = await read(deviceSymbol(path,'JOG','S'));
+                    if (!stillAttached(owner) || currentPath() !== path || identity(currentStatus()) !== id) {
+                        throw new Error('Jog selection changed; check PLC feedback.');
+                    }
+                    if (fresh.nLastControlRequestId < payload.nRequestId) continue;
+                    if (fresh.nLastControlRequestId !== payload.nRequestId) throw new Error('Jog request was replaced; check PLC feedback.');
+                    if (fresh.bLastAccepted !== true) throw new Error(fresh.stControlDiagnostic && fresh.stControlDiagnostic.sMessage || 'Jog request rejected.');
+                    if (flag === 'bSetCustomFrame') {
+                        if (fresh.nLastCustomFrameRequestId !== payload.nRequestId) continue;
+                        if (fresh.stCustomFrameDiagnostic && fresh.stCustomFrameDiagnostic.eCode !== 0) {
+                            throw new Error(fresh.stCustomFrameDiagnostic.sMessage || 'Custom frame rejected.');
+                        }
+                    }
+                    accepted = true;
+                    break;
+                }
+                if (!accepted) throw new Error('Jog acceptance timed out; check PLC feedback before retrying.');
+                report(owner, flag === 'bStop' ? 'Jog stop requested; wait for verified standstill.' : 'Jog parameters accepted by PLC.');
+                return;
+            }
             if (currentPath() === path) report(owner,'Command sent; check PLC acceptance and status.');
         } catch (error) {
             try { if (path == null || currentPath() === path) report(owner,error.message || String(error)); } catch (_) {}
@@ -632,8 +782,10 @@
                         }
                     }
                 } catch (error) {
-                    try { if (path == null || currentPath() === path) report(owner,error.message || String(error)); } catch (_) {}
-                    console.error('Jog hold:',error);
+                    if (!cancelled) {
+                        try { if (path == null || currentPath() === path) report(owner,error.message || String(error)); } catch (_) {}
+                        console.error('Jog hold:',error);
+                    }
                 } finally {
                     cancel();
                     if (touched && lastPayload) {
@@ -642,7 +794,20 @@
                             neutral.bHeld = false;
                             jogDirections.forEach(k => { neutral[k] = false; });
                             featureMailboxes.JOG.flags.forEach(k => { neutral[k] = k === 'bStop'; });
-                            // No fresh heartbeat during release.
+                            // Release first, even if allocating a stop request fails. This
+                            // write must never refresh the hold watchdog.
+                            neutral.bStop = false;
+                            await write(symbol,neutral);
+                            const [component, baseMailbox, status, mailbox] = await Promise.all([
+                                read(componentSymbols(path).status), read(componentSymbols(path).control),
+                                read(deviceSymbol(path,'JOG','S')), read(symbol)
+                            ]);
+                            neutral.nRequestId = nextRequestId(mailbox.nRequestId, baseMailbox.nRequestId,
+                                status.nLastControlRequestId, component.nDiagnosticRequestId,
+                                component.stLastReceipt && component.stLastReceipt.nRequestId,
+                                component.stLastResult && component.stLastResult.nRequestId,
+                                component.stStatus.nActiveRequestId);
+                            neutral.bStop = true;
                             await publish(path,symbol,neutral,featureMailboxes.JOG.flags);
                         } catch (error) { console.error('Jog release write:',error); }
                     }
@@ -795,5 +960,19 @@
         } finally { if(acquired)busy.delete(path); }
     }
 
-    global.RobitfRequestManager = Object.freeze({ component, device, feature, bindJog, nextRequestId, acknowledgeDiagnostic, execution, executionId });
+    function setJogParameter(owner,currentPath,currentStatus,field,value){
+        return feature(owner,currentPath,currentStatus,'JOG','bApplyParameters',null,{field,value});
+    }
+    async function setJogDisplayFrame(owner,currentPath,currentStatus,value){
+        try{
+            if(![0,1,2,3].includes(value))throw Error('Invalid TCP display frame.');
+            const path=currentPath(),id=identity(currentStatus());
+            const fresh=await read(componentSymbols(path).status);
+            if(!stillAttached(owner)||currentPath()!==path||!id||identity(fresh)!==id||identity(currentStatus())!==id||
+                (global.RobitfDeviceManager&&!global.RobitfDeviceManager.guardOwner(owner)))throw Error('Device selection changed.');
+            const symbol=deviceSymbol(path,'JOG','C').replace('%/s%','::eDisplayFrame%/s%');
+            await write(symbol,value);
+        }catch(e){report(owner,e.message||String(e));}
+    }
+    global.RobitfRequestManager = Object.freeze({ component, device, feature, setJogParameter, setJogDisplayFrame, bindJog, nextRequestId, acknowledgeDiagnostic, execution, executionId });
 })(window);

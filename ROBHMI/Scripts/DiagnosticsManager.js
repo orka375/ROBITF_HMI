@@ -27,7 +27,7 @@
             typeof s.bOverflow==='boolean'&&typeof s.bLogPublicationFailed==='boolean';
     }
     function targets(){
-        const entries=[...(global.RobitfDeviceManager?global.RobitfDeviceManager.diagnosticTargets():[]),
+        const entries=[...(global.RobitfRegistryClient?global.RobitfRegistryClient.diagnosticTargets():[]),...(global.RobitfDeviceManager?global.RobitfDeviceManager.diagnosticTargets():[]),
             ...(global.RobitfExecutionManager?global.RobitfExecutionManager.diagnosticTargets():[])];
         return Array.from(new Map(entries.map(x=>[x.path,x])).values());
     }
@@ -111,6 +111,7 @@
     function start(){
         if(started)return;started=true;
         global.RobitfDeviceManager.subscribe(registryChanged);
+        if(global.RobitfRegistryClient)global.RobitfRegistryClient.subscribe(registryChanged);
         if(global.RobitfExecutionManager)global.RobitfExecutionManager.subscribe(registryChanged);
         refresh();
     }
@@ -123,7 +124,7 @@
         const b={owner,scope:scope||preferredPath||'',selectedKey:null,busy:false,attempt:0,sourceMap:[],selectionMessage:'',last:null};
         preferredPath='';screens.set(owner,b);
         function connect(){
-            if(!document.documentElement.contains(owner.getElement()[0])){screens.delete(owner);return;}
+            if(!document.documentElement.contains(owner.getElement()[0])){if(++b.attempt<50)setTimeout(connect,50);else screens.delete(owner);return;}
             const c={};
             for(const id of ['DiagErrors','DiagWarnings','DiagUnack','DiagUnknown','DiagOverflow','DiagLogFailures','DiagFaulted','DiagConnectivity','DiagSource','DiagState','DiagSeverity','DiagCategory','DiagTable','DiagDetailSource','DiagDetailIdentity','DiagDetailMessage','DiagDetailNative','DiagDetailCause','DiagDetailTimes','DiagDetailState','DiagAck','DiagFeedback']){
                 c[id]=find(owner,id);
@@ -189,15 +190,17 @@
         const data=rows.map(r=>({...r}));
         const signatureRows=JSON.stringify(data);
         if(signatureRows!==b.rowSignature){
-            b.rowSignature=signatureRows;c.DiagTable.setSrcData(data);
-            if(b.selectedKey){const i=rows.findIndex(r=>r.key===b.selectedKey);if(i>=0)c.DiagTable.setSelectedRowIndex(i);}
+            b.rowSignature=signatureRows;b.updatingRows=true;
+            try{c.DiagTable.setSrcData(data);
+                if(b.selectedKey){const i=rows.findIndex(r=>r.key===b.selectedKey);if(i>=0)c.DiagTable.setSelectedRowIndex(i);}
+            }finally{b.updatingRows=false;}
         }
-        c.DiagFeedback.setText(b.selectionMessage||'Select a row and open its details.');
+        c.DiagFeedback.setText(b.selectionMessage||'Select a row to show its details.');
         detail(b);
     }
     function filterChanged(owner){const b=binding(owner);if(b&&b.controls&&b.last)render(b,b.last);}
     function openRow(owner){
-        const b=binding(owner);if(!b||!b.last)return;
+        const b=binding(owner);if(!b||!b.last||b.updatingRows)return;
         const row=b.controls.DiagTable.getSelectedRowValue();
         const current=row&&b.last.rows.find(r=>r.key===row.key&&r.revision===row.revision);
         if(!current){b.selectedKey=null;b.selectionMessage='Select a current diagnostic row.';}

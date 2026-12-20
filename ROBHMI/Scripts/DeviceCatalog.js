@@ -1,6 +1,7 @@
 (function(global){
     "use strict";
     global.RobitfDeviceCatalog = Object.freeze({
+    "FEATURE": {"url":"UserControl/Features/UC_Feature.usercontrol","parameters":["FEATURE_S"],"group":"Features"},
     "DEVICE": {
         "url": "UserControl/Devices/UC_Device.usercontrol",
         "parameters": [
@@ -167,7 +168,8 @@
             "POINTMANAGER_S",
             "POINTMANAGER_C",
             "POINTMANAGER_DRAFT",
-            "POINTMANAGER_DRAFT_COMPONENT_ID"
+            "POINTMANAGER_DRAFT_COMPONENT_ID",
+            "CONTEXT_GENERATION"
         ],
         "group": "Features"
     },
@@ -219,8 +221,6 @@
             "FEATURE_S",
             "JOG_S",
             "JOG_C",
-            "JOG_DRAFT",
-            "JOG_DRAFT_COMPONENT_ID",
             "JOG_HOLD_ENABLED"
         ],
         "group": "Features"

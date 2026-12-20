@@ -84,7 +84,7 @@
       "visible": true,
       "type": "tchmi:general#/definitions/String",
       "category": "",
-      "description": "",
+      "description": "Local draft prefix. Joint fields use ST_Joint6 radians, explicit validity and one joint mode. Edits do not request motion.",
       "readOnly": false,
       "heritable": true,
       "propertyName": "FIELD_PREFIX",

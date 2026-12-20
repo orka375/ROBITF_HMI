@@ -4,7 +4,7 @@
 - Scope: `ROBHMI` local V2 HMI project and the corresponding V2 PLC HMI interfaces in ROBITF_Library.
 - Status: common controls, devices, features, responsive layout, context selection, parameter drafts and diagnostics implemented in source; runtime commissioning pending.
 - V1 controls and pages remain in the project during migration; do not assume that their PLC bindings or behavior have been converted to V2.
-- V2 cell management, process selection, skills, procedures, full navigation migration and V2 user-role policy are not implemented in this HMI revision.
+- Cell operation and whole process demonstration controls are described in [Cell production control](2026-12-20-Cell-Production-Control.md). The final V2 user-role policy remains deferred.
 
 ## 1. Architecture
 
@@ -395,7 +395,7 @@
 - Source implementations available: 39 V2 UserControls across six groups, shared responsive layout, context management, local drafts and diagnostics.
 - Current registry: UR Alpha only; actual deployment-specific device/feature mappings are still required.
 - Workspace is available but must still be integrated into the final V2 navigation/page architecture; legacy Overview, Jogging, Settings and SkillControl pages are not a finished V2 operator application.
-- Skills/procedures/process/cell integration and final global user permission policy are deferred.
+- Cell/process operation is implemented; see [Cell production control](2026-12-20-Cell-Production-Control.md). Final global user permission policy remains deferred.
 - HMI server configuration and package versions are inherited from the existing project and must be reconciled with the commissioning environment.
 - The new code has not been built or validated against a live PLC/TwinCAT HMI runtime in this workspace.
 - Before operational deployment, confirm the actual ADS mappings, type compatibility, operator permissions, target identity, PLC command/recovery behavior, diagnostics acknowledgements, EventLogger configuration and responsive layout.

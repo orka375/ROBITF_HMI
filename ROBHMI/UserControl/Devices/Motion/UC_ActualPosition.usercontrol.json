@@ -10,7 +10,7 @@
       "name": "data-tchmi-motiondevice_s",
       "displayName": "MOTIONDEVICE_S",
       "visible": true,
-      "type": "tchmi:server#/definitions/ADS-PLC1.ST_HMI_MOTIONDEVICE_S",
+      "type": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_MOTIONDEVICE_S",
       "category": "",
       "description": "",
       "readOnly": false,

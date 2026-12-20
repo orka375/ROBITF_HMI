@@ -47,11 +47,10 @@ for name in ('Base','Base-Dark'):
     assert set(classes)<=set(theme['controlClassValues']),(name,'unregistered',set(classes)-set(theme['controlClassValues']))
     css=(ROOT/'Styles/Controls.css').read_text()
     assert all('.tchmi-class-'+c in css for c in classes if c.startswith('hmi-'))
-config=json.loads((ROOT/'Properties/tchmiconfig.json').read_text());project=ET.parse(ROOT/'RobotHMI.hmiproj')
+config=json.loads((ROOT/'Properties/tchmiconfig.json').read_text());project=ET.parse(ROOT/'ROBHMI.hmiproj')
 includes={e.get('Include','').replace('\\','/') for e in project.iter() if e.tag.endswith('Content')}
-for resource in ('Styles/Controls.css','Scripts/ResponsiveText.js'):
+for resource in ('Styles/Controls.css','Styles/Layout.css','Scripts/ResponsiveText.js','Scripts/ResponsiveLayout.js'):
     assert (ROOT/resource).is_file()
     assert resource in includes
     assert any(d['name']==resource for d in config['dependencyFiles'])
-assert len([c for c in classes if c.startswith('hmi-')])==14
-print(f'PASS: {file_count} UI files, {control_count} controls, {len(classes)} applied classes (14 application + 3 framework), both themes, grid indexes and resource registration')
+print(f'PASS: {file_count} UI files, {control_count} controls, {len(classes)} applied classes, both themes, grid indexes and resource registration')

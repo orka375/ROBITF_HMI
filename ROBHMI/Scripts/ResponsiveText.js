@@ -56,15 +56,18 @@
             var rect = range.getBoundingClientRect();
             left = Math.min(left, rect.left); right = Math.max(right, rect.right);
             top = Math.min(top, rect.top); bottom = Math.max(bottom, rect.bottom);
-            // A fixed template can be narrower than its host (e.g. combobox arrow).
-            var template = node.parentElement.closest('[class*="-template"]');
+            // Measure against the control template, not a shrink-to-fit text
+            // container. Its rounded clientWidth otherwise makes even a short
+            // word fail at every font size. Combobox content excludes its arrow.
+            var template = host.querySelector('[class*="TcHmiCombobox-template-select-content"]') ||
+                host.querySelector('[class*="-template"]');
             if (template && host.contains(template) && template.clientWidth > 0) {
                 var inner = contentBox(template);
                 box.width = Math.min(box.width, inner.width);
                 if (inner.height > 0) { box.height = Math.min(box.height, inner.height); }
             }
         });
-        return !nodes.length || (right - left <= box.width - 1 && bottom - top <= box.height + 0.5);
+        return !nodes.length || (right - left <= box.width + 0.5 && bottom - top <= box.height + 0.5);
     }
     function setSize(host, size) {
         var value = String(Math.round(size * 10) / 10);
@@ -74,6 +77,21 @@
         if (!host.isConnected || !host.getClientRects().length || host.clientWidth <= 0 || host.clientHeight <= 0) { return; }
         var bounds = preferred(host), low = bounds.min, high = bounds.max;
         setSize(host, high);
+        // Let authored readouts grow vertically for their current wrapped text.
+        // The page scrolls; status/error strings never need tiny inner scrollbars.
+        var cell = host.getAttribute('data-hmi-layout-cell');
+        if (cell && ['row', 'message', 'detail', 'title'].indexOf(cell) !== -1 &&
+            host.matches('[data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock"]') &&
+            !host.classList.contains('tchmi-class-hmi-action')) {
+            var textContainer = host.querySelector('[class*="TcHmiTextblock-template-text-container"]');
+            if (textContainer) {
+                var chrome = host.offsetHeight - contentBox(host).height;
+                var needed = Math.ceil(textContainer.scrollHeight + chrome + 2) + 'px';
+                if (host.style.getPropertyValue('--hmi-readout-height') !== needed) {
+                    host.style.setProperty('--hmi-readout-height', needed);
+                }
+            }
+        }
         if (!fits(host)) {
             setSize(host, low);
             if (fits(host)) {
@@ -119,7 +137,7 @@
             schedule(host);
         });
     }
-    function withoutFont(style) { return (style || '').replace(/--hmi-font-size\s*:[^;]+;?/g, '').trim(); }
+    function withoutFont(style) { return (style || '').replace(/--hmi-(?:font-size|readout-height)\s*:[^;]+;?/g, '').trim(); }
     function start() {
         if (resizeObserver || mutationObserver) { return; }
         if (global.ResizeObserver) { resizeObserver = new global.ResizeObserver(function (entries) { entries.forEach(function (e) { schedule(e.target); }); }); }
@@ -162,7 +180,7 @@
         global.removeEventListener('resize', refresh);
         document.removeEventListener('input', onInput); document.removeEventListener('change', onInput);
         if (document.fonts) { document.fonts.removeEventListener('loadingdone', refresh); }
-        controls.forEach(function (state, host) { host.style.removeProperty('--hmi-font-size'); host.removeAttribute('data-hmi-text-overflow'); if (state.ownsTitle && host.title === state.lastTitle) { host.removeAttribute('title'); } });
+        controls.forEach(function (state, host) { host.style.removeProperty('--hmi-font-size'); host.style.removeProperty('--hmi-readout-height'); host.removeAttribute('data-hmi-text-overflow'); if (state.ownsTitle && host.title === state.lastTitle) { host.removeAttribute('title'); } });
         controls.clear(); pending.clear();
     }
     global.HmiResponsiveText = { refresh: refresh, start: start, stop: stop };

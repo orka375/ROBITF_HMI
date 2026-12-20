@@ -1,0 +1,4 @@
+<div id="UR_ALPHA_detailsPage" data-tchmi-type="TcHmi.Controls.System.TcHmiContent" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-hmi-scroll="true" data-device-key="" data-device-section="details">
+<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["hmi-surface"]</script>
+<div id="DeviceWorkspace_UR_ALPHA_details" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Content" data-hmi-layout-cell="host" data-tchmi-target-user-control="UserControl/Context/UC_DeviceWorkspace.usercontrol"></div>
+</div>

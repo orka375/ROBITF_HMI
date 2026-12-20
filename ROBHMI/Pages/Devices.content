@@ -1,0 +1,3 @@
+<div id="Devices" data-tchmi-type="TcHmi.Controls.System.TcHmiContent" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Parent" data-hmi-scroll="true">
+<div id="DevicesWorkspace" data-tchmi-type="TcHmi.Controls.System.TcHmiUserControlHost" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-width-mode="Parent" data-tchmi-height-mode="Content" data-hmi-layout-cell="host" data-tchmi-target-user-control="UserControl/Context/UC_DeviceWorkspace.usercontrol"></div>
+</div>

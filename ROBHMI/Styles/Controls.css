@@ -1,11 +1,11 @@
 /* Shared UI vocabulary. Assign unprefixed names through Class Names.
    V2 geometry is defined separately in Layout.css. */
 :root {
-    --hmi-font-min: 12;
-    --hmi-text-size: 14;
-    --hmi-title-size: 18;
+    --hmi-font-min: 14;
+    --hmi-text-size: 16;
+    --hmi-title-size: 20;
     --hmi-action-size: 16;
-    --hmi-stop-size: 20;
+    --hmi-stop-size: 18;
 }
 .tchmi-class-hmi-surface { background: var(--hmi-bg) !important; color: var(--hmi-text) !important; }
 .tchmi-class-hmi-panel, .tchmi-class-hmi-cell {
@@ -173,3 +173,84 @@
 
 /* Shared robot selection bar: larger local typography without changing page fonts. */
 [data-hmi-topbar="true"] { --hmi-font-size: 16; }
+
+/* Native gauge typography must include long units such as mm/s and rad/s. */
+.TcHmi_Controls_Beckhoff_TcHmiLinearGauge-template-description {
+    font-size: 16px;
+    line-height: 20px;
+    min-height: 20px;
+}
+.TcHmi_Controls_Beckhoff_TcHmiLinearGauge-template-unit .content { width: auto; }
+.TcHmi_Controls_Beckhoff_TcHmiLinearGauge-template-labels { font-size: 14px; }
+.TcHmi_Controls_Beckhoff_TcHmiLinearGauge-template-track {
+    max-height: 6px;
+    margin-top: 14px;
+    margin-bottom: 14px;
+}
+
+#Accordion_Navigation_Left tchmi-accordion-header {
+    min-height: 48px;
+    font-size: 16px !important;
+    line-height: 1.25;
+}
+
+/* Existing sessions can retain the template's icon-only tablet preference.
+   Its headers retain their titles; keep those titles visible and touchable. */
+#Accordion_Navigation_Left.TcHmi_Controls_BaseTemplate_TcHmiAccordionNavigation-small-mode tchmi-accordion-header {
+    justify-content: flex-start;
+    padding: 6px 22px 6px 8px;
+    box-sizing: border-box;
+}
+#Accordion_Navigation_Left.TcHmi_Controls_BaseTemplate_TcHmiAccordionNavigation-small-mode tchmi-accordion-header::after {
+    content: attr(title);
+    font-size: 16px;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    flex: 1;
+}
+#Accordion_Navigation_Left.TcHmi_Controls_BaseTemplate_TcHmiAccordionNavigation-small-mode tchmi-accordion-header > i { display: none; }
+#Accordion_Navigation_Left.TcHmi_Controls_BaseTemplate_TcHmiAccordionNavigation-small-mode tchmi-accordion-expander { position: absolute; right: 0; }
+#Accordion_Navigation_Left tchmi-accordion-header > span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+}
+
+/* Header summaries have a separate compact type scale. They must fit inside
+   their 48px items even when the standard header reduces them to minWidth. */
+#Header_Top {
+    --hmi-font-min: 12;
+    --hmi-text-size: 14;
+}
+#Header_Top [data-tchmi-type$="TcHmiTextblock"],
+#Header_Top [class*="TcHmiTextblock-template"] {
+    line-height: 1.15 !important;
+}
+#Header_Top [class*="TcHmiTextblock-template-text-container"] {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    padding: 2px 4px;
+    box-sizing: border-box;
+}
+#Header_Top [class*="TcHmiDateTimeDisplay-template"] { font-size: 14px !important; }
+
+/* Empty bound readouts remain visible. This does not replace a real zero,
+   N/A, a rejection reason, or the value of an editable input. */
+[data-hmi-readout-empty="true"]::after {
+    content: "—";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    color: var(--hmi-secondary);
+    font-size: 14px;
+}
+
+[data-hmi-layout-cell][data-tchmi-type$="TcHmiTextblock"]:not(.tchmi-class-hmi-action) [class*="TcHmiTextblock-template-text-container"] {
+    max-width: 100%;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+}
+

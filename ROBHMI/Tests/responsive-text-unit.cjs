@@ -19,6 +19,13 @@ function host(id,text,width,height,max=14) {
     all.push(h);return h;
 }
 const label=host('label','Operational',180,30);
+// A native Textblock text-container shrinks to its text, while its root
+// template supplies the real available width (including subpixel rounding).
+const shrinkwrap=host('shrinkwrap','Frame',180,36,16);
+const rootTemplate={clientWidth:180,clientHeight:36,host:shrinkwrap};
+const textContainer={clientWidth:43,clientHeight:19,host:shrinkwrap};
+shrinkwrap.querySelector=s=>s==='[class*="-template"]'?rootTemplate:null;
+shrinkwrap.text.parentElement.closest=s=>s==='script,style'?null:s.includes('-template')?textContainer:shrinkwrap;
 const title=host('title','MANIPULATOR JOG',120,32,18);
 const compact=host('compact','123.456',90,16);
 const long=host('long','A very long translated operator status',90,28);
@@ -44,6 +51,7 @@ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../Scripts/ResponsiveTex
 function flush(){const work=[...frames.values()];frames.clear();work.forEach(fn=>fn());}
 const size=h=>Number(h.style.getPropertyValue('--hmi-font-size'));
 flush();assert.equal(size(label),14);assert(size(title)>=12&&size(title)<18);assert(size(compact)>=12);assert.equal(size(long),12);assert.equal(long.getAttribute('data-hmi-text-overflow'),'true');assert.match(long.title,/translated/);assert.equal(size(hidden),0);
+assert.equal(size(shrinkwrap),16);assert.notEqual(shrinkwrap.getAttribute('data-hmi-text-overflow'),'true');
 title.clientWidth=400;resize([{target:title}]);flush();assert.equal(size(title),18);
 window.innerWidth=800;window.HmiResponsiveText.refresh();flush();assert(size(label)>=12&&size(label)<14);
 label.text.nodeValue='A dynamically updated long state name';mutation([{type:'characterData',target:label.text}]);flush();assert(size(label)<14);

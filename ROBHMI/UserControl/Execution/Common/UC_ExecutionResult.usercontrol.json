@@ -10,7 +10,7 @@
       "name": "data-tchmi-executable_v2_s",
       "displayName": "EXECUTABLE_V2_S",
       "visible": true,
-      "type": "tchmi:server#/definitions/ADS-PLC1.ST_HMI_EXECUTABLE_V2_S",
+      "type": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_EXECUTABLE_V2_S",
       "category": "",
       "description": "",
       "readOnly": false,

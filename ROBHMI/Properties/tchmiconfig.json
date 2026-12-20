@@ -1,5 +1,5 @@
 {
-  "$schema": "",
+  "$schema": "./../../../ROBITF_Application/ROBITF_APP_HMI/Packages/Beckhoff.TwinCAT.HMI.Framework.14.6.3/runtimes/native1.12-tchmi/Schema/TchmiConfig.Schema.json",
   "basePath": "./Beckhoff.TwinCAT.HMI.Framework",
   "scaleMode": "None",
   "startupView": "Desktop.view",
@@ -67,11 +67,6 @@
       "type": "JavaScript"
     },
     {
-      "name": "Scripts/DeviceRegistry.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
       "name": "Scripts/RequestManager.js",
       "description": "",
       "type": "JavaScript"
@@ -88,11 +83,6 @@
     },
     {
       "name": "Scripts/ExecutionManager.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
-      "name": "Scripts/ExecutionRegistry.js",
       "description": "",
       "type": "JavaScript"
     },
@@ -120,143 +110,46 @@
       "name": "Styles/Layout.css",
       "description": "",
       "type": "Stylesheet"
+    },
+    {
+      "name": "Scripts/SkillParameterSchemas.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
+      "name": "Scripts/SkillParameterManager.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
+      "name": "Scripts/RegistryClient.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
+      "name": "Scripts/ExecutionRegistry.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
+      "name": "Scripts/DeviceRegistry.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
+      "name": "Scripts/CellSpeedManager.js",
+      "description": "",
+      "type": "JavaScript"
+    },
+    {
+      "name": "Scripts/CellControlManager.js",
+      "description": "",
+      "type": "JavaScript"
     }
   ],
   "userControls": [
     {
-      "url": "UserControl/Execution/Common/Status_Execution.usercontrol"
-    },
-    {
-      "url": "UserControl/Execution/Common/Commands_Execution.usercontrol"
-    },
-    {
-      "url": "UserControl/Execution/Common/UC_ExecutionResult.usercontrol"
-    },
-    {
-      "url": "UserControl/Execution/Common/UC_Executable.usercontrol"
-    },
-    {
-      "url": "UserControl/Execution/Sequence/UC_SequenceContext.usercontrol"
-    },
-    {
-      "url": "UserControl/Execution/Sequence/UC_SequenceChildren.usercontrol"
-    },
-    {
-      "url": "UserControl/Execution/Sequence/UC_SequenceFailure.usercontrol"
-    },
-    {
-      "url": "UserControl/Execution/Sequence/UC_Sequence.usercontrol"
-    },
-    {
-      "url": "UserControl/Execution/Skills/UC_Skill.usercontrol"
-    },
-    {
-      "url": "UserControl/Execution/Procedures/UC_Procedure.usercontrol"
-    },
-    {
-      "url": "UserControl/Execution/Processes/UC_Process.usercontrol"
-    },
-    {
-      "url": "UserControl/Execution/UC_ExecutionWorkspace.usercontrol"
-    },
-    {
-      "url": "UserControl/Diagnostics/UC_DiagnosticSummary.usercontrol"
-    },
-    {
-      "url": "UserControl/Diagnostics/UC_DiagnosticFilter.usercontrol"
-    },
-    {
-      "url": "UserControl/Diagnostics/UC_DiagnosticList.usercontrol"
-    },
-    {
-      "url": "UserControl/Diagnostics/UC_DiagnosticDetails.usercontrol"
-    },
-    {
-      "url": "UserControl/Diagnostics/UC_Diagnostics.usercontrol"
-    },
-    {
-      "url": "UserControl/Diagnostics/UC_EventHistory.usercontrol"
-    },
-    {
-      "url": "UserControl/Parameters/UC_PoseEditor.usercontrol"
-    },
-    {
-      "url": "UserControl/Parameters/UC_JointEditor.usercontrol"
-    },
-    {
-      "url": "UserControl/Parameters/UC_TargetEditor.usercontrol"
-    },
-    {
-      "url": "UserControl/Parameters/UC_MotionParameters.usercontrol"
-    },
-    {
-      "url": "UserControl/Parameters/UC_JogParameters.usercontrol"
-    },
-    {
-      "url": "UserControl/Parameters/UC_PalletParameters.usercontrol"
-    },
-    {
-      "url": "UserControl/Parameters/UC_PointEditor.usercontrol"
-    },
-    {
-      "url": "UserControl/Parameters/UC_CameraParameters.usercontrol"
-    },
-    {
-      "url": "UserControl/Parameters/UC_ToolParameters.usercontrol"
-    },
-    {
-      "url": "UserControl/Context/UC_DeviceWorkspace.usercontrol"
-    },
-    {
-      "url": "UserControl/Features/UC_Feature.usercontrol"
-    },
-    {
-      "url": "UserControl/Features/Communication/UC_Communication.usercontrol"
-    },
-    {
-      "url": "UserControl/Features/Communication/UC_UnitCommunication.usercontrol"
-    },
-    {
-      "url": "UserControl/Features/Motion/UC_MotionManager.usercontrol"
-    },
-    {
-      "url": "UserControl/Features/Safety/UC_RobotSafety.usercontrol"
-    },
-    {
-      "url": "UserControl/Features/Points/UC_PointManager.usercontrol"
-    },
-    {
-      "url": "UserControl/Features/Points/UC_PalletManager.usercontrol"
-    },
-    {
-      "url": "UserControl/Features/Jog/UC_Jog.usercontrol"
-    },
-    {
-      "url": "UserControl/Devices/UC_Device.usercontrol"
-    },
-    {
-      "url": "UserControl/Devices/Motion/UC_MotionDevice.usercontrol"
-    },
-    {
-      "url": "UserControl/Devices/Motion/UC_ActualPosition.usercontrol"
-    },
-    {
-      "url": "UserControl/Devices/Motion/UC_Robot.usercontrol"
-    },
-    {
-      "url": "UserControl/Devices/Motion/UC_Manipulator.usercontrol"
-    },
-    {
-      "url": "UserControl/Devices/Motion/UC_Axis.usercontrol"
-    },
-    {
-      "url": "UserControl/Devices/Tool/UC_Tool.usercontrol"
-    },
-    {
-      "url": "UserControl/Devices/Tool/UC_Gripper.usercontrol"
-    },
-    {
-      "url": "UserControl/Devices/Camera/UC_Camera.usercontrol"
+      "url": "UserControl/Common/Commands_Component.usercontrol"
     },
     {
       "url": "UserControl/Common/Status_Component.usercontrol"
@@ -265,22 +158,295 @@
       "url": "UserControl/Common/Status_ComponentRecovery.usercontrol"
     },
     {
-      "url": "UserControl/Common/UC_RequestResult.usercontrol"
+      "url": "UserControl/Common/UC_Component.usercontrol"
     },
     {
       "url": "UserControl/Common/UC_Messenger.usercontrol"
     },
     {
-      "url": "UserControl/Common/Commands_Component.usercontrol"
+      "url": "UserControl/Common/UC_RequestResult.usercontrol"
     },
     {
-      "url": "UserControl/Common/UC_Component.usercontrol"
+      "url": "UserControl/Context/UC_DeviceWorkspace.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Camera/UC_Camera.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Motion/UC_ActualPosition.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Motion/UC_Axis.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Motion/UC_Manipulator.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Motion/UC_MotionDevice.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Motion/UC_Robot.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Tool/UC_Gripper.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/Tool/UC_Tool.usercontrol"
+    },
+    {
+      "url": "UserControl/Devices/UC_Device.usercontrol"
+    },
+    {
+      "url": "UserControl/Diagnostics/UC_DiagnosticDetails.usercontrol"
+    },
+    {
+      "url": "UserControl/Diagnostics/UC_DiagnosticFilter.usercontrol"
+    },
+    {
+      "url": "UserControl/Diagnostics/UC_DiagnosticList.usercontrol"
+    },
+    {
+      "url": "UserControl/Diagnostics/UC_Diagnostics.usercontrol"
+    },
+    {
+      "url": "UserControl/Diagnostics/UC_DiagnosticSummary.usercontrol"
+    },
+    {
+      "url": "UserControl/Diagnostics/UC_EventHistory.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Common/Commands_Execution.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Common/Status_Execution.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Common/UC_Executable.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Common/UC_ExecutionResult.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Procedures/UC_Procedure.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Processes/UC_Process.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Sequence/UC_Sequence.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Sequence/UC_SequenceChildren.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Sequence/UC_SequenceContext.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Sequence/UC_SequenceFailure.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Skills/UC_ChangeTool.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Skills/UC_DetectColor.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Skills/UC_DropAt.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Skills/UC_FindObjectZ.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Skills/UC_Landmark.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Skills/UC_PickAt.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Skills/UC_PickPlace.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Skills/UC_PlaceAt.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Skills/UC_PressButton.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Skills/UC_Skill.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Skills/UC_SkillParameters.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/Skills/UC_Unstack.usercontrol"
+    },
+    {
+      "url": "UserControl/Execution/UC_ExecutionWorkspace.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Communication/UC_Communication.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Communication/UC_UnitCommunication.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Jog/UC_Jog.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Jog/UC_JogTechnical.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Motion/UC_MotionManager.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Points/UC_PalletManager.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Points/UC_PointManager.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/Safety/UC_RobotSafety.usercontrol"
+    },
+    {
+      "url": "UserControl/Features/UC_Feature.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_CameraParameters.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_JogParameters.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_JointEditor.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_MotionParameters.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_PalletParameters.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_PointEditor.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_PoseEditor.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_TargetEditor.usercontrol"
+    },
+    {
+      "url": "UserControl/Parameters/UC_ToolParameters.usercontrol"
     }
   ],
   "controls": [],
   "content": [
     {
-      "url": "Pages/Execution.content",
+      "url": "Pages/CellControl.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices/Device_GRIPPER.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices/Device_UR_ALPHA.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices/GRIPPER_details.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices/GRIPPER_diagnostics.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices/GRIPPER_overview.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices/GRIPPER_parameters.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices/UR_ALPHA_details.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices/UR_ALPHA_diagnostics.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices/UR_ALPHA_JOG.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices/UR_ALPHA_MOTIONMANAGER.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices/UR_ALPHA_overview.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices/UR_ALPHA_POINTMANAGER.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices/UR_ALPHA_ROBOTSAFETY.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Devices/UR_ALPHA_UNITCOMMUNICATION.content",
       "preload": false,
       "keepAlive": false,
       "loadSync": false,
@@ -302,6 +468,13 @@
     },
     {
       "url": "Pages/Events.content",
+      "preload": false,
+      "keepAlive": false,
+      "loadSync": false,
+      "preloadBindings": false
+    },
+    {
+      "url": "Pages/Execution.content",
       "preload": false,
       "keepAlive": false,
       "loadSync": false,
@@ -799,13 +972,6 @@
   },
   "packages": [
     {
-      "name": "Beckhoff.TwinCAT.HMI.Alarm",
-      "basePath": "/Beckhoff.TwinCAT.HMI.Alarm",
-      "symbols": {
-        "package": {}
-      }
-    },
-    {
       "name": "Beckhoff.TwinCAT.HMI.BaseTemplate",
       "basePath": "/Beckhoff.TwinCAT.HMI.BaseTemplate",
       "symbols": {
@@ -820,22 +986,8 @@
       }
     },
     {
-      "name": "Beckhoff.TwinCAT.HMI.EcDiagnostics",
-      "basePath": "/Beckhoff.TwinCAT.HMI.EcDiagnostics",
-      "symbols": {
-        "package": {}
-      }
-    },
-    {
       "name": "Beckhoff.TwinCAT.HMI.EcDiagnosticsControl",
       "basePath": "/Beckhoff.TwinCAT.HMI.EcDiagnosticsControl",
-      "symbols": {
-        "package": {}
-      }
-    },
-    {
-      "name": "Beckhoff.TwinCAT.HMI.EventLogger",
-      "basePath": "/Beckhoff.TwinCAT.HMI.EventLogger",
       "symbols": {
         "package": {}
       }
@@ -869,22 +1021,8 @@
       }
     },
     {
-      "name": "Beckhoff.TwinCAT.HMI.RecipeManagement",
-      "basePath": "/Beckhoff.TwinCAT.HMI.RecipeManagement",
-      "symbols": {
-        "package": {}
-      }
-    },
-    {
       "name": "Beckhoff.TwinCAT.HMI.ResponsiveNavigation",
       "basePath": "/Beckhoff.TwinCAT.HMI.ResponsiveNavigation",
-      "symbols": {
-        "package": {}
-      }
-    },
-    {
-      "name": "Beckhoff.TwinCAT.HMI.Server.Engineering",
-      "basePath": "/Beckhoff.TwinCAT.HMI.Server.Engineering",
       "symbols": {
         "package": {}
       }

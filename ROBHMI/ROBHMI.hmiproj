@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Clean;Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.props" Condition="Exists('..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.props')" />
+  <PropertyGroup>
+    <TypeScriptPackageBuildDir Condition="'$(TypeScriptPackageBuildDir)' == '' AND Exists('$(SolutionDir)Packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.props')">$(SolutionDir)Packages\Microsoft.TypeScript.MSBuild.5.9.2\build</TypeScriptPackageBuildDir>
+    <TypeScriptPackageBuildDir Condition="'$(TypeScriptPackageBuildDir)' == '' AND Exists('..\..\ROBITF_Application\Packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.props')">$(MSBuildProjectDirectory)\..\..\ROBITF_Application\Packages\Microsoft.TypeScript.MSBuild.5.9.2\build</TypeScriptPackageBuildDir>
+    <TypeScriptPackageBuildDir Condition="'$(TypeScriptPackageBuildDir)' == ''">$(MSBuildProjectDirectory)\..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build</TypeScriptPackageBuildDir>
+  </PropertyGroup>
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <TcHmiDirectory>$(registry:HKEY_CURRENT_USER\Software\Beckhoff\TwinCAT3\3.1@InstallDir)\..\Functions\TE2000-HMI-Engineering</TcHmiDirectory>
@@ -12,7 +17,7 @@
     <HmiTitle>ROBHMI</HmiTitle>
     <HmiVerboseLevel>2</HmiVerboseLevel>
     <HmiVersion>1.0.0.0</HmiVersion>
-    <HmiCommunicationServerPort>3018</HmiCommunicationServerPort>
+    <HmiCommunicationServerPort>3020</HmiCommunicationServerPort>
     <HmiLogTcHmiServerMessages>false</HmiLogTcHmiServerMessages>
     <HmiLogDesignerModeComMessages>false</HmiLogDesignerModeComMessages>
     <HmiDefaultLanguage>client</HmiDefaultLanguage>
@@ -26,7 +31,7 @@
     <HmiCommunicationServerAuthPort>13001</HmiCommunicationServerAuthPort>
     <HmiCommunicationServerPublicPort>3443</HmiCommunicationServerPublicPort>
     <HmiInitial>14.17.22.1</HmiInitial>
-    <HmiRecent>14.17.22.1</HmiRecent>
+    <HmiRecent>14.18.57.1</HmiRecent>
     <HmiServerNodeAdvancedView>False</HmiServerNodeAdvancedView>
   </PropertyGroup>
   <PropertyGroup>
@@ -123,6 +128,24 @@
   <Target Name="Clean" DependsOnTargets="$(CleanDependsOn)" />
   <Target Name="ReBuild" DependsOnTargets="Clean; Build" />
   <ItemGroup>
+    <Content Include="Pages\Devices.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\CellControlManager.js">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Docs\2026-12-20-Cell-Production-Control.md">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\CellControl.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\CellSpeedManager.js">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\RegistryClient.js">
+      <SubType>Content</SubType>
+    </Content>
     <Folder Include="Fonts\" />
     <Folder Include="Images" />
     <Folder Include="Images\Manifest" />
@@ -132,6 +155,7 @@
     <Folder Include="KeyboardLayouts\" />
     <Folder Include="Localization" />
     <Folder Include="Pages\" />
+    <Folder Include="Pages\Devices\" />
     <Folder Include="Server\ADS\" />
     <Folder Include="Server\TcHmiAlarm" />
     <Folder Include="Server\TcHmiEcDiagnostics" />
@@ -534,7 +558,6 @@
     <Error Condition="!Exists('..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.props'))" />
     <Error Condition="!Exists('..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets'))" />
   </Target>
-  <Import Project="..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets" Condition="Exists('..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets')" />
   <ItemGroup>
     <Folder Include="UserControl\Devices" />
     <Folder Include="UserControl\Devices\Motion" />
@@ -806,7 +829,13 @@
     <Content Include="Scripts\ExecutionCatalog.js">
       <SubType>Content</SubType>
     </Content>
+    <Content Include="Scripts\SkillParameterSchemas.js">
+      <SubType>Content</SubType>
+    </Content>
     <Content Include="Scripts\ExecutionManager.js">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Scripts\SkillParameterManager.js">
       <SubType>Content</SubType>
     </Content>
     <Content Include="Scripts\ExecutionRegistry.js">
@@ -998,4 +1027,137 @@
       <SubType>Content</SubType>
     </Content>
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="Pages\Devices\Device_UR_ALPHA.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\Devices\UR_ALPHA_overview.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\Devices\UR_ALPHA_UNITCOMMUNICATION.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\Devices\UR_ALPHA_MOTIONMANAGER.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\Devices\UR_ALPHA_ROBOTSAFETY.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\Devices\UR_ALPHA_POINTMANAGER.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\Devices\UR_ALPHA_JOG.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\Devices\UR_ALPHA_diagnostics.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\Devices\UR_ALPHA_details.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\Devices\Device_GRIPPER.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\Devices\GRIPPER_overview.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\Devices\GRIPPER_parameters.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\Devices\GRIPPER_diagnostics.content">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Pages\Devices\GRIPPER_details.content">
+      <SubType>Content</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="UserControl\Features\Jog\UC_JogTechnical.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Features\Jog\UC_JogTechnical.usercontrol.json">
+      <SubType>Content</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="UserControl\Execution\Skills\UC_SkillParameters.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_SkillParameters.usercontrol.json">
+      <SubType>Content</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="UserControl\Execution\Skills\UC_ChangeTool.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_ChangeTool.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Skills\UC_ChangeTool.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_DetectColor.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_DetectColor.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Skills\UC_DetectColor.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_DropAt.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_DropAt.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Skills\UC_DropAt.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_FindObjectZ.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_FindObjectZ.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Skills\UC_FindObjectZ.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_Landmark.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_Landmark.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Skills\UC_Landmark.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_PickAt.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_PickAt.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Skills\UC_PickAt.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_PickPlace.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_PickPlace.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Skills\UC_PickPlace.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_PlaceAt.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_PlaceAt.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Skills\UC_PlaceAt.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_PressButton.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_PressButton.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Skills\UC_PressButton.usercontrol</DependentUpon>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_Unstack.usercontrol">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="UserControl\Execution\Skills\UC_Unstack.usercontrol.json">
+      <SubType>Content</SubType>
+      <DependentUpon>UserControl\Execution\Skills\UC_Unstack.usercontrol</DependentUpon>
+    </Content>
+  </ItemGroup>
+  <Import Project="..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets" Condition="Exists('..\packages\Microsoft.TypeScript.MSBuild.5.9.2\build\Microsoft.TypeScript.MSBuild.targets')" />
 </Project>

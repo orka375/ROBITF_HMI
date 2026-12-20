@@ -2,20 +2,22 @@
     'use strict';
     if(global.RobitfDeviceManager)return;
     const catalog=global.RobitfDeviceCatalog;
-    const registry=new Map(), listeners=new Set(), workspaces=new WeakMap();
+    let registry=new Map();
+    const listeners=new Set(), workspaces=new WeakMap();
     const pathPattern=/^ADS\.[A-Za-z0-9_]+\.[A-Za-z_][A-Za-z0-9_.]*(?:\[\d+\])?(?:\.[A-Za-z_][A-Za-z_0-9]*(?:\[\d+\])?)*$/;
     const clone=v=>JSON.parse(JSON.stringify(v));
+    let replacing=false, selectedKey=null;
     let generation=0, handle=0, hostId=0, active=null, subscriptions=[], message='Select a device.', loading=false;
     const editorUrls={
         MOTION:'UC_MotionParameters',AXIS:'UC_MotionParameters',CAMERA:'UC_CameraParameters',TOOL:'UC_ToolParameters',
-        JOG:'UC_JogParameters',POINTMANAGER:'UC_PointEditor',PALLETMANAGER:'UC_PalletParameters'
+        POINTMANAGER:'UC_PointEditor',PALLETMANAGER:'UC_PalletParameters'
     };
     function validPath(p){return typeof p==='string'&&pathPattern.test(p);}
     function identity(s){return s&&s.stStatus&&s.stStatus.stIdentity&&s.stStatus.stIdentity.nComponentId;}
     function validId(v){return Number.isInteger(v)&&v>0&&v<=0xffffffff;}
     function expression(path,name){return '%s%'+path+'.HMI_'+name+'%/s%';}
-    function notify(){const state={generation,active,message,loading,devices:list()};listeners.forEach(fn=>{try{fn(state);}catch(e){console.error('Context listener:',e);}});}
-    function list(){return Array.from(registry.values(),r=>({key:r.key,id:r.id,label:r.label,type:r.type}));}
+    function notify(){if(replacing)return;const state={generation,active,message,loading,devices:list()};listeners.forEach(fn=>{try{fn(state);}catch(e){console.error('Context listener:',e);}});}
+    function list(){return Array.from(registry.values(),r=>({key:r.key,id:r.id,label:r.label,type:r.type,category:r.category,unitId:r.unitId}));}
     function diagnosticTargets(){
         const targets=new Map();
         for(const entry of registry.values()){
@@ -33,8 +35,22 @@
             return Object.freeze({type:f.type,path:f.path,label:f.label||f.type,expectedId:f.expectedId||0,jogHoldEnabled:f.jogHoldEnabled===true,draftSeeds:clone(f.draftSeeds||{})});
         });
         if(new Set(features.map(f=>f.path)).size!==features.length)throw Error('Duplicate feature instance path.');
-        registry.set(config.key,Object.freeze({key:config.key,id:++handle,label:config.label,type:config.type,path:config.path,expectedId:config.expectedId||0,features,draftSeeds:clone(config.draftSeeds||{})}));
+        registry.set(config.key,Object.freeze({key:config.key,id:config.expectedId||++handle,category:config.category||'UNIT',unitId:config.unitId||config.expectedId||0,label:config.label,type:config.type,path:config.path,expectedId:config.expectedId||0,features,draftSeeds:clone(config.draftSeeds||{})}));
         notify();return config.key;
+    }
+    function buildRegistry(configs){
+        if(!Array.isArray(configs))throw Error('Device registry must be an array.');
+        const old=registry,oldHandle=handle;registry=new Map();replacing=true;
+        try{for(const entry of configs)register(entry);return registry;}
+        finally{registry=old;handle=oldHandle;replacing=false;}
+    }
+    function validateRegistry(configs){buildRegistry(configs);}
+    function replaceRegistry(configs){
+        const next=buildRegistry(configs),previous=selectedKey;
+        registry=next;
+        clear(configs.length?'Komponenten geladen.':'Keine Komponenten verfügbar.');
+        const choice=registry.get(previous)||[...registry.values()].find(x=>x.category==='UNIT');
+        if(choice)void select(choice.key);
     }
     function unregister(key){if(loading||(active&&active.key===key))clear('Device registration removed.');registry.delete(key);notify();}
     function stopWatches(){subscriptions.forEach(fn=>{try{fn();}catch(e){console.error(e);}});subscriptions=[];}
@@ -75,6 +91,7 @@
     }
     async function select(key){
         const entry=registry.get(key);
+        selectedKey=key;
         clear();
         if(!entry){message='Unknown device.';notify();return false;}
         const token=generation;loading=true;message='Reading '+entry.label+'…';notify();
@@ -85,7 +102,8 @@
             const features=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
             if(new Set([device,...features].map(c=>c.componentId)).size!==features.length+1)throw Error('Duplicate PLC component identities in device context.');
             const missing=entry.features.filter((_,i)=>results[i].status==='rejected').map(f=>f.label);
-            active=Object.freeze({key,device,features:Object.freeze(features)});
+            const unavailable=Object.freeze(Object.fromEntries(entry.features.flatMap((f,i)=>results[i].status==='rejected'?[[f.type,String(results[i].reason?.message||results[i].reason)]]:[])));
+            active=Object.freeze({key,device,features:Object.freeze(features),unavailable});
             for(const c of contexts()){
                 for(const k of draftKinds(c))global.RobitfDraftManager.begin({...c,kind:k},c.draftSeeds[k]);
             }
@@ -101,6 +119,7 @@
             const k='data-tchmi-'+p.toLowerCase();
             if(/_(S|C)$/.test(p))attrs[k]=expression(context.path,p);
             else if(p==='COMPONENT_PATH')attrs[k]=context.path;
+            else if(p==='CONTEXT_GENERATION')attrs[k]=context.generation;
             else if(p==='JOG_HOLD_ENABLED')attrs[k]=context.jogHoldEnabled;
             else if(p.endsWith('_DRAFT_COMPONENT_ID'))attrs[k]=0;
             else if(p==='MOTION_POINT_NAME')attrs[k]='';
@@ -150,37 +169,112 @@
         let tries=0;
         const binding={dispose:null};workspaces.set(owner,binding);
         function connect(){
-            const el=owner.getElement()[0];if(!document.documentElement.contains(el)){workspaces.delete(owner);return;}
-            const selector=child(owner,'DevicePicker'),status=child(owner,'DeviceContextStatus');
+            const el=owner.getElement()[0];if(!document.documentElement.contains(el)){if(++tries<40)setTimeout(connect,50);else workspaces.delete(owner);return;}
+            const route=el.closest('[data-device-key]');
+            const key=route&&route.getAttribute('data-device-key');
+            let page=route?route.getAttribute('data-device-section'):'overview';
+            const status=child(owner,'DeviceContextStatus');
             const deviceMount=child(owner,'DeviceMount'),featureMount=child(owner,'FeatureMount'),editorMount=child(owner,'EditorMount');
-            if(!selector||!status||!deviceMount||!featureMount||!editorMount){if(++tries<40)setTimeout(connect,50);else workspaces.delete(owner);return;}
-            let rendered=-1, renderedActive=null, listJson='';
+            if(!status||!deviceMount||!featureMount||!editorMount){if(++tries<40)setTimeout(connect,50);else workspaces.delete(owner);return;}
+            let rendered=-1, renderedActive=null;
+            const unitPicker=child(owner,'UnitPicker'),devicePicker=child(owner,'DevicePicker'),viewPicker=child(owner,'ViewPicker');
+            const pickerSignatures=new Map();
+            function updatePicker(picker,options,id){
+                if(!picker)return;
+                const signature=JSON.stringify(options);
+                if(pickerSignatures.get(picker)!==signature){picker.setSrcData(options);pickerSignatures.set(picker,signature);}
+                if(picker.getSelectedId()!==id)picker.setSelectedId(id);
+            }
+            let viewOptions=[],lastState=null;
+            binding.setView=id=>{
+                if(binding.updating)return;
+                const option=viewOptions.find(x=>x.id===id);
+                if(!option||page===option.key)return;
+                page=option.key;rendered=-1;if(lastState)render(lastState);
+            };
             const devices=[],features=[],editors=[];
             const cleanup=()=>{destroyMounted(deviceMount,devices);destroyMounted(featureMount,features);destroyMounted(editorMount,editors);};
-            binding.dispose=subscribe(state=>{
-                status.setText(state.message);
-                const choices=state.devices.map(d=>({id:d.id,text:d.label+' ('+d.type+')',value:d.id}));
-                const json=JSON.stringify(choices);if(json!==listJson){selector.setSrcData(choices);listJson=json;}
+            const render=state=>{
+                lastState=state;
+                const entry=registry.get(state.active?.key||selectedKey);
+                const unitId=entry?.unitId||0;
+                viewOptions=[{id:1,key:'overview',text:'Übersicht'},{id:2,key:'details',text:'Technische Details'}];
+                if(state.active){
+                    if(draftKinds(state.active.device).length)viewOptions.push({id:3,key:'parameters',text:'Parameter'});
+                    state.active.features.forEach((f,i)=>viewOptions.push({id:100+i,key:'feature:'+f.componentId,text:f.label}));
+                }
+                if(!viewOptions.some(x=>x.key===page)&&!route)page='overview';
+                binding.updating=true;
+                try{
+                    updatePicker(unitPicker,state.devices.filter(d=>d.category==='UNIT').map(d=>({id:d.id,text:d.label})),unitId);
+                    updatePicker(devicePicker,state.devices.filter(d=>d.unitId===unitId&&(d.category==='UNIT'||d.category==='TOOL')).map(d=>({id:d.id,text:d.category==='UNIT'?d.label+' (Unit)':d.label})),entry?.id||0);
+                    updatePicker(viewPicker,viewOptions.map(v=>({id:v.id,text:v.text})),viewOptions.find(v=>v.key===page)?.id||1);
+                }finally{binding.updating=false;}
+                const labels={overview:'Übersicht',details:'Technische Details',parameters:'Parameter',JOG:'Jog',POINTMANAGER:'Punktverwaltung'};
+                status.setText(state.active?state.active.device.label+' / '+(labels[page]||page):state.message);
                 if(rendered===state.generation&&renderedActive===state.active)return;
                 cleanup();rendered=state.generation;renderedActive=state.active;
                 if(!state.active)return;
+                if(key&&state.active.key!==key){status.setText('Device wird geladen…');return;}
                 try{
-                    devices.push(mountControl(deviceMount,state.active.device));
-                    state.active.features.forEach(c=>features.push(mountControl(featureMount,c)));
-                    for(const c of [state.active.device,...state.active.features]){
-                        for(const k of draftKinds(c)){const e=mountEditor(editorMount,c,k);if(e)editors.push(e);}
+                    const device=state.active.device;
+                    const root=owner.getElement()[0];
+                    root.setAttribute('data-device-page',page);
+                    if(page==='overview'){
+                        devices.push({host:mountHost(deviceMount,'UserControl/Common/Status_Component.usercontrol',controlAttrs(device),device,false),dispose:()=>{}});
+                        devices.push({host:mountHost(deviceMount,'UserControl/Common/Commands_Component.usercontrol',controlAttrs(device),device,false),dispose:()=>{}});
+                        if(catalog[device.type].parameters.includes('MOTIONDEVICE_S')){
+                            const motion=mountControl(deviceMount,{...device,type:'MOTIONDEVICE'});
+                            motion.host.getElement()[0].setAttribute('data-hmi-motion-overview','true');
+                            devices.push(motion);
+                            devices.push({host:mountHost(deviceMount,'UserControl/Devices/Motion/UC_ActualPosition.usercontrol',controlAttrs(device),device,false),dispose:()=>{}});
+                        }
+                    }else if(page==='details'){
+                        devices.push(mountControl(deviceMount,device));
+                        for(const context of state.active.features.filter(c=>['MOTIONMANAGER','ROBOTSAFETY'].includes(c.type)))features.push(mountControl(featureMount,context));
+                        const jog=state.active.features.find(c=>c.type==='JOG');
+                        if(jog)features.push({host:mountHost(featureMount,'UserControl/Features/Jog/UC_JogTechnical.usercontrol',controlAttrs(jog),jog,false),dispose:()=>{}});
+                    }else{
+                        const context=page==='parameters'?device:state.active.features.find(c=>page==='feature:'+c.componentId||c.type===page);
+                        if(!context){status.setText(device.label+' · '+(state.active.unavailable[page]||'Feature nicht verfügbar'));return;}
+                        status.setText(device.label+' / '+(page==='parameters'?'Parameter':context.label));
+                        if(page!=='parameters')features.push(mountControl(featureMount,context));
+                        for(const k of draftKinds(context)){
+                            // Point fields are embedded beside the selected point.
+                            if(k==='POINTMANAGER')continue;
+                            try{const e=mountEditor(editorMount,context,k);if(e)editors.push(e);}
+                            catch(e){status.setText(context.label+' · Parameteransicht nicht verfügbar: '+e.message);console.error(e);}
+                        }
                     }
                 }catch(e){cleanup();status.setText('Cannot mount selected context: '+e.message);console.error(e);}
-            });
-            TcHmi.EventProvider.register(owner.getId()+'.onDetached',event=>{binding.dispose();cleanup();workspaces.delete(owner);event.destroy();});
+            };
+            binding.dispose=subscribe(render);
+            // Register the actual Combobox operator event directly so cached
+            // engineering views with obsolete property-change triggers work too.
+            const stopPickers=[[unitPicker,selectUnitFromWorkspace],[devicePicker,selectFromWorkspace],[viewPicker,selectViewFromWorkspace]]
+                .filter(([picker])=>picker).map(([picker,select])=>TcHmi.EventProvider.register(picker.getId()+'.onSelectionChanged',()=>select(picker)));
+            const stopRegistry=global.RobitfRegistryClient?.subscribe(s=>{if(!s.ready&&!active)status.setText(s.message);});
+            TcHmi.EventProvider.register(owner.getId()+'.onDetached',event=>{binding.dispose();if(stopRegistry)stopRegistry();stopPickers.forEach(stop=>{if(typeof stop==='function')stop();});cleanup();workspaces.delete(owner);event.destroy();});
+            if(key&&(!active||active.key!==key))void select(key);
         }
         setTimeout(connect,0);
     }
     function selectFromWorkspace(owner){
         const root=rootOf(owner);if(!root)return;
+        if(workspaces.get(root)?.updating)return;
         const picker=child(root,'DevicePicker');
         const choice=picker&&Array.from(registry.values()).find(r=>r.id===picker.getSelectedId());
-        if(choice)select(choice.key);
+        if(choice&&(selectedKey!==choice.key||(!active&&!loading)))select(choice.key);
+    }
+    function selectUnitFromWorkspace(owner){
+        const root=rootOf(owner);if(!root||workspaces.get(root)?.updating)return;
+        const picker=child(root,'UnitPicker');
+        const choice=picker&&[...registry.values()].find(r=>r.category==='UNIT'&&r.id===picker.getSelectedId());
+        if(choice&&(selectedKey!==choice.key||(!active&&!loading)))void select(choice.key);
+    }
+    function selectViewFromWorkspace(owner){
+        const root=rootOf(owner);if(!root)return;
+        const picker=child(root,'ViewPicker');if(picker)workspaces.get(root)?.setView(picker.getSelectedId());
     }
     function guardDraft(owner,path,id,kind,settings,pointName){
         const el=owner&&owner.getElement()[0];const marker=el&&el.closest('[data-robitf-context-generation]');
@@ -192,5 +286,11 @@
         const el=owner&&owner.getElement()[0];const marker=el&&el.closest('[data-robitf-context-generation]');
         return !marker||Number(marker.getAttribute('data-robitf-context-generation'))===generation&&active!==null;
     }
-    global.RobitfDeviceManager=Object.freeze({register,unregister,list,diagnosticTargets,subscribe,select,clear,isCurrent,guardOwner,guardDraft,mountControl,mountEditor,bindWorkspace,selectFromWorkspace});
+    function pointRobotSource(context){
+        if(!context||context.kind!=='POINTMANAGER'||!isCurrent(context.path,context.componentId,context.generation)||
+            !active.features.some(c=>c.type==='POINTMANAGER'&&c.path===context.path&&c.componentId===context.componentId)||
+            !['ROBOT','MANIPULATOR'].includes(active.device.type))return null;
+        return active.device;
+    }
+    global.RobitfDeviceManager=Object.freeze({register,unregister,validateRegistry,replaceRegistry,list,selectUnitFromWorkspace,selectViewFromWorkspace,diagnosticTargets,subscribe,select,clear,isCurrent,guardOwner,guardDraft,pointRobotSource,mountControl,mountEditor,bindWorkspace,selectFromWorkspace});
 })(window);

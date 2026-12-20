@@ -10,7 +10,7 @@
       "name": "data-tchmi-messenger_s",
       "displayName": "MESSENGER_S",
       "visible": true,
-      "type": "tchmi:server#/definitions/ADS-PLC1.ST_HMI_MESSENGER_S",
+      "type": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_MESSENGER_S",
       "category": "",
       "description": "",
       "readOnly": false,

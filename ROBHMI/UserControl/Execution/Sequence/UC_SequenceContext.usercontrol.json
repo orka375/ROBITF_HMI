@@ -10,7 +10,7 @@
       "name": "data-tchmi-sequence_s",
       "displayName": "SEQUENCE_S",
       "visible": true,
-      "type": "tchmi:server#/definitions/ADS-PLC1.ST_HMI_SEQUENCE_S",
+      "type": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_SEQUENCE_S",
       "category": "",
       "description": "",
       "readOnly": false,

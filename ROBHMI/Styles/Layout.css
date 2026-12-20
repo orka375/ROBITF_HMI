@@ -1,21 +1,40 @@
 /* V2 layout geometry. Keep colors in the themes and font sizing in Controls.css. */
 :root {
-    --hmi-layout-gap: clamp(6px, 0.6vw, 12px);
-    --hmi-layout-padding: clamp(8px, 1vw, 16px);
+    --hmi-layout-gap: 4px;
+    --hmi-layout-padding: 6px;
     --hmi-layout-row-min: 36px;
-    --hmi-layout-row-max: 48px;
+    --hmi-layout-row-max: 36px;
     --hmi-layout-row-height: clamp(var(--hmi-layout-row-min), 3.8vh, var(--hmi-layout-row-max));
     --hmi-layout-button-min: 44px;
-    --hmi-layout-button-max: 64px;
+    --hmi-layout-button-max: 44px;
     --hmi-layout-button-height: clamp(var(--hmi-layout-button-min), 5vh, var(--hmi-layout-button-max));
-    --hmi-layout-title-height: clamp(40px, 4.8vh, 56px);
+    --hmi-layout-title-height: clamp(32px, 3.5vh, 38px);
     --hmi-layout-message-height: clamp(64px, 10vh, 120px);
     --hmi-layout-history-height: clamp(280px, 65vh, 980px);
     --hmi-layout-table-height: clamp(180px, 30vh, 360px);
     --hmi-layout-pair-min-width: 240px;
     --hmi-layout-command-min-width: 156px;
+    --hmi-layout-command-max-width: 240px;
     --hmi-layout-label-factor: 1.3fr;
     --hmi-layout-value-factor: 1fr;
+}
+
+#Accordion_Navigation_Left { font-size: 18px; overflow-y: auto !important; }
+#Accordion_Navigation_Left > [class*="TcHmiAccordionNavigation-template"] {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-gutter: stable;
+}
+
+/* The page is the scroll viewport. TwinCAT's inner partial template must let
+   content-height UserControlHosts contribute their full extent to that viewport. */
+[data-hmi-scroll="true"][data-tchmi-type="TcHmi.Controls.System.TcHmiContent"] {
+    overflow: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+[data-hmi-scroll="true"][data-tchmi-type="TcHmi.Controls.System.TcHmiContent"] > .tchmi-partial-template {
+    overflow: visible !important;
 }
 
 /* GridContainer tracks reflow naturally; ResponsiveLayout syncs their content
@@ -24,6 +43,7 @@
     box-sizing: border-box;
     min-width: 0;
     height: max-content !important;
+    grid-template-rows: none !important;
     grid-auto-rows: max-content !important;
     gap: var(--hmi-layout-gap) !important;
     align-content: start !important;
@@ -40,8 +60,30 @@
     padding: var(--hmi-layout-padding);
 }
 [data-hmi-layout-grid="pair"] {
-    grid-template-columns: minmax(0, var(--hmi-layout-label-factor)) minmax(0, var(--hmi-layout-value-factor)) !important;
-    gap: calc(var(--hmi-layout-gap) / 2) !important;
+    grid-template-columns: minmax(0, 1fr) minmax(48px, 0.65fr) !important;
+    gap: 8px !important;
+    padding: 3px 8px;
+    border: 1px solid var(--hmi-border);
+    border-radius: 8px;
+    background: var(--hmi-cell, var(--hmi-panel));
+    align-items: center !important;
+}
+[data-hmi-layout-grid="row"] {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)) !important;
+    justify-content: start !important;
+    gap: 4px !important;
+}
+[data-hmi-layout-grid="pair"] > .tchmi-class-hmi-indicator {
+    width: 32px !important;
+    justify-self: start !important;
+}
+.tchmi-class-hmi-label [class*="TcHmiTextblock-template-text-container"] {
+    text-align: right !important;
+    place-self: center stretch !important;
+    width: 100%;
+}
+.tchmi-class-hmi-label > [class*="TcHmiTextblock-template"] {
+    justify-items: stretch !important;
 }
 
 [data-hmi-layout-cell="row"],
@@ -61,8 +103,126 @@
 
 /* Feature tables remain bounded and scroll internally. */
 [data-hmi-layout-cell="table"] {
-    height: var(--hmi-layout-table-height) !important;
+    height: min(var(--hmi-layout-table-height),var(--hmi-table-content-height,360px)) !important;
 }
 
 [data-hmi-layout-cell="history"] { height: var(--hmi-layout-history-height) !important; }
 [data-hmi-layout-cell="detail"] { height: var(--hmi-layout-message-height) !important; }
+
+[data-hmi-layout-cell="row"][data-tchmi-type$="TcHmiTextblock"]:not(.tchmi-class-hmi-action),
+[data-hmi-layout-cell="message"][data-tchmi-type$="TcHmiTextblock"] {
+    height: max(var(--hmi-layout-row-height),var(--hmi-readout-height,0px)) !important;
+}
+[data-hmi-layout-cell="title"][data-tchmi-type$="TcHmiTextblock"] {
+    height: max(var(--hmi-layout-title-height),var(--hmi-readout-height,0px)) !important;
+}
+[data-hmi-layout-cell="detail"][data-tchmi-type$="TcHmiTextblock"],
+[data-hmi-layout-cell="message"][id$="ReceiptReason"],
+[data-hmi-layout-cell="message"][id$="CameraResponse"] {
+    height: max(var(--hmi-layout-message-height),var(--hmi-readout-height,0px)) !important;
+}
+
+/* Overview already supplies component status and lifecycle commands above the
+   motion block. Keep the motion fields/actions without repeating its base UI. */
+[data-hmi-motion-overview="true"] [id$=".BaseDevice"] {
+    display: none !important;
+}
+
+/* Jog directions keep their spatial arrangement while the panels reflow. */
+[data-hmi-jog-panel] { border: 1px solid var(--hmi-border); border-radius: 8px; background: var(--hmi-panel); padding: 4px; }
+[data-hmi-jog-parameters="true"] [id$="StopRow"] { grid-column: 1 / -1; }
+[data-hmi-jog-pad="true"] { grid-template-columns: repeat(3,minmax(44px,1fr)) !important; }
+[data-hmi-jog-pad="true"] [id$="JogYPlus"] { grid-column: 2; grid-row: 1; }
+[data-hmi-jog-pad="true"] [id$="JogZPlus"] { grid-column: 3; grid-row: 1; }
+[data-hmi-jog-pad="true"] [id$="JogXMinus"] { grid-column: 1; grid-row: 2; }
+[data-hmi-jog-pad="true"] [id$="JogXPlus"] { grid-column: 3; grid-row: 2; }
+[data-hmi-jog-pad="true"] [id$="JogYMinus"] { grid-column: 2; grid-row: 3; }
+[data-hmi-jog-pad="true"] [id$="JogZMinus"] { grid-column: 3; grid-row: 3; }
+[data-hmi-jog-pad="rotation"] { grid-template-columns: repeat(2,minmax(44px,1fr)) !important; }
+[data-hmi-jog-panel="joint"] { min-width: 0; }
+[data-hmi-jog-body="true"] { grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)) !important; }
+[id$="JogBasicStatus"] { grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)) !important; }
+
+/* Fill the viewport with data. Bound actions independently of the data tracks. */
+[data-hmi-layout-grid="commands"]:not([data-hmi-jog-pad]),
+[data-hmi-layout-grid="row"]:not([data-hmi-joint-row]):not([data-hmi-jog-pad]):has(> .tchmi-class-hmi-action) {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,var(--hmi-layout-command-min-width)),var(--hmi-layout-command-max-width))) !important;
+    justify-content: center !important;
+}
+[data-hmi-layout-grid] > .tchmi-class-hmi-action {
+    max-width: var(--hmi-layout-command-max-width);
+    justify-self: start;
+    min-height: 44px;
+}
+
+/* Selected feedback and editable values share one comparison row. */
+[data-hmi-layout-grid="point-comparison"] {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 8px !important;
+}
+[data-hmi-point-column] { padding: 0 !important; }
+[data-hmi-point-column="selected"] [data-hmi-layout-cell="row"] { height: 44px !important; }
+[data-hmi-point-editor] [id$="UC_PointEditorSection"] { padding: 0 !important; }
+[data-hmi-point-editor] [id$="EditorRow0"] { grid-template-columns: minmax(0,1fr) !important; }
+@media (max-width: 800px) {
+    [data-hmi-layout-grid="point-comparison"] { grid-template-columns: minmax(0,1fr) !important; }
+}
+[data-hmi-jog-pad] > .tchmi-class-hmi-action { max-width: 160px; justify-self: stretch; }
+[data-hmi-jog-parameters] [id$="StopJog"] { max-width: 320px; }
+[data-hmi-layout-grid="pair"] { grid-template-columns: minmax(0,1fr) minmax(100px,1fr) !important; }
+[data-hmi-layout-grid="pair"]:has(> [data-tchmi-type$="TcHmiLinearGauge"]) {
+    grid-template-columns: minmax(120px,0.7fr) minmax(180px,1fr) !important;
+}
+[data-hmi-layout-grid="pair"] > [data-tchmi-type$="TcHmiLinearGauge"] { height: 88px !important; }
+[data-hmi-layout-grid="pair"] > :is([data-tchmi-type$="TcHmiNumericInput"], [data-tchmi-type$="TcHmiTextbox"], [data-tchmi-type$="TcHmiCombobox"]) { height: 44px !important; }
+[data-hmi-jog-parameters="true"] { grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr)) !important; }
+[data-hmi-joint-row="true"] { grid-template-columns: 30px 44px minmax(0,1fr) minmax(64px,1fr) minmax(0,1fr) 44px !important; }
+[data-hmi-joint-row] > .tchmi-class-hmi-action { max-width: 44px; }
+[data-hmi-layout-grid="pair"] > [data-tchmi-type$="TcHmiTextblock"]:first-of-type [class*="TcHmiTextblock-template-text-container"] {
+    text-align: right !important;
+    width: 100%;
+    place-self: center stretch !important;
+}
+[data-hmi-layout-grid="settings"] { grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)) !important; }
+[data-hmi-layout-grid="skill-parameters"] { grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)) !important; }
+[data-hmi-layout-grid="skill-parameters"] > [data-hmi-layout-grid="section"] { border: 1px solid var(--hmi-border); border-radius: 8px; background: var(--hmi-panel); }
+[id$="DetailSection"] > [data-hmi-layout-grid="pair"] { grid-template-columns: minmax(100px,0.3fr) minmax(0,1fr) !important; }
+
+/* Empty feedback remains available to RequestManager and takes no blank row. */
+[data-hmi-empty-message="true"] { display: none !important; }
+
+/* The gauge needs space for its thumb, limits, value and unit. */
+#GlobalSpeedBar { height: 120px !important; }
+#GlobalSpeedLabel { height: 96px !important; }
+#GlobalSpeedSlider { height: 92px !important; }
+#Region_Center { top: 200px !important; }
+
+#CellInhibit, #CellFeedback, #CellOperation, #CellRecipeNote {
+    height: 64px !important;
+}
+#CellSelectionCards {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)) !important;
+}
+#CellSelectionCards > [data-hmi-layout-grid="section"] {
+    border: 1px solid var(--hmi-border);
+    border-radius: 8px;
+    background: var(--hmi-panel);
+}
+
+@media (min-width: 801px) and (max-width: 1280px) {
+    #Accordion_Navigation_Left { width: 220px !important; }
+    #GlobalSpeedBar, #Region_Center { left: 220px !important; }
+}
+
+@media (max-width: 800px) {
+    #GlobalSpeedBar { left: 0 !important; }
+    [data-hmi-jog-parameters="true"],
+    [data-hmi-layout-grid="pair"]:has(> [data-tchmi-type$="TcHmiLinearGauge"]) { grid-template-columns: minmax(0,1fr) !important; }
+    #GlobalSpeedLabel { width: 110px !important; }
+    #GlobalSpeedSlider { left: 116px !important; }
+}
+
+/* Instance-independent selectors share a row and stack on narrow displays. */
+[data-hmi-layout-grid="selectors"] { grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)) !important; gap: 8px !important; }
+[data-hmi-layout-grid="selectors"] [data-hmi-layout-cell="field"] { height: 44px !important; }
+[data-hmi-layout-grid="selectors"] [data-hmi-layout-cell="label"] { height: 32px !important; }

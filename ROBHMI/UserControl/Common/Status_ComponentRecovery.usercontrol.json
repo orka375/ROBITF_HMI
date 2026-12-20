@@ -10,7 +10,7 @@
       "name": "data-tchmi-component_s",
       "displayName": "COMPONENT_S",
       "visible": true,
-      "type": "tchmi:server#/definitions/ADS-PLC1.ST_HMI_COMPONENT_S",
+      "type": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMPONENT_S",
       "category": "",
       "description": "",
       "readOnly": false,
