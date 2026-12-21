@@ -2,6 +2,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import re
 import unittest
 from urllib.parse import unquote
 
@@ -59,6 +60,45 @@ class ServerMappingTests(unittest.TestCase):
         count, _ = sync.validate(self.config)
         self.assertGreater(count, 400)
         self.assertFalse(any(name.startswith(('ADS.PLC1.MAIN.', 'ADS.PLC1.GVL_RUNTIME.', 'ADS.PLC1.GVL_SETTINGS.')) for name in self.symbols))
+
+    def test_robot_workspace_pilot_has_one_host_and_only_two_writable_selectors(self):
+        prefix = sync.PREFIX + 'GVL_HMI.RobotWorkspace.'
+        workspace_symbols = {name: mapping for name, mapping in self.symbols.items() if name.startswith(prefix)}
+        writable = {name.removeprefix(prefix) for name, mapping in workspace_symbols.items() if mapping['ACCESS'] == 3}
+        self.assertEqual(writable, {'HMI_ROBOT_ID_C', 'HMI_FEATURE_ID_C'})
+        for name, size in [('HMI_ROBOTS_S', 2), ('HMI_FEATURES_S', 8)]:
+            schema = sync.normalized_schema(workspace_symbols[prefix + name]['SCHEMA'], self.definitions)
+            self.assertEqual(schema['maxItems'], size)
+            self.assertEqual(set(schema['items']['properties']), {'id', 'text'})
+
+        workspace = (HERE.parent / 'UserControl/Context/UC_DeviceWorkspace.usercontrol').read_text(encoding='utf-8-sig')
+        self.assertEqual(workspace.count('UserControl/Devices/Motion/UC_Robot.usercontrol'), 1)
+        self.assertNotRegex(workspace, r'ADS\.PLC1\.GVL_(Alpha|Charlie)\.')
+        self.assertNotIn('"objectType":"JavaScript"', workspace)
+        for name in writable:
+            self.assertIn(prefix + name + '|BindingMode=TwoWay%/s%', workspace)
+        for binding in re.findall(re.escape(prefix) + r'(HMI_\w+_[SC])', workspace):
+            self.assertIn(prefix + binding, workspace_symbols)
+
+    def test_both_robot_channels_share_the_read_only_workspace_schemas(self):
+        app = sync.ApplicationSymbols()
+        targets = app.discover()
+        shared = {
+            'HMI_COMPONENT_S': 'HMI_FEATURE_COMPONENT_S',
+            'HMI_FEATURE_S': 'HMI_FEATURE_S',
+            'HMI_COMMUNICATION_S': 'HMI_COMMUNICATION_S',
+            'HMI_UNITCOMMUNICATION_S': 'HMI_UNITCOMMUNICATION_S',
+        }
+        for channel in ('GVL_Alpha.UR_ALPHA.UR_COMM', 'GVL_Charlie.MECA_CHARLIE.Channel'):
+            for source, alias in shared.items():
+                with self.subTest(channel=channel, symbol=source):
+                    member, access = targets[f'{channel}.{source}']
+                    mapped = self.symbols[f'{sync.PREFIX}GVL_HMI.RobotWorkspace.{alias}']
+                    self.assertEqual((access, mapped['ACCESS']), (1, 1))
+                    self.assertEqual(
+                        sync.normalized_schema(app.value_schema(member), app.definitions),
+                        sync.normalized_schema(mapped['SCHEMA'], self.definitions),
+                    )
 
     def test_every_component_schema_reference_resolves(self):
         visited = set()

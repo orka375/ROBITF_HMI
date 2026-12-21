@@ -49,8 +49,10 @@ for name in ('Base','Base-Dark'):
     assert all('.tchmi-class-'+c in css for c in classes if c.startswith('hmi-'))
 config=json.loads((ROOT/'Properties/tchmiconfig.json').read_text());project=ET.parse(ROOT/'ROBHMI.hmiproj')
 includes={e.get('Include','').replace('\\','/') for e in project.iter() if e.tag.endswith('Content')}
-for resource in ('Styles/Controls.css','Styles/Layout.css','Scripts/ResponsiveText.js','Scripts/ResponsiveLayout.js'):
+for resource in ('Styles/Controls.css','Styles/Layout.css'):
     assert (ROOT/resource).is_file()
     assert resource in includes
     assert any(d['name']==resource for d in config['dependencyFiles'])
+assert all(d.get('type') != 'JavaScript' for d in config['dependencyFiles'])
+assert not any(p.startswith('Scripts/') for p in includes)
 print(f'PASS: {file_count} UI files, {control_count} controls, {len(classes)} applied classes, both themes, grid indexes and resource registration')

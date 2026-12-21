@@ -56,6 +56,8 @@ class ApplicationSymbols:
                 self.collect(path, type_key(typ))
             elif re.search(r'(?:^|\.)HMI_.*_[SC]$', path):
                 self.targets[path] = (symbol, 3 if path.endswith('_C') else 1)
+        if 'GVL_HMI.RobotWorkspace' not in self.symbols:
+            self.discover_robot_workspace_source()
         # Parameter blocks live outside the FB; descriptors publish these paths.
         for source in APP.rglob('*.TcPOU'):
             code = re.sub(r'\(\*.*?\*\)|//[^\n]*', '', source.read_text(encoding='utf-8-sig'), flags=re.S)
@@ -66,6 +68,34 @@ class ApplicationSymbols:
         if 'GVL_HMI.Registry.HMI_REGISTRY_S' not in self.targets:
             raise ValueError('Compiled TMC does not expose the HMI registry')
         return self.targets
+
+    def discover_robot_workspace_source(self):
+        """Use the pilot's declared interface until XAE exports the new FB in the TMC."""
+        choice = ET.parse(APP / 'DUTs/ST_App_HmiChoice.TcDUT').findtext('.//Declaration')
+        workspace = ET.parse(APP / 'POUs/FB_App_HmiRobotWorkspace.TcPOU').findtext('.//Declaration')
+
+        def member(name, declaration):
+            node = ET.Element('SubItem')
+            ET.SubElement(node, 'Name').text = name
+            array = re.fullmatch(r'ARRAY\[1\.\.(\d+)\] OF (\w+)', declaration)
+            plc_type = array[2] if array else declaration
+            type_node = ET.SubElement(node, 'Type')
+            type_node.text = plc_type
+            if '.' not in plc_type and plc_type not in self.types:
+                qualified = 'COMMON.' + plc_type
+                if qualified in self.types:
+                    type_node.set('Namespace', 'COMMON')
+            if array:
+                ET.SubElement(ET.SubElement(node, 'ArrayInfo'), 'Elements').text = array[1]
+            return node
+
+        choice_node = ET.Element('DataType')
+        ET.SubElement(choice_node, 'Name').text = 'ST_App_HmiChoice'
+        for name, declaration in re.findall(r'^\s+(\w+)\s*:\s*([^;]+);', choice, re.M):
+            choice_node.append(member(name, declaration.strip()))
+        self.types.setdefault('ST_App_HmiChoice', choice_node)
+        for name, declaration in re.findall(r'^\s+(HMI_\w+_[SC])\s*:\s*([^;]+);', workspace, re.M):
+            self.targets['GVL_HMI.RobotWorkspace.' + name] = (member(name, declaration.strip()), 3 if name.endswith('_C') else 1)
 
     def value_schema(self, node):
         typ = node.find('Type')

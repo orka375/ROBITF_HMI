@@ -52,54 +52,9 @@
   },
   "dependencyFiles": [
     {
-      "name": "Scripts/DeviceCatalog.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
-      "name": "Scripts/DraftManager.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
-      "name": "Scripts/DeviceManager.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
-      "name": "Scripts/RequestManager.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
       "name": "Fonts/Fonts.css",
       "description": "",
       "type": "Stylesheet"
-    },
-    {
-      "name": "Scripts/ExecutionCatalog.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
-      "name": "Scripts/ExecutionManager.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
-      "name": "Scripts/DiagnosticsManager.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
-      "name": "Scripts/ResponsiveText.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
-      "name": "Scripts/ResponsiveLayout.js",
-      "description": "",
-      "type": "JavaScript"
     },
     {
       "name": "Styles/Controls.css",
@@ -110,41 +65,6 @@
       "name": "Styles/Layout.css",
       "description": "",
       "type": "Stylesheet"
-    },
-    {
-      "name": "Scripts/SkillParameterSchemas.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
-      "name": "Scripts/SkillParameterManager.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
-      "name": "Scripts/RegistryClient.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
-      "name": "Scripts/ExecutionRegistry.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
-      "name": "Scripts/DeviceRegistry.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
-      "name": "Scripts/CellSpeedManager.js",
-      "description": "",
-      "type": "JavaScript"
-    },
-    {
-      "name": "Scripts/CellControlManager.js",
-      "description": "",
-      "type": "JavaScript"
     }
   ],
   "userControls": [

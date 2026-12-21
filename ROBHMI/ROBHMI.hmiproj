@@ -131,21 +131,13 @@
     <Content Include="Pages\Devices.content">
       <SubType>Content</SubType>
     </Content>
-    <Content Include="Scripts\CellControlManager.js">
-      <SubType>Content</SubType>
-    </Content>
     <Content Include="Docs\2026-12-20-Cell-Production-Control.md">
       <SubType>Content</SubType>
     </Content>
     <Content Include="Pages\CellControl.content">
       <SubType>Content</SubType>
     </Content>
-    <Content Include="Scripts\CellSpeedManager.js">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="Scripts\RegistryClient.js">
-      <SubType>Content</SubType>
-    </Content>
+    <Folder Include="Docs\" />
     <Folder Include="Fonts\" />
     <Folder Include="Images" />
     <Folder Include="Images\Manifest" />
@@ -733,9 +725,6 @@
       <DependentUpon>UserControl\Diagnostics\UC_EventHistory.usercontrol</DependentUpon>
     </Content>
     <Folder Include="UserControl\Diagnostics" />
-    <Content Include="Scripts\DiagnosticsManager.js">
-      <SubType>Content</SubType>
-    </Content>
     <Content Include="UserControl\Execution\Common\Status_Execution.usercontrol">
       <SubType>Content</SubType>
     </Content>
@@ -826,21 +815,6 @@
     <Folder Include="UserControl\Execution\Processes" />
     <Folder Include="UserControl\Execution\Sequence" />
     <Folder Include="UserControl\Execution\Skills" />
-    <Content Include="Scripts\ExecutionCatalog.js">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="Scripts\SkillParameterSchemas.js">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="Scripts\ExecutionManager.js">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="Scripts\SkillParameterManager.js">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="Scripts\ExecutionRegistry.js">
-      <SubType>Content</SubType>
-    </Content>
     <Content Include="Pages\Execution.content">
       <SubType>Content</SubType>
     </Content>
@@ -853,18 +827,6 @@
     </Content>
     <Folder Include="UserControl\Context" />
     <Folder Include="UserControl\Parameters" />
-    <Content Include="Scripts\DeviceCatalog.js">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="Scripts\DraftManager.js">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="Scripts\DeviceManager.js">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="Scripts\DeviceRegistry.js">
-      <SubType>Content</SubType>
-    </Content>
     <Content Include="UserControl\Features\UC_Feature.usercontrol">
       <SubType>Content</SubType>
     </Content>
@@ -969,9 +931,6 @@
       <SubType>Content</SubType>
       <DependentUpon>UserControl\Common\UC_Component.usercontrol</DependentUpon>
     </Content>
-    <Content Include="Scripts\RequestManager.js">
-      <SubType>Content</SubType>
-    </Content>
     <Folder Include="UserControl" />
     <Content Include="Images\ETA_Logo.svg">
       <SubType>Content</SubType>
@@ -989,12 +948,6 @@
       <SubType>Content</SubType>
     </Content>
     <Folder Include="Scripts" />
-    <Content Include="Scripts\ResponsiveText.js">
-      <SubType>Content</SubType>
-    </Content>
-    <Content Include="Scripts\ResponsiveLayout.js">
-      <SubType>Content</SubType>
-    </Content>
     <Content Include="Styles\Controls.css">
       <SubType>Content</SubType>
     </Content>

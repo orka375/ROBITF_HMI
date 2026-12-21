@@ -260,21 +260,38 @@
     box-sizing: border-box;
     border: 1px solid var(--hmi-border) !important;
     border-radius: 6px;
-    padding: 2px var(--hmi-layout-padding);
+    --hmi-font-size: 12;
+    padding: 0 2px;
     background: var(--hmi-idle) !important;
     color: #101820 !important;
     font-weight: 700 !important;
-    overflow: auto !important;
+    overflow: hidden !important;
 }
 [data-hmi-device-state="ready"] { background: var(--hmi-primary) !important; color: #fff !important; }
 [data-hmi-device-state="executing"] { background: var(--hmi-ok) !important; }
 [data-hmi-device-state="fault"] { background: var(--hmi-fault) !important; color: var(--hmi-device-fault-text) !important; }
-[data-hmi-device-state] [class*="TcHmiTextblock-template"] { background: transparent !important; }
-
-/* Secondary COMM lifecycle text is deliberately not color-coded. */
-[data-hmi-device-main], [data-hmi-device-comm] { color: inherit !important; }
-[data-hmi-device-comm] { --hmi-font-size: var(--hmi-font-min); font-weight: 400 !important; }
-[data-hmi-device-main] { font-weight: 700 !important; }
+[data-hmi-device-state="view"] {
+    background: var(--hmi-panel) !important;
+    color: var(--hmi-text) !important;
+}
+[data-hmi-device-state] [class*="TcHmiButton-template"],
+[data-hmi-device-state] [class*="TcHmiButton-template"] * {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    white-space: pre-line !important;
+    line-height: 1.1 !important;
+    padding: 0 !important;
+}
+[data-hmi-device-state][aria-pressed="true"] {
+    outline: 2px solid currentColor !important;
+    outline-offset: -3px;
+}
+[data-hmi-device-state]:hover { filter: brightness(1.09); }
+#GlobalSpeedSlider .TcHmi_Controls_Beckhoff_TcHmiLinearGauge-template-value,
+#GlobalSpeedSlider .TcHmi_Controls_Beckhoff_TcHmiLinearGauge-template-unit {
+    font-size: 13px !important;
+}
 #GlobalSpeedSlider .TcHmi_Controls_Beckhoff_TcHmiLinearGauge-template-track {
     max-height: 4px;
     margin-top: 4px;

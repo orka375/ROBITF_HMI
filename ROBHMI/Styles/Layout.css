@@ -3,9 +3,8 @@
     --hmi-layout-gap: 4px;
     --hmi-layout-padding: 6px;
     --hmi-layout-row-min: 36px;
-    --hmi-layout-speed-bar-height: 90px;
-    --hmi-layout-speed-slider-height: 64px;
-    --hmi-layout-device-card-comm-height: 24px;
+    --hmi-layout-speed-bar-height: 58px;
+    --hmi-layout-speed-slider-height: 32px;
     --hmi-layout-row-max: 36px;
     --hmi-layout-row-height: clamp(var(--hmi-layout-row-min), 3.8vh, var(--hmi-layout-row-max));
     --hmi-layout-button-min: 44px;
@@ -40,8 +39,7 @@
     overflow: visible !important;
 }
 
-/* GridContainer tracks reflow naturally; ResponsiveLayout syncs their content
-   heights with the framework so nested UserControlHosts can size to content. */
+/* GridContainer and its UserControlHosts use content sizing. Tables scroll within their own bounds. */
 [data-hmi-layout-grid] {
     box-sizing: border-box;
     min-width: 0;
@@ -125,9 +123,50 @@
     height: max(var(--hmi-layout-message-height),var(--hmi-readout-height,0px)) !important;
 }
 
-/* Overview already supplies component status and lifecycle commands above the
-   motion block. Keep the motion fields/actions without repeating its base UI. */
-[data-hmi-motion-overview="true"] [id$=".BaseDevice"] {
+/* Reuse the technical controls. Hide complete grid rows where possible so
+   ResponsiveLayout measures only the visible content. Keep command feedback. */
+[data-device-page="overview"] :is(
+    [id$="ComponentRecovery"], [id$="ComponentRequest"], [id$="ComponentMessenger"],
+    [id$="ComponentStatusGridRow1"], [id$="ComponentStatusGridPair2_2"],
+    [id$="ComponentCommandGridRow3"], [id$="BaseFeature"]
+) {
+    display: none !important;
+}
+
+/* Motion: operational/powered, homed/moving, stops, collision/error,
+   Stop motion, Homing, Move home and Move safe. Keep the Cartesian pose. */
+[data-device-page="overview"] [id$="UC_MotionDeviceDeviceGridSection1"]
+    :is([data-hmi-layout-grid="row"], [data-hmi-layout-grid="commands"]):not(
+        [id$="GridRow2"], [id$="GridRow3"], [id$="GridRow5"], [id$="GridRow6"],
+        [id$="GridRow10"], [id$="GridRow11"]
+    ),
+[data-device-page="overview"] :is(
+    [id$="UC_ActualPositionDeviceGridRow4"], [id$="UC_ActualPositionDeviceGridRow5"],
+    [id$="UC_ActualPositionDeviceGridRow6"], [id$="UC_ActualPositionDeviceGridRow7"]
+) {
+    display: none !important;
+}
+
+/* UNITCOMMUNICATION embeds COMMUNICATION. Its extra motion feedback is
+   already on the device. Keep the connection controls and their feedback. */
+[data-device-page="overview"] [id$="UC_UnitCommunicationSection"],
+[data-device-page="overview"] [id$="UC_CommunicationSection"] :is(
+    [id$="StatusRow2"], [id$="StatusRow10"], [id$="StatusRow12"], [id$="StatusRow14"],
+    [id$="ReceiptRow"], [id$="ResultRow"]
+),
+[data-device-page="overview"] [id$="JogTechnicalGrid"] [data-hmi-layout-grid="pair"]:not([id$="S2Pair"], [id$="S8Pair"]) {
+    display: none !important;
+}
+
+/* Device-specific commands stay next to their targets and feedback. */
+[data-device-page="overview"] :is(
+    [id$="UC_GripperDeviceGridRow7"], [id$="UC_GripperDeviceGridRow8"],
+    [id$="UC_ToolDeviceGridRow3"], [id$="UC_ToolDeviceGridRow4"], [id$="UC_ToolDeviceGridRow5"],
+    [id$="ToolDraftNotice"], [id$="UC_ToolDeviceGridRow7"],
+    [id$="UC_ToolDeviceGridRow9"], [id$="UC_ToolDeviceGridRow10"],
+    [id$="UC_AxisDeviceGridRow4"], [id$="UC_AxisDeviceGridRow5"], [id$="UC_AxisDeviceGridRow9"],
+    [id$="UC_ManipulatorDeviceGridRow6"], [id$="UC_CameraDeviceGridRow8"]
+) {
     display: none !important;
 }
 
@@ -230,18 +269,202 @@
 [data-hmi-layout-grid="selectors"] [data-hmi-layout-cell="field"] { height: 44px !important; }
 [data-hmi-layout-grid="selectors"] [data-hmi-layout-cell="label"] { height: 32px !important; }
 
-/* All registered device lifecycle labels reflow independently of the selectors. */
-[data-hmi-layout-grid="device-overview"] {
-    grid-template-columns: repeat(auto-fit,minmax(min(100%,var(--hmi-layout-pair-min-width)),1fr)) !important;
+/* The content page owns scrolling. Intermediate TwinCAT hosts must not
+   become scroll containers between the page and the sticky grid. */
+[data-hmi-scroll="true"] :has([data-hmi-layout-grid="device-navigation"]) {
+    overflow: visible !important;
 }
-[data-hmi-layout-cell="device-state"] {
-    height: max(var(--hmi-layout-row-height),var(--hmi-layout-button-height)) !important;
+[data-hmi-layout-grid="device-navigation"] {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10;
+    background: var(--hmi-bg);
+    padding-bottom: 4px;
 }
-[data-hmi-layout-cell="device-state"][data-hmi-device-has-comm="true"] {
-    height: calc(var(--hmi-layout-row-height) + var(--hmi-layout-device-card-comm-height) + 4px) !important;
+[data-hmi-layout-grid="device-overview"],
+[data-hmi-layout-grid="device-views"] {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)) !important;
+    gap: 3px !important;
 }
-[data-hmi-device-main] { height: var(--hmi-layout-button-height) !important; }
-[data-hmi-device-has-comm="true"] [data-hmi-device-main] { height: var(--hmi-layout-row-height) !important; }
-[data-hmi-device-comm] { top: var(--hmi-layout-row-height) !important; height: var(--hmi-layout-device-card-comm-height) !important; }
-[data-hmi-device-has-comm="false"] [data-hmi-device-comm] { display: none !important; }
+[data-hmi-layout-grid="device-views"] {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,148px),1fr)) !important;
+}
+[data-hmi-layout-cell="device-state"] { height: 36px !important; }
+[data-hmi-layout-cell="device-state"][data-hmi-long-label="true"] { height: 50px !important; }
+@media (max-height: 620px), (max-width: 800px) {
+    [data-hmi-layout-grid="device-navigation"] :is([data-hmi-layout-grid="device-overview"], [data-hmi-layout-grid="device-views"]) {
+        grid-template-columns: none !important;
+        grid-auto-flow: column !important;
+        grid-auto-columns: minmax(220px,1fr) !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+    }
+}
 [data-hmi-device-overview-empty="true"] { display: none !important; }
+
+[data-hmi-overview-title]:not([data-device-page="overview"] *),
+[data-device-page="overview"] :is([id$="TechnicalTitle"], [id$="ActualPoseHeader"]) {
+    display: none !important;
+}
+
+/* Compact device overview. Keep hosts and their command scopes in the DOM.
+   Only layout wrappers lose their box. Technical pages retain the original grids. */
+[data-device-page="overview"] {
+    container: device-workspace / inline-size;
+    --hmi-layout-row-height: 21px;
+    --hmi-layout-title-height: 24px;
+    --hmi-layout-button-height: 32px;
+    --hmi-font-size: 13;
+}
+[data-device-page="overview"] [id$="UC_DeviceWorkspaceGrid"] {
+    grid-template-columns: repeat(12,minmax(0,1fr)) !important;
+    gap: 6px !important;
+    align-items: stretch !important;
+}
+[data-device-page="overview"] [id$="DeviceContextStatus"] {
+    order: -1;
+    grid-column: span 9;
+    align-self: center;
+}
+[data-device-page="overview"] [id$="DeviceReconnect"] { grid-column: span 3; }
+[data-device-page="overview"] [data-hmi-layout-grid="device-navigation"] {
+    order: -2;
+    grid-column: 1 / -1;
+}
+[data-device-page="overview"] [id$="EditorMount"] { display: none !important; }
+
+/* Low specificity is intentional: detail-only rows keep display:none. */
+:where([data-device-page="overview"]) :where(
+    [id$="DeviceMount"], [id$="FeatureMount"],
+    :is([id$="DeviceMount"], [id$="FeatureMount"]) :has([data-hmi-layout-grid="section"], [id$="JogTechnicalGrid"]):not([id$="ComponentGrid"]),
+    [data-hmi-layout-grid="section"] :is([data-hmi-layout-grid="row"], [data-hmi-layout-grid="commands"])
+) { display: contents !important; }
+
+[data-device-page="overview"] :is([id$="ComponentGrid"], [id$="JogTechnicalGrid"], [data-hmi-layout-grid="section"]) {
+    position: relative !important;
+    inset: auto !important;
+    grid-column: span var(--span, 12);
+    min-width: 0;
+    grid-template-columns: repeat(var(--fields, 2),minmax(0,1fr)) !important;
+    gap: 4px !important;
+    padding: 6px;
+    border: 1px solid var(--hmi-border);
+    border-radius: 6px;
+    background: var(--hmi-panel);
+}
+[data-device-page="overview"] :is([id$="ComponentGrid"], [id$="UC_MotionDeviceDeviceGridSection1"], [id$="UC_CommunicationSection"]) {
+    --fields: 4;
+}
+[data-device-page="overview"] [id$="ComponentGrid"] { --fields: 1; --span: 9; order: 1; }
+[data-device-page="overview"] [id$="ComponentGrid"] [data-hmi-layout-grid="section"] {
+    --span: 1;
+    --fields: 4;
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+[data-device-page="overview"] [id$="ComponentGrid"] [id$="ComponentCommandGridSection1"] {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,110px),1fr)) !important;
+}
+[data-device-page="overview"] [id$="UC_DeviceDeviceGridSection1"] { order: 2; --fields: 1; --span: 3; }
+[data-device-page="overview"] [id$="UC_CommunicationSection"] { order: 3; }
+[data-device-page="overview"] [id$="UC_ManipulatorDeviceGridSection1"] { order: 4; }
+[data-device-page="overview"] [id$="UC_MotionDeviceDeviceGridSection1"] { order: 5; }
+[data-device-page="overview"] [id$="UC_ActualPositionDeviceGridSection1"] { order: 6; --span: 3; --fields: 1; }
+[data-device-page="overview"] [id$="JogTechnicalGrid"] { order: 7; }
+[data-device-page="overview"] :is([id$="UC_AxisDeviceGridSection1"], [id$="UC_GripperDeviceGridSection1"], [id$="UC_CameraDeviceGridSection1"]) {
+    order: 8;
+}
+[data-device-page="overview"] [id$="UC_ToolDeviceGridSection1"] { order: 9; --fields: 1; }
+
+/* Pair only panels actually registered for this device. */
+@container device-workspace (min-width: 880px) {
+    [data-device-page="overview"]:has([id$="UC_ManipulatorDeviceGridSection1"]) [id$="UC_CommunicationSection"] { --span: 8; }
+    [data-device-page="overview"]:has([id$="UC_CommunicationSection"]) [id$="UC_ManipulatorDeviceGridSection1"] { --span: 4; }
+    [data-device-page="overview"]:has([id$="UC_ActualPositionDeviceGridSection1"]) :is([id$="UC_MotionDeviceDeviceGridSection1"], [id$="JogTechnicalGrid"]) { --span: 9; }
+    [data-device-page="overview"]:has([id$="JogTechnicalGrid"]) [id$="UC_ActualPositionDeviceGridSection1"] { grid-row: span 2; }
+    [data-device-page="overview"] [id$="UC_GripperDeviceGridSection1"] { --span: 8; }
+    [data-device-page="overview"]:has([id$="UC_GripperDeviceGridSection1"]) [id$="UC_ToolDeviceGridSection1"] { --span: 4; }
+}
+[data-device-page="overview"] [id$="UC_ActualPositionDeviceGridSection1"] [id*="GridPair"][id$="_2"] { order: 1; }
+
+/* Grid children stay in document flow even when the TwinCAT host positions
+   them absolutely. The name and lifecycle controls share one frame. */
+[data-device-page="overview"] :is([data-hmi-layout-grid="pair"], [data-hmi-layout-cell="title"],
+    [data-hmi-layout-cell="message"], [data-hmi-layout-cell="button"]) {
+    position: relative !important;
+    inset: auto !important;
+    min-width: 0;
+}
+[data-device-page="overview"] [data-hmi-layout-grid="pair"] {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+    padding: 1px 5px;
+    gap: 4px !important;
+    border-radius: 4px;
+}
+[data-device-page="overview"] [data-hmi-layout-grid="pair"]:has(.tchmi-class-hmi-indicator) {
+    grid-template-columns: minmax(0,1fr) 19px !important;
+}
+[data-device-page="overview"] .tchmi-class-hmi-indicator {
+    width: 19px !important;
+    padding: 2px;
+}
+[data-device-page="overview"] :is([data-hmi-layout-cell="title"]:not([id$="DeviceContextStatus"]),
+    [id$="ComponentStatusGridPair0_0"], [data-hmi-layout-cell="message"]) { grid-column: 1 / -1; }
+[data-device-page="overview"] [id$="ComponentStatusGridPair0_0"] {
+    grid-template-columns: max-content minmax(0,1fr) !important;
+    background: transparent;
+    padding: 0;
+    border: none;
+}
+[data-device-page="overview"] :is([data-hmi-layout-cell="title"], [id$="ComponentStatusGridPair0_0"]) {
+    --hmi-font-size: 15;
+    font-weight: 700 !important;
+    border-bottom: 1px solid var(--hmi-border);
+    padding-bottom: 3px;
+}
+[data-device-page="overview"] :is([data-hmi-layout-cell="title"], [id$="ComponentName"], .tchmi-class-hmi-label)
+    [class*="TcHmiTextblock-template-text-container"] {
+    text-align: left !important;
+    justify-content: flex-start !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+}
+[data-device-page="overview"] [id$="UC_ActualPositionDeviceGridSection1"] .tchmi-class-hmi-value
+    [class*="TcHmiTextblock-template-text-container"] { text-align: right !important; width: 100% !important; }
+[data-device-page="overview"] [data-hmi-layout-cell="button"] {
+    min-height: 32px;
+    max-width: none;
+    padding: 1px 3px;
+    --hmi-font-size: 13;
+}
+
+[data-device-page="overview"] [data-hmi-layout-grid="pair"] > [data-tchmi-type$="TcHmiTextblock"]:first-of-type [class*="TcHmiTextblock-template-text-container"] {
+    text-align: left !important;
+}
+[data-device-page="overview"] [data-hmi-layout-grid="pair"] > [data-tchmi-type$="TcHmiTextblock"],
+[data-device-page="overview"] [id$="DeviceContextStatus"] {
+    height: auto !important;
+    min-height: var(--hmi-layout-row-height);
+}
+@container device-workspace (max-width: 1099px) {
+    [data-device-page="overview"] :is([id$="UC_MotionDeviceDeviceGridSection1"], [id$="UC_CommunicationSection"],
+        [id$="ComponentGrid"] [id$="ComponentStatusGridSection1"]) { --fields: 2; }
+}
+@container device-workspace (max-width: 879px) {
+    [data-device-page="overview"] [id$="UC_ActualPositionDeviceGridSection1"] { --span: 6; }
+    [data-device-page="overview"]:has([id$="UC_ActualPositionDeviceGridSection1"]) [id$="JogTechnicalGrid"] { --span: 6; }
+}
+@container device-workspace (max-width: 680px) {
+    [data-device-page="overview"] :is([id$="DeviceContextStatus"], [id$="DeviceReconnect"], [id$="ComponentGrid"], [id$="UC_DeviceDeviceGridSection1"]) {
+        grid-column: 1 / -1;
+    }
+    [data-device-page="overview"] [id$="UC_DeviceDeviceGridSection1"] { --fields: 2; }
+}
+@container device-workspace (max-width: 480px) {
+    [data-device-page="overview"] :is([id$="UC_ActualPositionDeviceGridSection1"], [id$="JogTechnicalGrid"]) { grid-column: 1 / -1; }
+    [data-device-page="overview"] [id$="JogTechnicalGrid"] { --fields: 1; }
+    [data-device-page="overview"] [id$="UC_DeviceWorkspaceGrid"] [data-hmi-layout-grid="section"]:not([id$="ComponentCommandGridSection1"]) {
+        --fields: 1;
+    }
+}

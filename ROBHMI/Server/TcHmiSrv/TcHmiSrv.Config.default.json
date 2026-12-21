@@ -318,6 +318,15 @@
                 "startOffset": 1,
                 "type": "array"
             },
+            "ADS-PLC1.ARRAY_1..20_OF-COMMON.ST_StoredPoint": {
+                "items": {
+                    "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_StoredPoint"
+                },
+                "maxItems": 20,
+                "minItems": 20,
+                "startOffset": 1,
+                "type": "array"
+            },
             "ADS-PLC1.ARRAY_1..20_OF-ST_PointListEntry": {
                 "items": {
                     "$ref": "tchmi:server#/definitions/ADS-PLC1.ST_PointListEntry"
@@ -348,6 +357,15 @@
             "ADS-PLC1.ARRAY_1..2_OF-BOOL": {
                 "items": {
                     "$ref": "tchmi:general#/definitions/BOOL"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "startOffset": 1,
+                "type": "array"
+            },
+            "ADS-PLC1.ARRAY_1..2_OF-ST_App_HmiChoice": {
+                "items": {
+                    "$ref": "tchmi:server#/definitions/ADS-PLC1.ST_App_HmiChoice"
                 },
                 "maxItems": 2,
                 "minItems": 2,
@@ -630,6 +648,15 @@
                 },
                 "maxItems": 8,
                 "minItems": 8,
+                "type": "array"
+            },
+            "ADS-PLC1.ARRAY_1..8_OF-ST_App_HmiChoice": {
+                "items": {
+                    "$ref": "tchmi:server#/definitions/ADS-PLC1.ST_App_HmiChoice"
+                },
+                "maxItems": 8,
+                "minItems": 8,
+                "startOffset": 1,
                 "type": "array"
             },
             "ADS-PLC1.ARRAY_1..8_OF-stHMI_SKILL": {
@@ -1721,6 +1748,68 @@
                 ],
                 "type": "integer"
             },
+            "ADS-PLC1.COMMON.E_DeviceState": {
+                "attributes": {
+                    "qualified_only": "",
+                    "strict": "",
+                    "to_string": ""
+                },
+                "enum": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9
+                ],
+                "options": [
+                    {
+                        "label": "Disabled",
+                        "value": 0
+                    },
+                    {
+                        "label": "Initializing",
+                        "value": 1
+                    },
+                    {
+                        "label": "Connecting",
+                        "value": 2
+                    },
+                    {
+                        "label": "WaitingForPermission",
+                        "value": 3
+                    },
+                    {
+                        "label": "NotReady",
+                        "value": 4
+                    },
+                    {
+                        "label": "Ready",
+                        "value": 5
+                    },
+                    {
+                        "label": "Busy",
+                        "value": 6
+                    },
+                    {
+                        "label": "Stopping",
+                        "value": 7
+                    },
+                    {
+                        "label": "Stopped",
+                        "value": 8
+                    },
+                    {
+                        "label": "Error",
+                        "value": 9
+                    }
+                ],
+                "type": "integer"
+            },
             "ADS-PLC1.COMMON.E_Directions": {
                 "attributes": {
                     "qualified_only": "",
@@ -2555,7 +2644,8 @@
                     8,
                     9,
                     10,
-                    11
+                    11,
+                    12
                 ],
                 "options": [
                     {
@@ -2605,6 +2695,10 @@
                     {
                         "label": "Reconnect",
                         "value": 11
+                    },
+                    {
+                        "label": "ReturnToReady",
+                        "value": 12
                     }
                 ],
                 "type": "integer"
@@ -2700,6 +2794,32 @@
                     {
                         "label": "Inconsistent",
                         "value": 3
+                    }
+                ],
+                "type": "integer"
+            },
+            "ADS-PLC1.COMMON.E_ToolCategory": {
+                "attributes": {
+                    "qualified_only": "",
+                    "strict": ""
+                },
+                "enum": [
+                    0,
+                    1,
+                    2
+                ],
+                "options": [
+                    {
+                        "label": "PassiveTCP",
+                        "value": 0
+                    },
+                    {
+                        "label": "RawSensor",
+                        "value": 1
+                    },
+                    {
+                        "label": "Gripper",
+                        "value": 2
                     }
                 ],
                 "type": "integer"
@@ -4703,6 +4823,16 @@
                             }
                         ]
                     },
+                    "bReturnToReady": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/BOOL"
+                            },
+                            {
+                                "propertyOrder": 9
+                            }
+                        ]
+                    },
                     "bStart": {
                         "allOf": [
                             {
@@ -4762,7 +4892,8 @@
                     "bReset",
                     "bRecover",
                     "bAcknowledge",
-                    "nDiagnosticIndex"
+                    "nDiagnosticIndex",
+                    "bReturnToReady"
                 ],
                 "type": "object"
             },
@@ -4789,6 +4920,16 @@
                             },
                             {
                                 "propertyOrder": 7
+                            }
+                        ]
+                    },
+                    "bCanReturnToReady": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/BOOL"
+                            },
+                            {
+                                "propertyOrder": 15
                             }
                         ]
                     },
@@ -4927,7 +5068,8 @@
                     "bLastAcknowledgeAccepted",
                     "nDiagnosticRequestId",
                     "sDiagnosticAction",
-                    "stControlDiagnostic"
+                    "stControlDiagnostic",
+                    "bCanReturnToReady"
                 ],
                 "type": "object"
             },
@@ -5167,6 +5309,16 @@
                             }
                         ]
                     },
+                    "bBusy": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/BOOL"
+                            },
+                            {
+                                "propertyOrder": 5
+                            }
+                        ]
+                    },
                     "bEnabled": {
                         "allOf": [
                             {
@@ -5176,11 +5328,34 @@
                                 "propertyOrder": 1
                             }
                         ]
+                    },
+                    "bReady": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/BOOL"
+                            },
+                            {
+                                "propertyOrder": 4
+                            }
+                        ]
+                    },
+                    "eDeviceState": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.E_DeviceState"
+                            },
+                            {
+                                "propertyOrder": 3
+                            }
+                        ]
                     }
                 },
                 "required": [
                     "bEnabled",
-                    "bAvailable"
+                    "bAvailable",
+                    "eDeviceState",
+                    "bReady",
+                    "bBusy"
                 ],
                 "type": "object"
             },
@@ -5490,6 +5665,26 @@
                             }
                         ]
                     },
+                    "bHasGripFeedback": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/BOOL"
+                            },
+                            {
+                                "propertyOrder": 5
+                            }
+                        ]
+                    },
+                    "bHasReleaseFeedback": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/BOOL"
+                            },
+                            {
+                                "propertyOrder": 6
+                            }
+                        ]
+                    },
                     "stGripper": {
                         "allOf": [
                             {
@@ -5525,7 +5720,9 @@
                     "stGripper",
                     "bBusy",
                     "stLastReceipt",
-                    "stLastResult"
+                    "stLastResult",
+                    "bHasGripFeedback",
+                    "bHasReleaseFeedback"
                 ],
                 "type": "object"
             },
@@ -7394,7 +7591,7 @@
                     "aPointList": {
                         "allOf": [
                             {
-                                "$ref": "tchmi:server#/definitions/ADS-PLC1.ARRAY_1..10_OF-COMMON.ST_StoredPoint"
+                                "$ref": "tchmi:server#/definitions/ADS-PLC1.ARRAY_1..20_OF-COMMON.ST_StoredPoint"
                             },
                             {
                                 "propertyOrder": 8
@@ -8175,6 +8372,16 @@
                             }
                         ]
                     },
+                    "eToolCategory": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.E_ToolCategory"
+                            },
+                            {
+                                "propertyOrder": 6
+                            }
+                        ]
+                    },
                     "stLastReceipt": {
                         "allOf": [
                             {
@@ -8211,7 +8418,8 @@
                     "bTCPReady",
                     "bFeedbackValid",
                     "stLastReceipt",
-                    "stLastResult"
+                    "stLastResult",
+                    "eToolCategory"
                 ],
                 "type": "object"
             },
@@ -9800,6 +10008,17 @@
                             }
                         ]
                     },
+                    "bHasRawSensor": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/BOOL"
+                            },
+                            {
+                                "comment": "Application reads the raw signal separately from the tool FB.",
+                                "propertyOrder": 14
+                            }
+                        ]
+                    },
                     "bHasReleaseFeedback": {
                         "allOf": [
                             {
@@ -9894,7 +10113,8 @@
                     "tTCPCommandTimeout",
                     "bHasGripFeedback",
                     "bHasReleaseFeedback",
-                    "bHasPartFeedback"
+                    "bHasPartFeedback",
+                    "bHasRawSensor"
                 ],
                 "type": "object"
             },
@@ -23519,6 +23739,36 @@
                     "eJointMode",
                     "fVelocity",
                     "fAcceleration"
+                ],
+                "type": "object"
+            },
+            "ADS-PLC1.ST_App_HmiChoice": {
+                "additionalProperties": false,
+                "properties": {
+                    "id": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/UDINT"
+                            },
+                            {
+                                "propertyOrder": 1
+                            }
+                        ]
+                    },
+                    "text": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                            },
+                            {
+                                "propertyOrder": 2
+                            }
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "text"
                 ],
                 "type": "object"
             },
@@ -40085,10 +40335,13 @@
         "TcHmiAlarm": {
             "ENABLED": true,
             "METADATA": {
-                "migrationVersion": "1.14"
+                "migrationVersion": "1.14",
+                "previousVersions": [
+                    "1.12"
+                ]
             },
             "NAME": "TcHmiAlarm",
-            "PATH": "..\\..\\ROBITF_Application\\Packages\\Beckhoff.TwinCAT.HMI.Alarm.24.0.7\\runtimes\\win-x64\\native\\",
+            "PATH": "..\\..\\..\\ROBITF_Application\\ROBITF_APP_HMI\\Packages\\Beckhoff.TwinCAT.HMI.Alarm.24.0.7\\runtimes\\win-x64\\native\\",
             "REQUIRED": false,
             "STARTUPTYPE": 1
         },
@@ -41625,7 +41878,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "3"
                         },
-                        "propertyOrder": 120
+                        "propertyOrder": 125
                     }
                 ]
             },
@@ -41646,7 +41899,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "1"
                         },
-                        "propertyOrder": 119
+                        "propertyOrder": 124
                     }
                 ]
             },
@@ -41772,7 +42025,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "3"
                         },
-                        "propertyOrder": 145
+                        "propertyOrder": 150
                     }
                 ]
             },
@@ -41793,7 +42046,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "1"
                         },
-                        "propertyOrder": 144
+                        "propertyOrder": 149
                     }
                 ]
             },
@@ -41946,153 +42199,6 @@
             },
             "USEMAPPING": true
         },
-        "ADS.PLC1.GVL_Cameras.COMM_VERISENS.HMI_COMMUNICATION_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Cameras::COMM_VERISENS::HMI_COMMUNICATION_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMMUNICATION_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 120
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Cameras.COMM_VERISENS.HMI_COMMUNICATION_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Cameras::COMM_VERISENS::HMI_COMMUNICATION_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMMUNICATION_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 119
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Cameras.COMM_VERISENS.HMI_COMPONENT_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Cameras::COMM_VERISENS::HMI_COMPONENT_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMPONENT_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 46
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Cameras.COMM_VERISENS.HMI_COMPONENT_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Cameras::COMM_VERISENS::HMI_COMPONENT_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMPONENT_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 45
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Cameras.COMM_VERISENS.HMI_FEATURE_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Cameras::COMM_VERISENS::HMI_FEATURE_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_FEATURE_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 55
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Cameras.COMM_VERISENS.HMI_MESSENGER_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Cameras::COMM_VERISENS::HMI_MESSENGER_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_MESSENGER_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 44
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Cameras.COMM_VERISENS.HMI_MESSENGER_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Cameras::COMM_VERISENS::HMI_MESSENGER_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_MESSENGER_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 43
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
         "ADS.PLC1.GVL_Cell.CELL.HMI_CELL_C": {
             "ACCESS": 3,
             "DOMAIN": "ADS",
@@ -42214,195 +42320,6 @@
                             "OPC.UA.DA.Access": "1"
                         },
                         "propertyOrder": 43
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_COMMUNICATION_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Charlie::COMM_MECADEMIC::HMI_COMMUNICATION_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMMUNICATION_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 120
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_COMMUNICATION_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Charlie::COMM_MECADEMIC::HMI_COMMUNICATION_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMMUNICATION_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 119
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_COMPONENT_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Charlie::COMM_MECADEMIC::HMI_COMPONENT_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMPONENT_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 46
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_COMPONENT_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Charlie::COMM_MECADEMIC::HMI_COMPONENT_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMPONENT_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 45
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_FEATURE_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Charlie::COMM_MECADEMIC::HMI_FEATURE_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_FEATURE_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 55
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_MESSENGER_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Charlie::COMM_MECADEMIC::HMI_MESSENGER_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_MESSENGER_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 44
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_MESSENGER_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Charlie::COMM_MECADEMIC::HMI_MESSENGER_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_MESSENGER_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 43
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_UNITCOMMUNICATION_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Charlie::COMM_MECADEMIC::HMI_UNITCOMMUNICATION_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_UNITCOMMUNICATION_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 145
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_UNITCOMMUNICATION_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Charlie::COMM_MECADEMIC::HMI_UNITCOMMUNICATION_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_UNITCOMMUNICATION_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 144
                     }
                 ]
             },
@@ -43878,195 +43795,6 @@
             },
             "USEMAPPING": true
         },
-        "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_COMMUNICATION_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Delta::COMM_BECKHOFF::HMI_COMMUNICATION_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMMUNICATION_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 120
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_COMMUNICATION_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Delta::COMM_BECKHOFF::HMI_COMMUNICATION_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMMUNICATION_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 119
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_COMPONENT_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Delta::COMM_BECKHOFF::HMI_COMPONENT_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMPONENT_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 46
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_COMPONENT_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Delta::COMM_BECKHOFF::HMI_COMPONENT_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMPONENT_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 45
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_FEATURE_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Delta::COMM_BECKHOFF::HMI_FEATURE_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_FEATURE_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 55
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_MESSENGER_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Delta::COMM_BECKHOFF::HMI_MESSENGER_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_MESSENGER_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 44
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_MESSENGER_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Delta::COMM_BECKHOFF::HMI_MESSENGER_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_MESSENGER_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 43
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_UNITCOMMUNICATION_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Delta::COMM_BECKHOFF::HMI_UNITCOMMUNICATION_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_UNITCOMMUNICATION_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 145
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_UNITCOMMUNICATION_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Delta::COMM_BECKHOFF::HMI_UNITCOMMUNICATION_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_UNITCOMMUNICATION_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 144
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
         "ADS.PLC1.GVL_Foxtrott.AXIS_FOXTROTT.HMI_AXIS_C": {
             "ACCESS": 3,
             "DOMAIN": "ADS",
@@ -44802,195 +44530,6 @@
             },
             "USEMAPPING": true
         },
-        "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_COMMUNICATION_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Foxtrott::COMM_XENAX::HMI_COMMUNICATION_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMMUNICATION_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 120
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_COMMUNICATION_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Foxtrott::COMM_XENAX::HMI_COMMUNICATION_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMMUNICATION_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 119
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_COMPONENT_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Foxtrott::COMM_XENAX::HMI_COMPONENT_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMPONENT_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 46
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_COMPONENT_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Foxtrott::COMM_XENAX::HMI_COMPONENT_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMPONENT_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 45
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_FEATURE_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Foxtrott::COMM_XENAX::HMI_FEATURE_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_FEATURE_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 55
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_MESSENGER_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Foxtrott::COMM_XENAX::HMI_MESSENGER_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_MESSENGER_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 44
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_MESSENGER_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Foxtrott::COMM_XENAX::HMI_MESSENGER_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_MESSENGER_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 43
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_UNITCOMMUNICATION_C": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Foxtrott::COMM_XENAX::HMI_UNITCOMMUNICATION_C",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_UNITCOMMUNICATION_C"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "3"
-                        },
-                        "propertyOrder": 145
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_UNITCOMMUNICATION_S": {
-            "ACCESS": 1,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_Foxtrott::COMM_XENAX::HMI_UNITCOMMUNICATION_S",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_UNITCOMMUNICATION_S"
-                    },
-                    {
-                        "attributes": {
-                            "OPC.UA.DA": "1",
-                            "OPC.UA.DA.Access": "1"
-                        },
-                        "propertyOrder": 144
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
         "ADS.PLC1.GVL_HMI.Registry.HMI_REGISTRY_S": {
             "ACCESS": 1,
             "DOMAIN": "ADS",
@@ -45011,6 +44550,359 @@
                 ]
             },
             "USEMAPPING": true
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_ACTIVE_FEATURE_ID_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_ACTIVE_FEATURE_ID_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/UDINT"
+                    },
+                    {
+                        "propertyOrder": 9
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_ACTIVE_ROBOT_ID_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_ACTIVE_ROBOT_ID_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/UDINT"
+                    },
+                    {
+                        "propertyOrder": 8
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_COMMUNICATION_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_COMMUNICATION_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMMUNICATION_S"
+                    },
+                    {
+                        "propertyOrder": 22
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_COMPONENT_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_COMPONENT_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMPONENT_S"
+                    },
+                    {
+                        "propertyOrder": 11
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_DEVICE_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_DEVICE_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_DEVICE_S"
+                    },
+                    {
+                        "propertyOrder": 12
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_FEATURES_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_FEATURES_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.ARRAY_1..8_OF-ST_App_HmiChoice"
+                    },
+                    {
+                        "propertyOrder": 6
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_FEATURE_COMPONENT_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_FEATURE_COMPONENT_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_COMPONENT_S"
+                    },
+                    {
+                        "propertyOrder": 16
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_FEATURE_ID_C": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_FEATURE_ID_C",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/UDINT"
+                    },
+                    {
+                        "propertyOrder": 4
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_FEATURE_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_FEATURE_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_FEATURE_S"
+                    },
+                    {
+                        "propertyOrder": 15
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_FEATURE_TYPE_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_FEATURE_TYPE_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.STRING-32"
+                    },
+                    {
+                        "propertyOrder": 10
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_JOG_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_JOG_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_JOG_S"
+                    },
+                    {
+                        "propertyOrder": 17
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_JOG_SETTINGS_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_JOG_SETTINGS_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_JOG_C"
+                    },
+                    {
+                        "propertyOrder": 18
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_MESSENGER_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_MESSENGER_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_MESSENGER_S"
+                    },
+                    {
+                        "propertyOrder": 13
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_MOTIONDEVICE_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_MOTIONDEVICE_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_MOTIONDEVICE_S"
+                    },
+                    {
+                        "propertyOrder": 14
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_MOTIONMANAGER_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_MOTIONMANAGER_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_MOTIONMANAGER_S"
+                    },
+                    {
+                        "propertyOrder": 20
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_PALLETMANAGER_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_PALLETMANAGER_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_PALLETMANAGER_S"
+                    },
+                    {
+                        "propertyOrder": 24
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_POINTMANAGER_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_POINTMANAGER_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_POINTMANAGER_S"
+                    },
+                    {
+                        "propertyOrder": 19
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_ROBOTSAFETY_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_ROBOTSAFETY_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_ROBOTSAFETY_S"
+                    },
+                    {
+                        "propertyOrder": 21
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_ROBOTS_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_ROBOTS_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.ARRAY_1..2_OF-ST_App_HmiChoice"
+                    },
+                    {
+                        "propertyOrder": 5
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_ROBOT_ID_C": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_ROBOT_ID_C",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/UDINT"
+                    },
+                    {
+                        "comment": "Each workspace instance owns its selection. These two inputs never address a machine mailbox.",
+                        "propertyOrder": 3
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_ROBOT_VALID_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_ROBOT_VALID_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "propertyOrder": 7
+                    }
+                ]
+            }
+        },
+        "ADS.PLC1.GVL_HMI.RobotWorkspace.HMI_UNITCOMMUNICATION_S": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::RobotWorkspace::HMI_UNITCOMMUNICATION_S",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:server#/definitions/ADS-PLC1.COMMON.ST_HMI_UNITCOMMUNICATION_S"
+                    },
+                    {
+                        "propertyOrder": 23
+                    }
+                ]
+            }
         },
         "ADS.PLC1.GVL_Processes.P_DEMO.AlphaPalletize.HMI_COMPONENT_C": {
             "ACCESS": 3,
@@ -49164,7 +49056,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "3"
                         },
-                        "propertyOrder": 70
+                        "propertyOrder": 72
                     }
                 ]
             },
@@ -49185,7 +49077,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "1"
                         },
-                        "propertyOrder": 69
+                        "propertyOrder": 71
                     }
                 ]
             },
@@ -49269,7 +49161,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "3"
                         },
-                        "propertyOrder": 96
+                        "propertyOrder": 98
                     }
                 ]
             },
@@ -49290,7 +49182,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "1"
                         },
-                        "propertyOrder": 95
+                        "propertyOrder": 97
                     }
                 ]
             },
@@ -49353,7 +49245,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "3"
                         },
-                        "propertyOrder": 70
+                        "propertyOrder": 72
                     }
                 ]
             },
@@ -49374,7 +49266,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "1"
                         },
-                        "propertyOrder": 69
+                        "propertyOrder": 71
                     }
                 ]
             },
@@ -49458,7 +49350,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "3"
                         },
-                        "propertyOrder": 96
+                        "propertyOrder": 98
                     }
                 ]
             },
@@ -49479,7 +49371,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "1"
                         },
-                        "propertyOrder": 95
+                        "propertyOrder": 97
                     }
                 ]
             },
@@ -49542,7 +49434,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "3"
                         },
-                        "propertyOrder": 70
+                        "propertyOrder": 72
                     }
                 ]
             },
@@ -49563,7 +49455,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "1"
                         },
-                        "propertyOrder": 69
+                        "propertyOrder": 71
                     }
                 ]
             },
@@ -49689,7 +49581,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "3"
                         },
-                        "propertyOrder": 70
+                        "propertyOrder": 72
                     }
                 ]
             },
@@ -49710,7 +49602,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "1"
                         },
-                        "propertyOrder": 69
+                        "propertyOrder": 71
                     }
                 ]
             },
@@ -49836,7 +49728,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "3"
                         },
-                        "propertyOrder": 70
+                        "propertyOrder": 72
                     }
                 ]
             },
@@ -49857,7 +49749,7 @@
                             "OPC.UA.DA": "1",
                             "OPC.UA.DA.Access": "1"
                         },
-                        "propertyOrder": 69
+                        "propertyOrder": 71
                     }
                 ]
             },
@@ -54230,11 +54122,8 @@
                 "ADS.PLC1.GVL_Cameras.CAMERA_VERISENS.HMI_MESSENGER_C": 3,
                 "ADS.PLC1.GVL_Cameras.CAMERA_VERISENS.HMI_MESSENGER_S": 1,
                 "ADS.PLC1.GVL_Cameras.COMM_VERISENS.HMI_COMMUNICATION_C": 3,
-                "ADS.PLC1.GVL_Cameras.COMM_VERISENS.HMI_COMMUNICATION_S": 1,
                 "ADS.PLC1.GVL_Cameras.COMM_VERISENS.HMI_COMPONENT_C": 3,
-                "ADS.PLC1.GVL_Cameras.COMM_VERISENS.HMI_COMPONENT_S": 1,
                 "ADS.PLC1.GVL_Cameras.COMM_VERISENS.HMI_FEATURE_S": 1,
-                "ADS.PLC1.GVL_Cameras.COMM_VERISENS.HMI_MESSENGER_C": 3,
                 "ADS.PLC1.GVL_Cameras.COMM_VERISENS.HMI_MESSENGER_S": 1,
                 "ADS.PLC1.GVL_Cell.CELL.HMI_CELL_C": 3,
                 "ADS.PLC1.GVL_Cell.CELL.HMI_CELL_S": 1,
@@ -54242,15 +54131,10 @@
                 "ADS.PLC1.GVL_Cell.CELL.HMI_COMPONENT_S": 1,
                 "ADS.PLC1.GVL_Cell.CELL.HMI_MESSENGER_C": 3,
                 "ADS.PLC1.GVL_Cell.CELL.HMI_MESSENGER_S": 1,
-                "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_COMMUNICATION_C": 3,
                 "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_COMMUNICATION_S": 1,
-                "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_COMPONENT_C": 3,
                 "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_COMPONENT_S": 1,
-                "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_FEATURE_S": 1,
                 "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_MESSENGER_C": 3,
-                "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_MESSENGER_S": 1,
                 "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_UNITCOMMUNICATION_C": 3,
-                "ADS.PLC1.GVL_Charlie.COMM_MECADEMIC.HMI_UNITCOMMUNICATION_S": 1,
                 "ADS.PLC1.GVL_Charlie.MECA_CHARLIE.HMI_COMPONENT_C": 3,
                 "ADS.PLC1.GVL_Charlie.MECA_CHARLIE.HMI_COMPONENT_S": 1,
                 "ADS.PLC1.GVL_Charlie.MECA_CHARLIE.HMI_DEVICE_S": 1,
@@ -54322,13 +54206,9 @@
                 "ADS.PLC1.GVL_Delta.AXIS_DELTA.SAFETY.HMI_MESSENGER_S": 1,
                 "ADS.PLC1.GVL_Delta.AXIS_DELTA.SAFETY.HMI_ROBOTSAFETY_S": 1,
                 "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_COMMUNICATION_C": 3,
-                "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_COMMUNICATION_S": 1,
                 "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_COMPONENT_C": 3,
-                "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_COMPONENT_S": 1,
                 "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_FEATURE_S": 1,
-                "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_MESSENGER_C": 3,
                 "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_MESSENGER_S": 1,
-                "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_UNITCOMMUNICATION_C": 3,
                 "ADS.PLC1.GVL_Delta.COMM_BECKHOFF.HMI_UNITCOMMUNICATION_S": 1,
                 "ADS.PLC1.GVL_Foxtrott.AXIS_FOXTROTT.HMI_AXIS_C": 3,
                 "ADS.PLC1.GVL_Foxtrott.AXIS_FOXTROTT.HMI_AXIS_S": 1,
@@ -54367,13 +54247,8 @@
                 "ADS.PLC1.GVL_Foxtrott.AXIS_FOXTROTT.SAFETY.HMI_ROBOTSAFETY_S": 1,
                 "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_COMMUNICATION_C": 3,
                 "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_COMMUNICATION_S": 1,
-                "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_COMPONENT_C": 3,
                 "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_COMPONENT_S": 1,
-                "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_FEATURE_S": 1,
-                "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_MESSENGER_C": 3,
                 "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_MESSENGER_S": 1,
-                "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_UNITCOMMUNICATION_C": 3,
-                "ADS.PLC1.GVL_Foxtrott.COMM_XENAX.HMI_UNITCOMMUNICATION_S": 1,
                 "ADS.PLC1.GVL_HMI.Registry.HMI_REGISTRY_S": 1,
                 "ADS.PLC1.GVL_Processes.P_DEMO.AlphaPalletize.HMI_COMPONENT_C": 3,
                 "ADS.PLC1.GVL_Processes.P_DEMO.AlphaPalletize.HMI_COMPONENT_S": 1,
