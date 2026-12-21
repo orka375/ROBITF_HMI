@@ -164,6 +164,58 @@
     function destroyMounted(parent,items){for(const item of items.splice(0)){try{item.dispose();parent.removeChild(item.host);item.host.destroy();}catch(e){console.error('Unmount:',e);}}}
     function child(owner,suffix){const el=owner.getElement().find('[id$="'+suffix+'"]');return el.length?TcHmi.Controls.get(el.attr('id')):null;}
     function rootOf(owner){const el=owner&&owner.getElement()[0];const root=el&&el.closest('[data-robitf-workspace]');return root&&TcHmi.Controls.get(root.id);}
+    // E_ComponentState (COMMON): accept numeric ADS values and qualified enum names.
+    const componentStates=['UNAVAILABLE','INITIALIZING','NOT_READY','READY','STARTING','EXECUTING','PAUSING','PAUSED','STOPPING','STOPPED','FAULTED','RECOVERY_REQUIRED','RECOVERING'];
+    function overviewState(value){
+        const name=typeof value==='number'?componentStates[value]:typeof value==='string'?value.split('.').pop():null;
+        const state=componentStates.includes(name)?name:'UNKNOWN';
+        const color=state==='READY'?'ready':state==='EXECUTING'?'executing':
+            ['STOPPING','STOPPED','FAULTED','RECOVERY_REQUIRED','RECOVERING'].includes(state)?'fault':'idle';
+        return {text:state.replace(/_/g,' '),color};
+    }
+    function bindOverview(mount,empty){
+        const cards=new Map();
+        let sources=new Map();
+        function render(){
+            const entries=[...registry.values()];
+            const keys=new Set(entries.map(d=>d.key));
+            let changed=false;
+            for(const [key,card] of cards)if(!keys.has(key)){
+                mount.removeChild(card);card.destroy();cards.delete(key);changed=true;
+            }
+            empty.getElement()[0].setAttribute('data-hmi-device-overview-empty',String(entries.length>0));
+            for(const d of entries){
+                let card=cards.get(d.key);
+                if(!card){
+                    card=TcHmi.ControlFactory.createEx('TcHmi.Controls.Beckhoff.TcHmiTextblock',mount.getId()+'_State_'+(++hostId),{
+                        'data-tchmi-left':0,'data-tchmi-right':0,'data-tchmi-top':0,'data-tchmi-width-mode':'Parent','data-tchmi-height-mode':'Value','data-tchmi-height':44,'data-tchmi-height-unit':'px',
+                        'data-tchmi-text-horizontal-alignment':'Center','data-tchmi-text-vertical-alignment':'Center',
+                        'data-tchmi-word-wrap':true
+                    },mount);
+                    if(!card)continue;
+                    card.getElement()[0].setAttribute('data-hmi-layout-cell','device-state');
+                    mount.addChild(card);cards.set(d.key,card);changed=true;
+                }
+                const source=sources.get(d.path);
+                const state=overviewState(source&&source.expectedId===d.expectedId?source.componentState:null);
+                const label=d.label+' · '+state.text;
+                const el=card.getElement()[0];
+                if(card.getText()!==label)card.setText(label);
+                el.setAttribute('data-hmi-device-state',state.color);
+                el.setAttribute('title',label);
+            }
+            if(changed&&global.HmiResponsiveLayout)global.HmiResponsiveLayout.refresh();
+        }
+        const stopDevices=subscribe(render);
+        const stopDiagnostics=global.RobitfDiagnosticsManager?.subscribe(s=>{
+            sources=new Map(s.sources.map(x=>[x.path,x]));render();
+        });
+        return ()=>{
+            stopDevices();if(stopDiagnostics)stopDiagnostics();
+            for(const card of cards.values()){try{mount.removeChild(card);card.destroy();}catch(e){console.error('Device state unmount:',e);}}
+            cards.clear();
+        };
+    }
     function bindWorkspace(owner){
         if(!owner||workspaces.has(owner))return;
         let tries=0;
@@ -175,6 +227,7 @@
             let page=route?route.getAttribute('data-device-section'):'overview';
             const status=child(owner,'DeviceContextStatus');
             const deviceMount=child(owner,'DeviceMount'),featureMount=child(owner,'FeatureMount'),editorMount=child(owner,'EditorMount');
+            const overview=child(owner,'DeviceOverviewMount'),overviewEmpty=child(owner,'DeviceOverviewEmpty');
             if(!status||!deviceMount||!featureMount||!editorMount){if(++tries<40)setTimeout(connect,50);else workspaces.delete(owner);return;}
             let rendered=-1, renderedActive=null;
             const unitPicker=child(owner,'UnitPicker'),devicePicker=child(owner,'DevicePicker'),viewPicker=child(owner,'ViewPicker');
@@ -248,13 +301,14 @@
                     }
                 }catch(e){cleanup();status.setText('Cannot mount selected context: '+e.message);console.error(e);}
             };
+            const stopOverview=overview&&overviewEmpty?bindOverview(overview,overviewEmpty):()=>{};
             binding.dispose=subscribe(render);
             // Register the actual Combobox operator event directly so cached
             // engineering views with obsolete property-change triggers work too.
             const stopPickers=[[unitPicker,selectUnitFromWorkspace],[devicePicker,selectFromWorkspace],[viewPicker,selectViewFromWorkspace]]
                 .filter(([picker])=>picker).map(([picker,select])=>TcHmi.EventProvider.register(picker.getId()+'.onSelectionChanged',()=>select(picker)));
             const stopRegistry=global.RobitfRegistryClient?.subscribe(s=>{if(!s.ready&&!active)status.setText(s.message);});
-            TcHmi.EventProvider.register(owner.getId()+'.onDetached',event=>{binding.dispose();if(stopRegistry)stopRegistry();stopPickers.forEach(stop=>{if(typeof stop==='function')stop();});cleanup();workspaces.delete(owner);event.destroy();});
+            TcHmi.EventProvider.register(owner.getId()+'.onDetached',event=>{stopOverview();binding.dispose();if(stopRegistry)stopRegistry();stopPickers.forEach(stop=>{if(typeof stop==='function')stop();});cleanup();workspaces.delete(owner);event.destroy();});
             if(key&&(!active||active.key!==key))void select(key);
         }
         setTimeout(connect,0);

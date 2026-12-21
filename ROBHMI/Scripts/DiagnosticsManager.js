@@ -45,7 +45,9 @@
         const now=Date.now(),rows=[],unknown=[],sources=[],summary={errors:0,warnings:0,unack:0,overflow:0,logFailures:0,faulted:0,unknown:0};
         for(const r of records.values()){
             const known=r.known&&now-r.time<15000;
-            sources.push({path:r.target.path,label:r.target.label,known});
+            const componentKnown=r.componentTime!=null&&now-r.componentTime<15000;
+            sources.push({path:r.target.path,label:r.target.label,known,expectedId:r.target.expectedId,
+                componentState:componentKnown?r.componentState:null});
             if(!known){unknown.push(r.target.label);continue;}
             const s=r.status,c=r.component,id=identity(c);
             summary.errors+=s.nActiveErrors;summary.warnings+=s.nActiveWarnings;summary.unack+=s.nUnacknowledged;
@@ -81,13 +83,25 @@
         for(const f of listeners){try{f(s);}catch(e){console.error('Diagnostic listener:',e);}}
     }
     async function pollOne(r){
-        try{
-            const [c,s]=await Promise.all([read(expr(r.target.path,'COMPONENT_S')),read(expr(r.target.path,'MESSENGER_S'))]);
-            if(records.get(r.target.path)!==r)return;
+        // Component lifecycle feedback is valid independently of Messenger availability.
+        const component=read(expr(r.target.path,'COMPONENT_S')).then(c=>{
             const id=identity(c);
-            if(!validId(id)||(r.target.expectedId&&id!==r.target.expectedId)||!validSnapshot(s))throw Error('Identity or diagnostic schema unavailable');
-            r.component=c;r.status=s;r.time=Date.now();r.known=true;r.error='';
-        }catch(e){r.known=false;r.error=e.message;r.status=null;r.component=null;}
+            if(!validId(id)||(r.target.expectedId&&id!==r.target.expectedId))throw Error('Component identity unavailable');
+            if(records.get(r.target.path)===r){
+                r.componentState=c.stStatus.eState;
+                r.componentTime=Date.now();
+            }
+            return c;
+        }).catch(e=>{
+            r.componentState=null;r.componentTime=null;throw e;
+        });
+        const [c,s]=await Promise.allSettled([component,read(expr(r.target.path,'MESSENGER_S'))]);
+        if(records.get(r.target.path)!==r)return;
+        if(c.status==='fulfilled'&&s.status==='fulfilled'&&validSnapshot(s.value)){
+            r.component=c.value;r.status=s.value;r.time=Date.now();r.known=true;r.error='';
+        }else{
+            r.known=false;r.error='Identity or diagnostic schema unavailable';r.status=null;r.component=null;
+        }
     }
     async function refresh(){
         if(!started)return;

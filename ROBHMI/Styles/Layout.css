@@ -226,3 +226,12 @@
 [data-hmi-layout-grid="selectors"] { grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)) !important; gap: 8px !important; }
 [data-hmi-layout-grid="selectors"] [data-hmi-layout-cell="field"] { height: 44px !important; }
 [data-hmi-layout-grid="selectors"] [data-hmi-layout-cell="label"] { height: 32px !important; }
+
+/* All registered device lifecycle labels reflow independently of the selectors. */
+[data-hmi-layout-grid="device-overview"] {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,var(--hmi-layout-pair-min-width)),1fr)) !important;
+}
+[data-hmi-layout-cell="device-state"] {
+    height: max(var(--hmi-layout-row-height),var(--hmi-layout-button-height)) !important;
+}
+[data-hmi-device-overview-empty="true"] { display: none !important; }

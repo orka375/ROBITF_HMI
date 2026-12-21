@@ -384,6 +384,7 @@ div[data-tchmi-type="TcHmi.Controls.System.TcHmiView"] {
     --hmi-primary-hover: #39739B;
     --hmi-primary-pressed: #244C68;
     --hmi-fault: #963F36;
+    --hmi-device-fault-text: #FFFFFF;
     --hmi-fault-border: #C25B50;
     --hmi-fault-hover: #AD4B40;
     --hmi-ok: #2E9D50;

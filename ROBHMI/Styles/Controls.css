@@ -254,3 +254,19 @@
     overflow-wrap: anywhere;
 }
 
+
+/* Read-only lifecycle labels: use the existing shared theme palette. */
+[data-hmi-device-state] {
+    box-sizing: border-box;
+    border: 1px solid var(--hmi-border) !important;
+    border-radius: 6px;
+    padding: 2px var(--hmi-layout-padding);
+    background: var(--hmi-idle) !important;
+    color: #101820 !important;
+    font-weight: 700 !important;
+    overflow: auto !important;
+}
+[data-hmi-device-state="ready"] { background: var(--hmi-primary) !important; color: #fff !important; }
+[data-hmi-device-state="executing"] { background: var(--hmi-ok) !important; }
+[data-hmi-device-state="fault"] { background: var(--hmi-fault) !important; color: var(--hmi-device-fault-text) !important; }
+[data-hmi-device-state] [class*="TcHmiTextblock-template"] { background: transparent !important; }
