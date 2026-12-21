@@ -270,3 +270,13 @@
 [data-hmi-device-state="executing"] { background: var(--hmi-ok) !important; }
 [data-hmi-device-state="fault"] { background: var(--hmi-fault) !important; color: var(--hmi-device-fault-text) !important; }
 [data-hmi-device-state] [class*="TcHmiTextblock-template"] { background: transparent !important; }
+
+/* Secondary COMM lifecycle text is deliberately not color-coded. */
+[data-hmi-device-main], [data-hmi-device-comm] { color: inherit !important; }
+[data-hmi-device-comm] { --hmi-font-size: var(--hmi-font-min); font-weight: 400 !important; }
+[data-hmi-device-main] { font-weight: 700 !important; }
+#GlobalSpeedSlider .TcHmi_Controls_Beckhoff_TcHmiLinearGauge-template-track {
+    max-height: 4px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+}

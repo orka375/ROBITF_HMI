@@ -3,6 +3,9 @@
     --hmi-layout-gap: 4px;
     --hmi-layout-padding: 6px;
     --hmi-layout-row-min: 36px;
+    --hmi-layout-speed-bar-height: 90px;
+    --hmi-layout-speed-slider-height: 64px;
+    --hmi-layout-device-card-comm-height: 24px;
     --hmi-layout-row-max: 36px;
     --hmi-layout-row-height: clamp(var(--hmi-layout-row-min), 3.8vh, var(--hmi-layout-row-max));
     --hmi-layout-button-min: 44px;
@@ -192,10 +195,10 @@
 [data-hmi-empty-message="true"] { display: none !important; }
 
 /* The gauge needs space for its thumb, limits, value and unit. */
-#GlobalSpeedBar { height: 120px !important; }
-#GlobalSpeedLabel { height: 96px !important; }
-#GlobalSpeedSlider { height: 92px !important; }
-#Region_Center { top: 200px !important; }
+#GlobalSpeedBar { height: var(--hmi-layout-speed-bar-height) !important; }
+#GlobalSpeedLabel, #GlobalSpeedSlider { height: var(--hmi-layout-speed-slider-height) !important; }
+#GlobalSpeedFeedback { top: calc(var(--hmi-layout-speed-slider-height) + 2px) !important; }
+#Region_Center { top: calc(80px + var(--hmi-layout-speed-bar-height)) !important; }
 
 #CellInhibit, #CellFeedback, #CellOperation, #CellRecipeNote {
     height: 64px !important;
@@ -219,7 +222,7 @@
     [data-hmi-jog-parameters="true"],
     [data-hmi-layout-grid="pair"]:has(> [data-tchmi-type$="TcHmiLinearGauge"]) { grid-template-columns: minmax(0,1fr) !important; }
     #GlobalSpeedLabel { width: 110px !important; }
-    #GlobalSpeedSlider { left: 116px !important; }
+    #GlobalSpeedSlider, #GlobalSpeedFeedback { left: 116px !important; }
 }
 
 /* Instance-independent selectors share a row and stack on narrow displays. */
@@ -234,4 +237,11 @@
 [data-hmi-layout-cell="device-state"] {
     height: max(var(--hmi-layout-row-height),var(--hmi-layout-button-height)) !important;
 }
+[data-hmi-layout-cell="device-state"][data-hmi-device-has-comm="true"] {
+    height: calc(var(--hmi-layout-row-height) + var(--hmi-layout-device-card-comm-height) + 4px) !important;
+}
+[data-hmi-device-main] { height: var(--hmi-layout-button-height) !important; }
+[data-hmi-device-has-comm="true"] [data-hmi-device-main] { height: var(--hmi-layout-row-height) !important; }
+[data-hmi-device-comm] { top: var(--hmi-layout-row-height) !important; height: var(--hmi-layout-device-card-comm-height) !important; }
+[data-hmi-device-has-comm="false"] [data-hmi-device-comm] { display: none !important; }
 [data-hmi-device-overview-empty="true"] { display: none !important; }

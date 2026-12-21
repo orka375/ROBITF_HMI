@@ -176,33 +176,68 @@
     function bindOverview(mount,empty){
         const cards=new Map();
         let sources=new Map();
+        function feedback(entry){
+            const source=sources.get(entry.path);
+            return overviewState(source&&source.expectedId===entry.expectedId?source.componentState:null);
+        }
+        function createCard(){
+            const id=mount.getId()+'_State_'+(++hostId);
+            const root=TcHmi.ControlFactory.createEx('TcHmi.Controls.System.TcHmiContainer',id,{
+                'data-tchmi-left':0,'data-tchmi-right':0,'data-tchmi-top':0,'data-tchmi-width-mode':'Parent',
+                'data-tchmi-height-mode':'Value','data-tchmi-height':44,'data-tchmi-height-unit':'px'
+            },mount);
+            if(!root)return null;
+            function textControl(suffix,top,height){
+                return TcHmi.ControlFactory.createEx('TcHmi.Controls.Beckhoff.TcHmiTextblock',id+suffix,{
+                    'data-tchmi-left':4,'data-tchmi-right':4,'data-tchmi-top':top,'data-tchmi-width-mode':'Parent',
+                    'data-tchmi-height-mode':'Value','data-tchmi-height':height,'data-tchmi-height-unit':'px',
+                    'data-tchmi-text-horizontal-alignment':'Center','data-tchmi-text-vertical-alignment':'Center',
+                    'data-tchmi-word-wrap':true
+                },root);
+            }
+            const main=textControl('_Main',0,44),comm=textControl('_Comm',36,24);
+            if(!main||!comm){if(main)main.destroy();if(comm)comm.destroy();root.destroy();return null;}
+            root.getElement()[0].setAttribute('data-hmi-layout-cell','device-state');
+            root.getElement()[0].setAttribute('data-hmi-device-state','idle');
+            main.getElement()[0].setAttribute('data-hmi-device-main','true');
+            main.getElement()[0].setAttribute('data-hmi-layout-cell','device-main');
+            comm.getElement()[0].setAttribute('data-hmi-device-comm','true');
+            comm.getElement()[0].setAttribute('data-hmi-layout-cell','device-comm');
+            root.addChild(main);root.addChild(comm);mount.addChild(root);
+            return {root,main,comm};
+        }
+        function removeCard(card){
+            try{mount.removeChild(card.root);card.root.destroy();}catch(e){console.error('Device state unmount:',e);}
+        }
         function render(){
             const entries=[...registry.values()];
             const keys=new Set(entries.map(d=>d.key));
             let changed=false;
             for(const [key,card] of cards)if(!keys.has(key)){
-                mount.removeChild(card);card.destroy();cards.delete(key);changed=true;
+                removeCard(card);cards.delete(key);changed=true;
             }
             empty.getElement()[0].setAttribute('data-hmi-device-overview-empty',String(entries.length>0));
             for(const d of entries){
                 let card=cards.get(d.key);
                 if(!card){
-                    card=TcHmi.ControlFactory.createEx('TcHmi.Controls.Beckhoff.TcHmiTextblock',mount.getId()+'_State_'+(++hostId),{
-                        'data-tchmi-left':0,'data-tchmi-right':0,'data-tchmi-top':0,'data-tchmi-width-mode':'Parent','data-tchmi-height-mode':'Value','data-tchmi-height':44,'data-tchmi-height-unit':'px',
-                        'data-tchmi-text-horizontal-alignment':'Center','data-tchmi-text-vertical-alignment':'Center',
-                        'data-tchmi-word-wrap':true
-                    },mount);
+                    card=createCard();
                     if(!card)continue;
-                    card.getElement()[0].setAttribute('data-hmi-layout-cell','device-state');
-                    mount.addChild(card);cards.set(d.key,card);changed=true;
+                    cards.set(d.key,card);changed=true;
                 }
-                const source=sources.get(d.path);
-                const state=overviewState(source&&source.expectedId===d.expectedId?source.componentState:null);
+                const state=feedback(d);
                 const label=d.label+' · '+state.text;
-                const el=card.getElement()[0];
-                if(card.getText()!==label)card.setText(label);
+                const comms=d.features.filter(f=>['COMMUNICATION','UNITCOMMUNICATION'].includes(f.type));
+                const commLabel=comms.length?'COMM: '+comms.map(f=>feedback(f).text).join(' / '):'';
+                const hasComm=comms.length>0;
+                const el=card.root.getElement()[0];
+                if(card.main.getText()!==label)card.main.setText(label);
+                if(card.comm.getText()!==commLabel)card.comm.setText(commLabel);
+                if(el.getAttribute('data-hmi-device-has-comm')!==String(hasComm)){
+                    el.setAttribute('data-hmi-device-has-comm',String(hasComm));
+                    changed=true;
+                }
                 el.setAttribute('data-hmi-device-state',state.color);
-                el.setAttribute('title',label);
+                el.setAttribute('title',commLabel?label+' | '+commLabel:label);
             }
             if(changed&&global.HmiResponsiveLayout)global.HmiResponsiveLayout.refresh();
         }
@@ -212,7 +247,7 @@
         });
         return ()=>{
             stopDevices();if(stopDiagnostics)stopDiagnostics();
-            for(const card of cards.values()){try{mount.removeChild(card);card.destroy();}catch(e){console.error('Device state unmount:',e);}}
+            for(const card of cards.values())removeCard(card);
             cards.clear();
         };
     }
